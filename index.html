@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portale Investimenti Immobiliari — 0–50 km da Vanzago</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --muted: #f1f5f9;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+    }
+    html.dark {
+      --background: #0b1120;
+      --foreground: #f1f5f9;
+      --card: #111827;
+      --card-border: #1e293b;
+      --border: #334155;
+      --muted: #1e293b;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+    }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    input[type="number"], input[type="text"], select {
+      background-color: var(--background);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+    }
+    input[type="number"]:focus, input[type="text"]:focus, select:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: -1px;
+    }
+    .badge-ok {
+      background-color: color-mix(in srgb, var(--success) 16%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 38%, transparent);
+    }
+    .badge-warn {
+      background-color: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 38%, transparent);
+    }
+    .badge-no {
+      background-color: color-mix(in srgb, var(--error) 16%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 38%, transparent);
+    }
+    .badge-info {
+      background-color: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .cell-ok { background-color: color-mix(in srgb, var(--success) 18%, transparent); color: var(--success); }
+    .cell-mid { background-color: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); }
+    .cell-low { background-color: color-mix(in srgb, var(--error) 14%, transparent); color: var(--error); }
+  </style>
+  <script>
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('investimenti_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 sm:p-5 m-0 min-h-screen">
+  <div class="max-w-7xl mx-auto space-y-4 min-w-0">
+
+    <!-- Top Portal Header -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="min-w-0">
+          <h1 class="text-lg font-bold tracking-tight">Portale Investimenti Immobiliari — Lungo Termine &amp; Airbnb</h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            Tutto in un'unica pagina · Raggio 0–50 km da Vanzago · Budget 150.000 € contanti · Aggiornato al <strong id="hdrLastUpdate" class="text-[var(--foreground)]">15 Dicembre 2026</strong>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="px-2 py-0.5 rounded-full badge-info">Lungo ≥ 5%</span>
+          <span class="px-2 py-0.5 rounded-full badge-ok">Airbnb Dir. ≥ 8%</span>
+          <span class="px-2 py-0.5 rounded-full badge-warn">Airbnb PM ≥ 7%</span>
+          <span class="px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">Aste ≥ 45 gg · Solo Libere</span>
+          <button id="themeToggle" onclick="toggleTheme()" class="px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer font-medium" title="Cambia tema chiaro/scuro">
+            Tema
+          </button>
+        </div>
+      </div>
+
+      <!-- 5-Tab Main Navigation -->
+      <div class="flex border-t border-[var(--card-border)] pt-2.5 gap-2 overflow-x-auto whitespace-nowrap text-xs font-medium">
+        <button id="navDeals" onclick="switchMainTab('deals')" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+          1. Affari Verificati (5)
+        </button>
+        <button id="navMap" onclick="switchMainTab('map')" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+          2. Mappatura Comuni (0–50 km)
+        </button>
+        <button id="navSim" onclick="switchMainTab('sim')" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+          3. Simulatore Live
+        </button>
+        <button id="navStrat" onclick="switchMainTab('strat')" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+          4. Strategia &amp; Fisco 2026
+        </button>
+        <button id="navChk" onclick="switchMainTab('chk')" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+          5. Checklist Due Diligence
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: AFFARI VERIFICATI DELLA SETTIMANA + ASTE SCARTATE            -->
+    <!-- =================================================================== -->
+    <div id="viewDeals" class="space-y-4">
+
+      <!-- Summary KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-[var(--muted-foreground)]">Ultimo Scouting</div>
+          <div id="kpiLastUpdate" class="text-sm font-bold mt-0.5">15 Dicembre 2026</div>
+          <div id="kpiWindow" class="text-[var(--muted-foreground)] mt-0.5">Finestra aste: da Feb 2027 (≥ 45 gg)</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-[var(--muted-foreground)]">Opportunità Promosse</div>
+          <div id="kpiPromoted" class="text-sm font-bold mt-0.5">5 (1 Asta Libera + 4 ML)</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">Con stima lavori &amp; arredo</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-[var(--muted-foreground)]">Aste Scartate su Perizia</div>
+          <div id="kpiRejected" class="text-sm font-bold mt-0.5">7 escluse automaticamente</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">Occupate, vizi o &lt;45 gg</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-[var(--muted-foreground)]">Top Opportunità Attuale</div>
+          <div id="kpiTop" class="text-sm font-bold mt-0.5">San Giorgio (5,39%) · Galliate</div>
+          <div id="kpiTopSub" class="text-[var(--muted-foreground)] mt-0.5">Arona 9,59% (solo Airbnb)</div>
+        </div>
+      </div>
+
+      <!-- Filter pills for deals -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap gap-1.5">
+          <button id="dfAll" onclick="setDealFilter('all')" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Tutti (5)</button>
+          <button id="dfAsta" onclick="setDealFilter('asta')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">Solo Aste Libere (1)</button>
+          <button id="dfMl" onclick="setDealFilter('ml')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">Mercato Libero (4)</button>
+          <button id="dfOk" onclick="setDealFilter('ok')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">Già OK a Target (3)</button>
+        </div>
+        <span class="text-[var(--muted-foreground)]">Clicca <strong>Simula questo immobile →</strong> per modificare qualsiasi parametro dal vivo.</span>
+      </div>
+
+      <!-- Promoted Deal Cards -->
+      <div id="dealsContainer" class="space-y-3"></div>
+
+      <!-- Rejected Auctions Audit Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="p-3.5 border-b border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">Aste SCARTATE Dopo Verifica Documentale (PVP / Astalegale)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Escluse automaticamente per occupazione, rischi strutturali da perizia, fuori budget o data &lt; 45 giorni.</p>
+          </div>
+          <span id="rejectedBadge" class="text-xs px-2.5 py-0.5 rounded-full badge-no font-semibold">7 scartate</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[680px]">
+            <thead>
+              <tr class="border-b border-[var(--card-border)] bg-[var(--background)] text-[var(--muted-foreground)]">
+                <th class="text-left py-2 px-3 font-semibold">Immobile &amp; Procedura</th>
+                <th class="text-center py-2 px-2 font-semibold">Data Asta</th>
+                <th class="text-right py-2 px-2 font-semibold">Offerta Min.</th>
+                <th class="text-left py-2 px-3 font-semibold">Motivo Esatto dello Scarto (Verificato)</th>
+              </tr>
+            </thead>
+            <tbody id="rejectedBody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Weekly Scan History -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2">
+          <div>
+            <h2 class="text-sm font-semibold">Storico Scouting Settimanale</h2>
+            <p class="text-[var(--muted-foreground)]">Aggiornamento automatico ogni lunedì alle 09:00 via <code class="px-1 py-0.5 rounded bg-[var(--muted)]">data.json</code> su GitHub Pages.</p>
+          </div>
+          <a href="https://github.com/aprescindere23/investimenti-vanzago/tree/main/report-settimanali" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium no-underline text-[var(--foreground)]">Archivio Report GitHub ↗</a>
+        </div>
+        <div id="historyList" class="divide-y divide-[var(--card-border)]"></div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: MAPPATURA COMUNI 0-50 KM                                     -->
+    <!-- =================================================================== -->
+    <div id="viewMap" class="space-y-4 hidden">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+          <div class="text-[var(--muted-foreground)]">Top Affitto Lungo (0–50 km)</div>
+          <div class="text-sm font-bold">Castellanza · Varese · Gallarate · Busto A.</div>
+          <div class="text-[var(--muted-foreground)]">Resa lorda 7,1–8,1% · Bilocali da 58–70k € (possibili anche 2 immobili)</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+          <div class="text-[var(--muted-foreground)]">Top Airbnb (Rapporto Prezzo / ADR)</div>
+          <div class="text-sm font-bold">Arona (144 €) · Como Perif. (192 €) · Rho Fiera</div>
+          <div class="text-[var(--muted-foreground)]">Arona costa 2.395 €/mq contro 3.351 €/mq di Como; Rho/Pero gestibili da casa</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+          <div class="text-[var(--muted-foreground)]">Top Ibridi Sicuri (Paracadute Lungo + Breve)</div>
+          <div class="text-sm font-bold">Gallarate · Legnano · Pavia</div>
+          <div class="text-[var(--muted-foreground)]">Occupazione AirDNA 61–64% 12 mesi/anno + affitto lungo solido e liquido</div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[var(--muted-foreground)] font-medium">Raggio:</span>
+          <div class="inline-flex rounded-lg border border-[var(--border)] overflow-hidden">
+            <button id="rad20" onclick="setRadius(20)" class="px-2.5 py-1.5 bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer">≤ 20 km</button>
+            <button id="rad35" onclick="setRadius(35)" class="px-2.5 py-1.5 bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer">≤ 35 km</button>
+            <button id="rad50" onclick="setRadius(50)" class="px-2.5 py-1.5 bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">≤ 50 km (Tutti)</button>
+          </div>
+          <select id="filterStrat" onchange="renderMap()" class="rounded-lg px-2.5 py-1.5 text-xs">
+            <option value="all">Tutte le vocazioni</option>
+            <option value="lungo">Top Affitto Lungo</option>
+            <option value="airbnb">Top Airbnb</option>
+            <option value="ibrido">Ibridi Sicuri (Lungo + Breve)</option>
+          </select>
+          <select id="sortBy" onchange="renderMap()" class="rounded-lg px-2.5 py-1.5 text-xs">
+            <option value="yield">Ordina: Resa lorda Lungo ↓</option>
+            <option value="adr">Ordina: ADR Airbnb ↓</option>
+            <option value="price">Ordina: Prezzo vendita €/mq ↑</option>
+            <option value="dist">Ordina: Distanza da Vanzago ↑</option>
+          </select>
+        </div>
+        <input id="searchCity" type="text" placeholder="Cerca comune..." oninput="renderMap()" class="rounded-lg px-2.5 py-1.5 text-xs w-full sm:w-44" />
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[820px]">
+            <thead>
+              <tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)] bg-[var(--background)]">
+                <th class="text-left py-2.5 px-3 font-semibold">Comune / Zona</th>
+                <th class="text-center py-2.5 px-2 font-semibold">Dist.</th>
+                <th class="text-left py-2.5 px-2 font-semibold">Treno / Metro &amp; Driver</th>
+                <th class="text-right py-2.5 px-2 font-semibold">Vendita €/mq</th>
+                <th class="text-right py-2.5 px-2 font-semibold">Affitto €/mq</th>
+                <th class="text-right py-2.5 px-2 font-semibold">Lorda Lungo</th>
+                <th class="text-right py-2.5 px-2 font-semibold">Airbnb ADR / Occ.</th>
+                <th class="text-center py-2.5 px-2 font-semibold">Gestione AB</th>
+                <th class="text-right py-2.5 px-3 font-semibold">Azione</th>
+              </tr>
+            </thead>
+            <tbody id="mapTableBody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+        <div class="p-3 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)] flex flex-wrap justify-between gap-2">
+          <span id="mapCount"></span>
+          <span>Fonti: Immobiliare.it (Nov 2026), OMI Agenzia Entrate, AirDNA (Ott–Dic 2026).</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: SIMULATORE COMPARATIVO LIVE                                  -->
+    <!-- =================================================================== -->
+    <div id="viewSim" class="space-y-4 hidden">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="text-[var(--muted-foreground)] font-medium">Immobile caricato:</span>
+          <strong id="simLoadedName">Asta San Giorgio su Legnano — Via Gerli 13</strong>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="loadDealInSim(0)" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">San Giorgio Asta</button>
+          <button onclick="loadDealInSim(1)" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Galliate 51k</button>
+          <button onclick="loadDealInSim(2)" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Gallarate 95k</button>
+          <button onclick="loadDealInSim(3)" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Arona 85k</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Left Inputs -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-2">
+              <h2 class="text-sm font-semibold">1. Immobile, Lavori e Arredo</h2>
+              <span id="zoneDistBadge" class="text-xs px-2 py-0.5 rounded-full badge-info"></span>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <label class="block">
+                <span class="text-[var(--muted-foreground)]">Comune / Zona</span>
+                <select id="zona" onchange="onZoneChange()" class="mt-1 w-full rounded-lg px-2.5 py-1.5 text-xs"></select>
+              </label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="block">
+                  <span class="text-[var(--muted-foreground)]">Modalità</span>
+                  <select id="modalita" onchange="recalc()" class="mt-1 w-full rounded-lg px-2.5 py-1.5 text-xs">
+                    <option value="ml">Mercato Libero</option>
+                    <option value="asta">Asta Giudiziaria</option>
+                  </select>
+                </label>
+                <label class="block">
+                  <span class="text-[var(--muted-foreground)]">Superficie (mq)</span>
+                  <input id="mq" type="number" min="15" max="200" step="1" value="66" oninput="recalc()" class="mt-1 w-full rounded-lg px-2.5 py-1.5 text-xs font-mono" />
+                </label>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="block">
+                  <span class="text-[var(--muted-foreground)]">Prezzo / Offerta (€)</span>
+                  <input id="prezzo" type="number" min="10000" max="250000" step="500" value="63900" oninput="recalc()" class="mt-1 w-full rounded-lg px-2.5 py-1.5 text-xs font-mono" />
+                </label>
+                <label class="block">
+                  <span class="text-[var(--muted-foreground)]">Rendita cat. (0=stima)</span>
+                  <input id="rendita" type="number" min="0" max="3000" step="1" value="167.85" oninput="recalc()" class="mt-1 w-full rounded-lg px-2.5 py-1.5 text-xs font-mono" />
+                </label>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="block">
+                  <span class="text-[var(--muted-foreground)]">Condominio (€/mese)</span>
+                  <input id="condominio" type="number" min="0" max="500" step="5" value="70" oninput="recalc()" class="mt-1 w-full rounded-lg px-2.5 py-1.5 text-xs font-mono" />
+                </label>
+                <label class="block">
+                  <span class="text-[var(--muted-foreground)]">Arretrati Asta art.63 (€)</span>
+                  <input id="arretrati" type="number" min="0" max="30000" step="100" value="1670" oninput="recalc()" class="mt-1 w-full rounded-lg px-2.5 py-1.5 text-xs font-mono" />
+                </label>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="block">
+                  <span class="text-[var(--muted-foreground)]">Lavori + Sanatoria (€)</span>
+                  <input id="lavori" type="number" min="0" max="80000" step="500" value="10000" oninput="recalc()" class="mt-1 w-full rounded-lg px-2.5 py-1.5 text-xs font-mono" />
+                </label>
+                <label class="block">
+                  <span class="text-[var(--muted-foreground)]">Arredo base (€)</span>
+                  <input id="arredo" type="number" min="0" max="30000" step="500" value="6500" oninput="recalc()" class="mt-1 w-full rounded-lg px-2.5 py-1.5 text-xs font-mono" />
+                </label>
+              </div>
+              <label class="block">
+                <span class="text-[var(--muted-foreground)]">Extra setup Airbnb (gas/CO, estintore, biancheria, CIR/CIN) (€)</span>
+                <input id="extraAb" type="number" min="0" max="15000" step="250" value="2000" oninput="recalc()" class="mt-1 w-full rounded-lg px-2.5 py-1.5 text-xs font-mono" />
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <h2 class="text-sm font-semibold border-b border-[var(--card-border)] pb-2">2. Ricavi, Fisco e Commissioni</h2>
+            <div class="space-y-2.5 text-xs">
+              <div class="grid grid-cols-2 gap-2">
+                <label class="block">
+                  <span class="text-[var(--muted-foreground)]">Canone Lungo (€/mese)</span>
+                  <input id="canone" type="number" min="200" max="3000" step="20" value="680" oninput="recalc()" class="mt-1 w-full rounded-lg px-2.5 py-1.5 text-xs font-mono" />
+                </label>
+                <label class="block">
+                  <span class="text-[var(--muted-foreground)]">Contratto Lungo</span>
+                  <select id="taxLungo" onchange="recalc()" class="mt-1 w-full rounded-lg px-2 py-1.5 text-xs">
+                    <option value="0.21">Libero 4+4 (21%)</option>
+                    <option value="0.10">Concordato 3+2 (10%)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="pt-1 border-t border-[var(--card-border)] space-y-2">
+                <div>
+                  <div class="flex justify-between">
+                    <span class="text-[var(--muted-foreground)]">ADR Airbnb (€/notte)</span>
+                    <span id="adrVal" class="font-mono font-semibold">76 €</span>
+                  </div>
+                  <input id="adr" type="range" min="50" max="230" step="2" value="76" oninput="recalc()" class="w-full accent-[var(--primary)] mt-1" />
+                </div>
+                <div>
+                  <div class="flex justify-between">
+                    <span class="text-[var(--muted-foreground)]">Occupazione annua Airbnb</span>
+                    <span id="occVal" class="font-mono font-semibold">54% (197 notti)</span>
+                  </div>
+                  <input id="occ" type="range" min="25" max="85" step="1" value="54" oninput="recalc()" class="w-full accent-[var(--primary)] mt-1" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="block">
+                  <span class="text-[var(--muted-foreground)]">Soggiorno medio (notti)</span>
+                  <input id="durata" type="number" min="1" max="15" step="0.5" value="3" oninput="recalc()" class="mt-1 w-full rounded-lg px-2.5 py-1.5 text-xs font-mono" />
+                </label>
+                <label class="block">
+                  <span class="text-[var(--muted-foreground)]">Cedolare Airbnb</span>
+                  <select id="taxAb" onchange="recalc()" class="mt-1 w-full rounded-lg px-2 py-1.5 text-xs">
+                    <option value="0.21">1° immobile (21%)</option>
+                    <option value="0.26">2° immobile (26%)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="block">
+                  <span class="text-[var(--muted-foreground)]">Commissione OTA (%)</span>
+                  <select id="otaPct" onchange="recalc()" class="mt-1 w-full rounded-lg px-2 py-1.5 text-xs">
+                    <option value="0.0366">3,7% (Split-fee Airbnb)</option>
+                    <option value="0.15">15% (Host-only / Booking)</option>
+                  </select>
+                </label>
+                <label class="block">
+                  <span class="text-[var(--muted-foreground)]">Property Manager (%)</span>
+                  <input id="pmPct" type="number" min="10" max="40" step="1" value="25" oninput="recalc()" class="mt-1 w-full rounded-lg px-2.5 py-1.5 text-xs font-mono" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Results -->
+        <div class="lg:col-span-8 space-y-4 min-w-0">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="kpiCards"></div>
+          <div id="verdictBar" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"></div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+            <div class="flex border-b border-[var(--card-border)] text-xs font-medium overflow-x-auto whitespace-nowrap">
+              <button id="tabBtnComp" onclick="switchSimSubTab('comp')" class="px-4 py-2.5 border-b-2 border-[var(--primary)] text-[var(--foreground)] cursor-pointer">
+                Conto Economico &amp; Prezzo Max
+              </button>
+              <button id="tabBtnSens" onclick="switchSimSubTab('sens')" class="px-4 py-2.5 border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+                Matrice Sensibilità Airbnb &amp; Break-even
+              </button>
+            </div>
+            <div id="tabComp" class="p-4 overflow-x-auto">
+              <table class="w-full text-xs border-collapse min-w-[540px]">
+                <thead>
+                  <tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+                    <th class="text-left py-2 pr-2 font-semibold">Voce</th>
+                    <th class="text-right py-2 px-2 font-semibold">Affitto Lungo</th>
+                    <th class="text-right py-2 px-2 font-semibold">Airbnb Diretto</th>
+                    <th class="text-right py-2 pl-2 font-semibold">Airbnb PM</th>
+                  </tr>
+                </thead>
+                <tbody id="compBody" class="divide-y divide-[var(--card-border)] font-mono tabular-nums"></tbody>
+              </table>
+            </div>
+            <div id="tabSens" class="p-4 space-y-4 hidden">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div><span class="font-semibold">Resa Netta % (ADR × Occupazione)</span> <span class="text-[var(--muted-foreground)] ml-1">su investimento attuale</span></div>
+                <div class="inline-flex rounded-lg border border-[var(--border)] overflow-hidden">
+                  <button id="btnSensDir" onclick="setSensMode('dir')" class="px-3 py-1 bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Gestione Diretta (≥8%)</button>
+                  <button id="btnSensPm" onclick="setSensMode('pm')" class="px-3 py-1 bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer">Property Mgr (≥7%)</button>
+                </div>
+              </div>
+              <div class="overflow-x-auto"><table id="sensTable" class="w-full text-xs border-collapse font-mono tabular-nums min-w-[520px]"></table></div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs" id="beBoxes"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: STRATEGIA, NORMATIVA FISCALE 2026 & REGOLE ROUTINE           -->
+    <!-- =================================================================== -->
+    <div id="viewStrat" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs hidden">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+        <h2 class="text-sm font-semibold border-b border-[var(--card-border)] pb-2">Obiettivo, Vincoli e Paracadute</h2>
+        <ul class="space-y-1.5 text-[var(--muted-foreground)]">
+          <li><strong class="text-[var(--foreground)]">Budget massimo:</strong> 150.000 € tutto incluso (contanti, senza mutuo) per 1 o 2 piccoli immobili.</li>
+          <li><strong class="text-[var(--foreground)]">Raggio d'azione:</strong> 0–20 km core (gestione diretta ideale) esteso fino a 50 km da Vanzago su comuni serviti da treno/M1.</li>
+          <li><strong class="text-[var(--foreground)]">Soglie minime nette:</strong> Affitto Lungo <strong>≥ 5,0%</strong> · Airbnb Diretto <strong>≥ 8,0%</strong> · Airbnb Property Manager <strong>≥ 7,0%</strong>.</li>
+          <li><strong class="text-[var(--foreground)]">Paracadute Lungo Termine:</strong> un immobile comprato per Airbnb dovrebbe reggere almeno <strong>≥ 4% netto</strong> anche in affitto lungo come piano B.</li>
+          <li><strong class="text-[var(--foreground)]">Strategia 2 immobili (≤ 150k €):</strong> 1 immobile in Affitto Lungo (es. Galliate / Busto / San Giorgio asta) + 1 immobile in Airbnb → resti al <strong>21%</strong> su entrambi ed eviti il 26%.</li>
+        </ul>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+        <h2 class="text-sm font-semibold border-b border-[var(--card-border)] pb-2">Fisco &amp; Normativa Airbnb 2026 (L. 199/2025)</h2>
+        <ul class="space-y-1.5 text-[var(--muted-foreground)]">
+          <li><strong class="text-[var(--foreground)]">Cedolare secca affitti brevi:</strong> <strong>21%</strong> sul 1° immobile, <strong>26%</strong> sul 2° immobile; <strong>dal 3° immobile</strong> scatta la presunzione d'impresa (P.IVA + SCIA).</li>
+          <li><strong class="text-[var(--foreground)]">Base imponibile sul LORDO:</strong> la cedolare si calcola sull'intero corrispettivo pagato dall'ospite (non si deducono OTA, Property Manager, pulizie o utenze).</li>
+          <li><strong class="text-[var(--foreground)]">Obblighi operativi:</strong> Regolamento condominiale senza divieti (bloccante!) · CIR regionale (ROSS1000 Lombardia / Piemonte Dati Turismo) · CIN nazionale esposto · Alloggiati Web · Imposta di soggiorno.</li>
+          <li><strong class="text-[var(--foreground)]">Sicurezza obbligatoria (D.L. 145/2023):</strong> rilevatori gas combustibili + monossido di carbonio (CO) + estintore a norma (min. 1 per piano).</li>
+        </ul>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 md:col-span-2">
+        <h2 class="text-sm font-semibold border-b border-[var(--card-border)] pb-2">Regole Permanenti dello Scouting Settimanale (Ogni Lunedì ore 09:00)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-semibold">1. Finestra Aste ≥ 45 giorni</div>
+            <p class="text-[var(--muted-foreground)] mt-1">Vengono scartate automaticamente le aste imminenti senza margine sufficiente per perizia, visita col Custode e cauzione.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-semibold">2. Verifica Perizia &amp; Avviso PVP</div>
+            <p class="text-[var(--muted-foreground)] mt-1">Ogni asta candidata viene controllata sui PDF ufficiali del Ministero: scarto immediato di immobili <strong>occupati</strong> o con vizi strutturali gravi.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-semibold">3. Stima Analitica Lavori &amp; Arredo</div>
+            <p class="text-[var(--muted-foreground)] mt-1">Ogni immobile include stima separata di lavori/sanatorie, arretrati condominiali art. 63 e arredo (0 € se già arredato, 5,5–8k € se vuoto).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: CHECKLIST DUE DILIGENCE                                      -->
+    <!-- =================================================================== -->
+    <div id="viewChk" class="space-y-4 hidden">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">Checklist Operativa Pre-Offerta (salvata nel browser)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Copre Mercato Libero, Aste Giudiziarie e Normativa Airbnb 2026 (Lombardia &amp; Piemonte).</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs">
+            <span id="chkProgress" class="font-mono font-semibold">0 / 18</span>
+            <button onclick="resetChecklist()" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--error)] cursor-pointer">Azzera spunte</button>
+          </div>
+        </div>
+        <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden border border-[var(--card-border)]">
+          <div id="chkBar" class="h-full bg-[var(--primary)] transition-all" style="width: 0%"></div>
+        </div>
+      </div>
+      <div id="chkSections" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs"></div>
+    </div>
+
+  </div>
+
+  <script>
+    let META = {
+      lastUpdate: "15 Dicembre 2026",
+      auctionWindow: "da Feb 2027 (≥ 45 gg)",
+      rejectedCount: 7,
+      topSummary: "San Giorgio (5,39%) · Galliate",
+      topSub: "Arona 9,59% (solo Airbnb)"
+    };
+    let HISTORY = [
+      {
+        date: "15 Dicembre 2026",
+        iso: "2026-12-15",
+        promoted: 5,
+        rejected: 7,
+        highlight: "Prima scansione verificata su PDF PVP (finestra aste da Feb 2027): San Giorgio su Legnano 5,39% (asta libera), Galliate 5,02%, Arona 9,59% Airbnb.",
+        reportPath: "report-settimanali/2026-12-15-scouting-verificato-feb2027.md"
+      }
+    ];
+    let CITIES = [
+      { id: "San Giorgio su Legnano", dist: 10, rail: "Confine Legnano / S5", drivers: "Corte Agnoletto, vicino Legnano e Canegrate", saleMq: 1950, rentMq: 12.26, adr: 76, occ: 54, abSrc: "stima", tags: ["lungo"], mgmt: "Diretta OK", reg: "Lombardia" },
+      { id: "Castellanza", dist: 18, rail: "FNM (Malpensa Exp.)", drivers: "Università LIUC + Humanitas", saleMq: 1800, rentMq: 12.10, adr: 76, occ: 52, abSrc: "stima", tags: ["lungo"], mgmt: "Diretta OK", reg: "Lombardia" },
+      { id: "Legnano", dist: 12, rail: "S5 / Regionali FS", drivers: "Polo Alto Milanese, Ospedale, alta liquidità", saleMq: 2000, rentMq: 12.07, adr: 78, occ: 61, abSrc: "AirDNA", tags: ["lungo", "ibrido"], mgmt: "Diretta OK", reg: "Lombardia" },
+      { id: "Rho — Fiera / Mazzo", dist: 6, rail: "M1 / S5 / S6 / AV", drivers: "Fiera Milano Rho, MIND, Ospedale Galeazzi", saleMq: 2093, rentMq: 14.00, adr: 102, occ: 62, abSrc: "stima", tags: ["airbnb", "ibrido"], mgmt: "Diretta OK", reg: "Lombardia" },
+      { id: "Rho — Centro / Stazione", dist: 6, rail: "S5 / S6 / Regionali", drivers: "Mercato più liquido (86+ annunci), pendolari", saleMq: 2521, rentMq: 13.44, adr: 88, occ: 58, abSrc: "stima", tags: ["ibrido"], mgmt: "Diretta OK", reg: "Lombardia" },
+      { id: "Pero (M1 / Fiera)", dist: 10, rail: "Metro M1", drivers: "Metro M1 + Fiera Milano (prezzo acquisto alto)", saleMq: 2897, rentMq: 13.92, adr: 105, occ: 65, abSrc: "stima", tags: ["airbnb"], mgmt: "Diretta OK", reg: "Lombardia" },
+      { id: "Canegrate", dist: 8, rail: "Passante S5", drivers: "Pendolari S5 (campione affitti ristretto: cautela)", saleMq: 2054, rentMq: 12.00, adr: 68, occ: 40, abSrc: "stima", tags: ["lungo"], mgmt: "Diretta OK", reg: "Lombardia" },
+      { id: "Parabiago", dist: 6, rail: "Passante S5", drivers: "S5 Milano (cantieri ferrovia = possibili sconti)", saleMq: 2079, rentMq: 11.50, adr: 72, occ: 45, abSrc: "stima", tags: ["lungo"], mgmt: "Diretta OK", reg: "Lombardia" },
+      { id: "Magenta", dist: 12, rail: "Passante S6", drivers: "Ospedale Fornaroli, bilocali da 77k €", saleMq: 2008, rentMq: 10.80, adr: 70, occ: 44, abSrc: "stima", tags: ["lungo"], mgmt: "Diretta OK", reg: "Lombardia" },
+      { id: "Saronno", dist: 17, rail: "FNM Hub (Malpensa/S1/S3)", drivers: "Snodo ferroviario primario, affitto medio 750 €", saleMq: 2546, rentMq: 13.11, adr: 85, occ: 55, abSrc: "stima", tags: ["ibrido"], mgmt: "Diretta OK", reg: "Lombardia" },
+      { id: "Garbagnate Milanese", dist: 11, rail: "Passante S1 / S3", drivers: "Ospedale Salvini, vicinanza MIND/Arese", saleMq: 2226, rentMq: 11.60, adr: 76, occ: 48, abSrc: "stima", tags: [], mgmt: "Diretta OK", reg: "Lombardia" },
+      { id: "Bollate", dist: 12, rail: "Passante S1 / S3", drivers: "Prossimità MIND/Galeazzi (caro senza asta)", saleMq: 2547, rentMq: 11.40, adr: 88, occ: 56, abSrc: "stima", tags: [], mgmt: "Diretta OK", reg: "Lombardia" },
+      { id: "Vanzago", dist: 0, rail: "Passante S5", drivers: "Base locale, mercato affitti molto sottile", saleMq: 2223, rentMq: 11.54, adr: 72, occ: 45, abSrc: "stima", tags: [], mgmt: "Diretta OK", reg: "Lombardia" },
+      { id: "Gallarate", dist: 25, rail: "FS Hub (Malpensa/MI)", drivers: "Aeroporto Malpensa, equipaggi, bilocali da 58k €", saleMq: 1780, rentMq: 11.33, adr: 84, occ: 62, abSrc: "AirDNA", tags: ["lungo", "airbnb", "ibrido"], mgmt: "Diretta / Co-host", reg: "Lombardia" },
+      { id: "Busto Arsizio", dist: 21, rail: "FS + FNM Malpensa Exp.", drivers: "Doppia stazione, bilocali da 65k €, 2 immobili OK", saleMq: 1971, rentMq: 11.64, adr: 80, occ: 58, abSrc: "stima", tags: ["lungo", "ibrido"], mgmt: "Diretta / Co-host", reg: "Lombardia" },
+      { id: "Galliate (NO)", dist: 28, rail: "FNM Novara–Milano Cadorna", drivers: "Confine Novara, prezzi bassissimi, spese quasi zero", saleMq: 1350, rentMq: 11.50, adr: 70, occ: 48, abSrc: "stima", tags: ["lungo"], mgmt: "Diretta / Co-host", reg: "Piemonte" },
+      { id: "Novara", dist: 35, rail: "FS Milano–Torino (35m)", drivers: "Univ. Piemonte Orientale + Ospedale, prezzi bassi", saleMq: 1764, rentMq: 10.80, adr: 78, occ: 58, abSrc: "AirDNA", tags: ["lungo"], mgmt: "Co-host / PM", reg: "Piemonte" },
+      { id: "Abbiategrasso", dist: 21, rail: "Regionale / S9", drivers: "Residenziale sud-ovest Milano", saleMq: 1990, rentMq: 10.50, adr: 68, occ: 42, abSrc: "stima", tags: [], mgmt: "Diretta / Co-host", reg: "Lombardia" },
+      { id: "Monza", dist: 26, rail: "S7 / S8 / S9 / S11", drivers: "Autodromo F1 + Ospedale (prezzi alti: solo aste)", saleMq: 3298, rentMq: 14.22, adr: 111, occ: 59, abSrc: "AirDNA", tags: ["airbnb"], mgmt: "Diretta / Co-host", reg: "Lombardia" },
+      { id: "Varese", dist: 42, rail: "Passante S5 diretta! + FNM", drivers: "Univ. Insubria + Ospedali, S5 diretta, bilocali da 63k €", saleMq: 1850, rentMq: 11.98, adr: 86, occ: 55, abSrc: "stima", tags: ["lungo"], mgmt: "Co-host / PM", reg: "Lombardia" },
+      { id: "Arona (Lago Maggiore)", dist: 46, rail: "FS Milano–Domodossola", drivers: "Turismo Lago Maggiore — miglior rapporto Prezzo/ADR", saleMq: 2395, rentMq: 10.50, adr: 144, occ: 52, abSrc: "AirDNA", tags: ["airbnb"], mgmt: "PM / Co-host", reg: "Piemonte" },
+      { id: "Pavia", dist: 43, rail: "S13 / Regionali", drivers: "Università + Policlinico San Matteo, 64% occ. 12 mesi", saleMq: 2300, rentMq: 11.65, adr: 91, occ: 64, abSrc: "AirDNA", tags: ["airbnb", "ibrido"], mgmt: "PM / Co-host", reg: "Lombardia" },
+      { id: "Como (Camerlata / Perif.)", dist: 38, rail: "S11 / FNM Lago", drivers: "Lago di Como — ADR record 192 € (solo perif./asta)", saleMq: 2150, rentMq: 13.00, adr: 192, occ: 58, abSrc: "AirDNA", tags: ["airbnb"], mgmt: "PM / Co-host", reg: "Lombardia" }
+    ];
+
+    let VERIFIED_DEALS = [
+      {
+        title: "San Giorgio su Legnano — Via Don Giacomo Gerli 13",
+        cityId: "San Giorgio su Legnano",
+        dist: 10,
+        channel: "asta",
+        channelLabel: "ASTA LIBERA · 09/02/2027",
+        verdict: "OK LUNGO (Top Asta)",
+        verdictCls: "badge-ok",
+        isOk: true,
+        url: "https://pvp.giustizia.it/pvp/it/detail_annuncio.page?idAnnuncio=4668460",
+        urlLabel: "Apri PVP Ufficiale ↗",
+        mq: 66,
+        prezzo: 63900,
+        priceNote: "Offerta minima (Base 85.200 € · Cauzione 15% · Offerte entro 08/02/2027)",
+        rendita: 167.85,
+        condominio: 70,
+        arretrati: 1670,
+        lavori: 10000,
+        lavoriDetail: "~5.000 € sanatoria edilizia/DOCFA (stima perizia 4k + IVA) + ~5.000 € sgombero, imbiancatura, DiRi caldaia Vaillant e APE. Impianti 2002 + clima Sharp già presenti.",
+        arredo: 6500,
+        arredoDetail: "Arredo completo nuovo (vecchi oggetti in perizia da smaltire).",
+        canone: 680,
+        adr: 76,
+        occ: 54,
+        ota: 0.0366,
+        auditFacts: [
+          "Verificato LIBERO su Avviso di Vendita ufficiale (pag. 4) e Perizia CTU RGE 95/2026.",
+          "Rendita catastale reale 167,85 € (Cat. A/3) → IMU solo ~299 €/anno! Posto auto in corte incluso.",
+          "Condominio 835 €/anno (~70 €/m), straordinarie deliberate 0 €, arretrati biennio art. 63 ~1.670 €.",
+          "ATTENZIONE: Vincolo artistico Soprintendenza (D.Lgs. 42/2004) → attesa 60 gg post-decreto per mancata prelazione statale; vietate modifiche estetiche esterne."
+        ]
+      },
+      {
+        title: "Galliate (NO) — Viale Cavour 13",
+        cityId: "Galliate (NO)",
+        dist: 28,
+        channel: "ml",
+        channelLabel: "MERCATO LIBERO · Low-Ticket",
+        verdict: "OK LUNGO (Ideale 2 imm.)",
+        verdictCls: "badge-ok",
+        isOk: true,
+        url: "https://www.immobiliare.it/annunci/133340920/",
+        urlLabel: "Apri Immobiliare.it ↗",
+        mq: 40,
+        prezzo: 51000,
+        priceNote: "Prezzo richiesto (1.275 €/mq) · Box auto incluso · Condominio 7 €/mese!",
+        rendita: 0,
+        condominio: 7,
+        arretrati: 0,
+        lavori: 3500,
+        lavoriDetail: "Ristrutturato nel 2005, già dotato di climatizzatore caldo/freddo, doppi vetri e caldaia a condensazione (Classe E). Solo rinfrescata + eventuale doccia walk-in.",
+        arredo: 5500,
+        arredoDetail: "Non arredato: arredo completo bilocale compatto 40 mq.",
+        canone: 500,
+        adr: 70,
+        occ: 48,
+        ota: 0.0366,
+        auditFacts: [
+          "CAPEX totale ~66.800 € → già al 5,02% netto in Affitto Lungo a prezzo pieno.",
+          "Lascia oltre 83.000 € nel budget per comprare un secondo immobile (strategia 1 Lungo + 1 Airbnb al 21%).",
+          "Collegato via linea FNM Novara–Saronno–Milano Cadorna; da verificare domanda affitti locale."
+        ]
+      },
+      {
+        title: "Gallarate — Via Fratelli Bandiera 7 (Ospedale / Malpensa)",
+        cityId: "Gallarate",
+        dist: 25,
+        channel: "ml",
+        channelLabel: "MERCATO LIBERO · Chiavi in mano",
+        verdict: "Trattare ≤ 78.000 €",
+        verdictCls: "badge-warn",
+        isOk: false,
+        url: "https://www.immobiliare.it/annunci/134676149/",
+        urlLabel: "Apri Immobiliare.it ↗",
+        mq: 60,
+        prezzo: 95000,
+        priceNote: "Prezzo richiesto (1.387 €/mq su 68,5 mq comm.) · 3°p no asc. · Cantina",
+        rendita: 0,
+        condominio: 100,
+        arretrati: 0,
+        lavori: 2000,
+        lavoriDetail: "Appena ristrutturato (Classe E, autonomo, doppi vetri). Solo ~2.000 € per installare split A/C su predisposizione già esistente (0 € se affittato lungo senza A/C).",
+        arredo: 0,
+        arredoDetail: "0 €: prezzo comprensivo di arredo artigianale su misura recente (+2.000 € corredo/sicurezza solo se Airbnb).",
+        canone: 700,
+        adr: 88,
+        occ: 62,
+        ota: 0.0366,
+        auditFacts: [
+          "Zero cantiere e zero spesa di arredo: pronto da mettere a reddito dal giorno del rogito.",
+          "A 95k € rende 4,17% Lungo / 6,15% Airbnb Diretto; scendendo verso 78k € centra il 5,0% Lungo + ~7,5% Airbnb Malpensa.",
+          "Verificare regolamento condominiale per Airbnb e presenza/costo del box opzionale."
+        ]
+      },
+      {
+        title: "Arona Centro (Lago Maggiore) — Via Giuseppe Mazzini 6",
+        cityId: "Arona (Lago Maggiore)",
+        dist: 46,
+        channel: "ml",
+        channelLabel: "MERCATO LIBERO (-11%) · Airbnb Lago",
+        verdict: "OK solo Airbnb (tratt. 70–75k)",
+        verdictCls: "badge-ok",
+        isOk: true,
+        url: "https://tempocasa.it/it/vendita/novara/arona/bilocale/12306383",
+        urlLabel: "Apri Tempocasa ↗",
+        mq: 61,
+        prezzo: 85000,
+        priceNote: "Già ribassato da 95k € (1.393 €/mq in centro Arona!) · 3°p no asc.",
+        rendita: 0,
+        condominio: 67,
+        arretrati: 0,
+        lavori: 18000,
+        lavoriDetail: "Stabile anni '30, annuncio indica 'necessita di ammodernamento' (Classe G, autonomo metano): stimati 18k € per bagno, impianto elettrico, clima split e finiture.",
+        arredo: 7000,
+        arredoDetail: "Vuoto: 7.000 € arredo completo + 2.000 € setup sicurezza/biancheria Airbnb.",
+        canone: 630,
+        adr: 135,
+        occ: 52,
+        ota: 0.0366,
+        auditFacts: [
+          "ADR Lago Maggiore (AirDNA 144 €): con 135 € prudenziali rende 9,59% netto in gestione autonoma/remota con ditta pulizie (6,96% con OTA 15%).",
+          "ATTENZIONE: Paracadute Lungo DEBOLE (3,35%) e 3° piano senza ascensore; con Property Manager 25% scende al 2,5–4,5%.",
+          "Procedere solo trattando verso 70–75k € e ottenendo conferma scritta sul regolamento di condominio."
+        ]
+      },
+      {
+        title: "Castellanza (LIUC) — Via Eugenio Cantoni 51",
+        cityId: "Castellanza",
+        dist: 18,
+        channel: "ml",
+        channelLabel: "MERCATO LIBERO · 0 € Condominio",
+        verdict: "Caro a 115k (max ~80k)",
+        verdictCls: "badge-no",
+        isOk: false,
+        url: "https://www.immobiliare.it/annunci/134288841/",
+        urlLabel: "Apri Immobiliare.it ↗",
+        mq: 58,
+        prezzo: 115000,
+        priceNote: "48 mq + soppalco + box 20 mq · Corte senza spese condominiali · Libero subito",
+        rendita: 0,
+        condominio: 0,
+        arretrati: 0,
+        lavori: 1500,
+        lavoriDetail: "Ristrutturato nel 2011, Classe D, riscaldamento a pavimento + climatizzatore caldo/freddo: solo imbiancatura/controllo impianti.",
+        arredo: 5000,
+        arredoDetail: "Arredo da concordare col venditore (stimati 5.000 € se escluso).",
+        canone: 750,
+        adr: 82,
+        occ: 55,
+        ota: 0.0366,
+        auditFacts: [
+          "Posizione eccellente a piedi dall'Università LIUC e ZERO spese condominiali.",
+          "Tuttavia a 115.000 € il CAPEX sale a ~133.500 € (resa 3,64% Lungo): da tenere monitorato solo in caso di forte ribasso."
+        ]
+      }
+    ];
+
+    let REJECTED_AUCTIONS = [
+      { name: "Como — Piazzale Camerlata 9 (RGE 249/2025 · B2444859)", date: "09/02/2027", price: "45.750 €", reason: "OCCUPATO — Verificato su scheda ufficiale Astalegale (Stato di occupazione: Occupato)." },
+      { name: "Busto Arsizio — Via Mazzini 28 (RGE 84/2026 · B2443120)", date: "02/03/2027", price: "43.500 €", reason: "OCCUPATO — Verificato su scheda ufficiale Astalegale (Stato di occupazione: OCCUP)." },
+      { name: "Rho (Lucernate) — Via Giulio Cesare 13 (RGE 645/2024 · PVP 4669434)", date: "23/02/2027", price: "58.500 €", reason: "ALTO RISCHIO STRUTTURALE — Verificato su Avviso di Vendita & Perizia PDF: libero ma parzialmente al rustico/demolito, solaio imbarcato con lavori strutturali abusivi, senza gas (stufe a legna), deposito crollato (~45.000 € di cantiere + rischio strutturale)." },
+      { name: "Saronno — Via Filippo Reina 83 (RGE 291/2025 · B2437802)", date: "09/02/2027", price: "135.497 €", reason: "FUORI BUDGET — Sfora i 150.000 € tutto incluso già all'offerta minima." },
+      { name: "Rho (Via Olona 40) · Gallarate (V.le Milano 73) · Busto A. (Via Indipendenza 2/d)", date: "14–21/01/2027", price: "63k–68k €", reason: "DATA TROPPO VICINA (< 45 giorni) — Escluse per regola permanente (solo aste da Febbraio 2027 in poi)." }
+    ];
+
+    const PARAMS = {
+      budget: 150000, targetLungo: 0.05, targetDir: 0.08, targetPm: 0.07, paracadute: 0.04,
+      agPct: 0.03, ivaAg: 0.22, notaio: 2000, regPct: 0.09, moltCat: 126, regMin: 1000, ipoCat: 100,
+      speseVarie: 500, astaVarPct: 0.03, astaFisse: 500, stimaCatPct: 0.50, imuPct: 0.0106, moltImu: 168,
+      straordMq: 5, sfittoMesi: 1, insLungo: 150, manutLungo: 0.05, oreLungo: 18,
+      feePulOspite: 40, costoPulReale: 55, utFisseMese: 85, utVarNotte: 4, consumabili: 8,
+      insAb: 300, manutAb: 0.07, orePerSogg: 1.5, orePmAnno: 12
+    };
+
+    const CHECKLIST_DATA = [
+      {
+        title: "A. Immobile & Condominio",
+        items: [
+          "Spese condominiali ordinarie (ultimi 2 bilanci)",
+          "Spese straordinarie deliberate/previste (tetto, facciata, caldaia)",
+          "Morosità condominiali e stato fondo cassa",
+          "Certificazioni impianti elettrico e gas (DiCo/DiRi) + riscaldamento",
+          "Classe energetica (APE valido) e stato infissi",
+          "Conformità urbanistica e catastale (planimetria = stato di fatto)",
+          "Visura catastale (rendita esatta) + delibera IMU 2a casa del Comune"
+        ]
+      },
+      {
+        title: "B. Specifico Aste Giudiziarie",
+        items: [
+          "Data asta ≥ 45 giorni e verifica disponibilità = LIBERO su Avviso/Perizia",
+          "Lettura integrale perizia CTU (impianti, stato manutentivo, abusi)",
+          "Spese condominiali arretrate (anno in corso + precedente, art. 63)",
+          "Verifica vincoli speciali (es. prelazione Soprintendenza 60 gg, gravami)",
+          "Cauzione (10% o 15%) e tetto massimo di rilancio fissato prima della gara"
+        ]
+      },
+      {
+        title: "C. Idoneità Airbnb (2026)",
+        items: [
+          "BLOCCANTE: Regolamento condominiale contrattuale senza divieti",
+          "Distanza reale a piedi da stazione / M1 / lago / Fiera / ospedale",
+          "Iter CIR regionale (ROSS1000 Lombardia / Piemonte Dati Turismo) + CIN",
+          "Dotazioni sicurezza: rilevatori gas/CO + estintore (D.L. 145/2023)",
+          "Imposta di soggiorno comunale + accesso Alloggiati Web",
+          "Tetto 2 unità private (L. 199/2025: 21% 1°, 26% 2°, P.IVA dal 3°)"
+        ]
+      }
+    ];
+
+    let dealFilter = 'all';
+    let maxRadius = 50;
+    let sensMode = 'dir';
+    const fmtEur = (n) => Math.round(n).toLocaleString('it-IT') + ' €';
+    const fmtPct = (n) => (n * 100).toFixed(1).replace('.', ',') + '%';
+    const fmtPct2 = (n) => (n * 100).toFixed(2).replace('.', ',') + '%';
+
+    function switchMainTab(tab) {
+      const map = { deals: 'Deals', map: 'Map', sim: 'Sim', strat: 'Strat', chk: 'Chk' };
+      Object.entries(map).forEach(([k, suffix]) => {
+        document.getElementById('view' + suffix).classList.toggle('hidden', k !== tab);
+        document.getElementById('nav' + suffix).className = k === tab
+          ? 'px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer'
+          : 'px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer';
+      });
+    }
+
+    function computeModel(inp) {
+      const rendEff = inp.rendita > 0 ? inp.rendita : (inp.prezzo * PARAMS.stimaCatPct) / PARAMS.moltCat;
+      const isML = inp.modalita === 'ml';
+      const kML = 1 + PARAMS.agPct * (1 + PARAMS.ivaAg);
+      const kAsta = 1 + PARAMS.astaVarPct;
+      const varCostAcq = isML ? inp.prezzo * (kML - 1) : inp.prezzo * PARAMS.astaVarPct;
+      const regIpo = Math.max(PARAMS.regMin, rendEff * PARAMS.moltCat * PARAMS.regPct) + PARAMS.ipoCat;
+      const notFisse = (isML ? PARAMS.notaio : PARAMS.astaFisse) + PARAMS.speseVarie + (inp.arretrati || 0);
+      const lavArr = inp.lavori + inp.arredo;
+      const capexLungo = inp.prezzo + varCostAcq + regIpo + notFisse + lavArr;
+      const capexAb = capexLungo + inp.extraAb;
+
+      const imu = rendEff * PARAMS.moltImu * PARAMS.imuPct;
+      const straord = inp.mq * PARAMS.straordMq;
+
+      const revLungo = inp.canone * (12 - PARAMS.sfittoMesi);
+      const condLungo = inp.condominio * PARAMS.sfittoMesi;
+      const manutL = revLungo * PARAMS.manutLungo;
+      const cedLungo = revLungo * inp.taxLungo;
+      const netLungo = revLungo - (condLungo + manutL + PARAMS.insLungo + straord + imu + cedLungo);
+      const resaNettaLungo = netLungo / capexLungo;
+
+      const notti = Math.round(365 * inp.occ);
+      const sogg = inp.durata > 0 ? notti / inp.durata : 0;
+      const revNotti = inp.adr * notti;
+      const revPul = sogg * PARAMS.feePulOspite;
+      const revAb = revNotti + revPul;
+      const otaCost = revAb * inp.otaPct;
+      const pmCost = (revNotti * (1 - inp.otaPct)) * inp.pmPct;
+      const pulReali = sogg * PARAMS.costoPulReale;
+      const utenze = 12 * PARAMS.utFisseMese + notti * PARAMS.utVarNotte;
+      const condAb = inp.condominio * 12;
+      const consAb = sogg * PARAMS.consumabili;
+      const manutAb = revNotti * PARAMS.manutAb;
+      const cedAb = revAb * inp.taxAb;
+
+      const costiDir = otaCost + pulReali + utenze + condAb + consAb + manutAb + PARAMS.insAb + straord + imu + cedAb;
+      const netDir = revAb - costiDir;
+      const netPm = revAb - (costiDir + pmCost);
+      const resaNettaDir = netDir / capexAb;
+      const resaNettaPm = netPm / capexAb;
+
+      const calcMaxPrice = (net, target, extraAbCost, forAsta) => {
+        const fFix = regIpo + (forAsta ? PARAMS.astaFisse : PARAMS.notaio) + PARAMS.speseVarie + (inp.arretrati || 0) + lavArr + extraAbCost;
+        const k = forAsta ? kAsta : kML;
+        return Math.max(0, Math.min((net / target - fFix) / k, (PARAMS.budget - fFix) / k));
+      };
+
+      const oreDir = sogg * PARAMS.orePerSogg;
+      const extraOraDir = (oreDir - PARAMS.oreLungo) > 0 ? (netDir - netLungo) / (oreDir - PARAMS.oreLungo) : 0;
+      const fixOpAb = 12 * PARAMS.utFisseMese + 12 * inp.condominio + PARAMS.insAb + straord + imu;
+      const calcNetAbFor = (adrVal, occVal, isPm) => {
+        const pmTerm = isPm ? (inp.pmPct * (1 - inp.otaPct)) : 0;
+        const perNight = adrVal * (1 - inp.otaPct - inp.taxAb - PARAMS.manutAb - pmTerm) - PARAMS.utVarNotte;
+        const perStay = PARAMS.feePulOspite * (1 - inp.otaPct - inp.taxAb) - PARAMS.costoPulReale - PARAMS.consumabili;
+        return 365 * occVal * (perNight + perStay / inp.durata) - fixOpAb;
+      };
+      return {
+        capexLungo, capexAb, notti, revLungo, revAb, otaCost, pmCost, pulReali, utenze, condLungo, condAb,
+        consAb, manutL, manutAb, straord, imu, cedLungo, cedAb, netLungo, netDir, netPm,
+        resaNettaLungo, resaNettaDir, resaNettaPm,
+        maxML: {
+          lungo: calcMaxPrice(netLungo, PARAMS.targetLungo, 0, false),
+          dir: calcMaxPrice(netDir, PARAMS.targetDir, inp.extraAb, false),
+          pm: calcMaxPrice(netPm, PARAMS.targetPm, inp.extraAb, false),
+        },
+        maxAsta: {
+          lungo: calcMaxPrice(netLungo, PARAMS.targetLungo, 0, true),
+          dir: calcMaxPrice(netDir, PARAMS.targetDir, inp.extraAb, true),
+          pm: calcMaxPrice(netPm, PARAMS.targetPm, inp.extraAb, true),
+        },
+        oreDir, extraOraDir, fixOpAb,
+        m100Dir: calcNetAbFor(inp.adr, 1, false) + fixOpAb,
+        m100Pm: calcNetAbFor(inp.adr, 1, true) + fixOpAb,
+        calcNetAbFor
+      };
+    }
+
+    // TAB 1: Render Verified Deals & Rejected Table
+    function setDealFilter(f) {
+      dealFilter = f;
+      const ids = { all: 'dfAll', asta: 'dfAsta', ml: 'dfMl', ok: 'dfOk' };
+      Object.entries(ids).forEach(([k, id]) => {
+        document.getElementById(id).className = k === f
+          ? 'px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer';
+      });
+      renderDeals();
+    }
+
+    function renderDeals() {
+      const list = VERIFIED_DEALS.map((d, idx) => ({ ...d, idx }))
+        .filter(d => dealFilter === 'all' || (dealFilter === 'ok' ? d.isOk : d.channel === dealFilter));
+
+      document.getElementById('dealsContainer').innerHTML = list.map(d => {
+        const m = computeModel({
+          modalita: d.channel, mq: d.mq, prezzo: d.prezzo, rendita: d.rendita, condominio: d.condominio,
+          arretrati: d.arretrati, lavori: d.lavori, arredo: d.arredo, extraAb: 2000, canone: d.canone,
+          taxLungo: 0.21, adr: d.adr, occ: d.occ / 100, durata: 3, taxAb: 0.21, otaPct: d.ota, pmPct: 0.25
+        });
+        const maxLungo = d.channel === 'asta' ? m.maxAsta.lungo : m.maxML.lungo;
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full font-semibold ${d.channel === 'asta' ? 'badge-info' : 'border border-[var(--border)] text-[var(--muted-foreground)]'}">${d.channelLabel}</span>
+                  <span class="px-2 py-0.5 rounded-full font-semibold ${d.verdictCls}">${d.verdict}</span>
+                  <span class="text-[var(--muted-foreground)]">${d.dist} km da Vanzago · ${d.mq} mq</span>
+                </div>
+                <h3 class="text-sm font-bold">${d.title}</h3>
+                <div class="text-[var(--muted-foreground)]">${d.priceNote}</div>
+              </div>
+              <div class="flex flex-wrap gap-2 shrink-0">
+                <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium no-underline text-[var(--foreground)]">${d.urlLabel}</a>
+                <button onclick="loadDealInSim(${d.idx})" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">Simula questo immobile →</button>
+              </div>
+            </div>
+
+            <!-- Numeric Summary Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] font-mono tabular-nums">
+              <div><div class="font-sans text-[var(--muted-foreground)]">Prezzo / Off.</div><div class="font-bold text-sm">${fmtEur(d.prezzo)}</div></div>
+              <div><div class="font-sans text-[var(--muted-foreground)]">Lavori + Arredo</div><div class="font-bold">${fmtEur(d.lavori)} + ${fmtEur(d.arredo)}</div></div>
+              <div><div class="font-sans text-[var(--muted-foreground)]">CAPEX Totale</div><div class="font-bold">${fmtEur(m.capexLungo)}</div></div>
+              <div><div class="font-sans text-[var(--muted-foreground)]">Resa Lungo</div><div class="font-bold ${m.resaNettaLungo >= 0.05 ? 'text-[var(--success)]' : ''}">${fmtPct2(m.resaNettaLungo)}</div></div>
+              <div><div class="font-sans text-[var(--muted-foreground)]">Resa AB Dir.</div><div class="font-bold ${m.resaNettaDir >= 0.08 ? 'text-[var(--success)]' : ''}">${fmtPct2(m.resaNettaDir)}</div></div>
+              <div><div class="font-sans text-[var(--muted-foreground)]">Max Off. (5% L)</div><div class="font-bold">${fmtEur(maxLungo)}</div></div>
+            </div>
+
+            <!-- Works, Furniture & Document Audit Details -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+              <div class="space-y-1.5">
+                <div class="font-semibold">Stima Lavori &amp; Arredo</div>
+                <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Lavori (${fmtEur(d.lavori)}):</strong> ${d.lavoriDetail}</p>
+                <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Arredo (${fmtEur(d.arredo)}):</strong> ${d.arredoDetail}</p>
+              </div>
+              <div class="space-y-1">
+                <div class="font-semibold">Verifica Documentale &amp; Punti Chiave</div>
+                <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+                  ${d.auditFacts.map(f => `<li>${f}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderRejected() {
+      document.getElementById('rejectedBody').innerHTML = REJECTED_AUCTIONS.map(r => `
+        <tr>
+          <td class="py-2.5 px-3 font-medium">${r.name}</td>
+          <td class="py-2.5 px-2 text-center font-mono whitespace-nowrap">${r.date}</td>
+          <td class="py-2.5 px-2 text-right font-mono whitespace-nowrap">${r.price}</td>
+          <td class="py-2.5 px-3 text-[var(--muted-foreground)]">${r.reason}</td>
+        </tr>`).join('');
+    }
+
+    function loadDealInSim(idx) {
+      const d = VERIFIED_DEALS[idx];
+      const cityIdx = Math.max(0, CITIES.findIndex(c => c.id === d.cityId));
+      document.getElementById('simLoadedName').textContent = d.title;
+      document.getElementById('zona').value = cityIdx;
+      document.getElementById('modalita').value = d.channel;
+      document.getElementById('mq').value = d.mq;
+      document.getElementById('prezzo').value = d.prezzo;
+      document.getElementById('rendita').value = d.rendita;
+      document.getElementById('condominio').value = d.condominio;
+      document.getElementById('arretrati').value = d.arretrati;
+      document.getElementById('lavori').value = d.lavori;
+      document.getElementById('arredo').value = d.arredo;
+      document.getElementById('extraAb').value = 2000;
+      document.getElementById('canone').value = d.canone;
+      document.getElementById('taxLungo').value = '0.21';
+      document.getElementById('adr').value = d.adr;
+      document.getElementById('occ').value = d.occ;
+      document.getElementById('durata').value = 3;
+      document.getElementById('taxAb').value = '0.21';
+      document.getElementById('otaPct').value = String(d.ota);
+      document.getElementById('pmPct').value = 25;
+      recalc();
+      switchMainTab('sim');
+    }
+
+    // TAB 2: Map Explorer
+    function setRadius(r) {
+      maxRadius = r;
+      [20, 35, 50].forEach(val => {
+        document.getElementById('rad' + val).className = val === r
+          ? 'px-2.5 py-1.5 bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer'
+          : 'px-2.5 py-1.5 bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer';
+      });
+      renderMap();
+    }
+
+    function renderMap() {
+      const strat = document.getElementById('filterStrat').value;
+      const sort = document.getElementById('sortBy').value;
+      const q = document.getElementById('searchCity').value.trim().toLowerCase();
+      let list = CITIES.map((c, idx) => ({ ...c, idx, grossYield: (c.rentMq * 12) / c.saleMq }))
+        .filter(c => c.dist <= maxRadius)
+        .filter(c => strat === 'all' || c.tags.includes(strat))
+        .filter(c => !q || c.id.toLowerCase().includes(q) || c.drivers.toLowerCase().includes(q));
+      if (sort === 'yield') list.sort((a, b) => b.grossYield - a.grossYield);
+      else if (sort === 'adr') list.sort((a, b) => b.adr - a.adr);
+      else if (sort === 'price') list.sort((a, b) => a.saleMq - b.saleMq);
+      else list.sort((a, b) => a.dist - b.dist);
+
+      document.getElementById('mapCount').textContent = `Visualizzati ${list.length} comuni/zone su ${CITIES.length} mappati (entro ${maxRadius} km da Vanzago).`;
+      document.getElementById('mapTableBody').innerHTML = list.map(c => {
+        const yCls = c.grossYield >= 0.072 ? 'badge-ok' : (c.grossYield >= 0.062 ? 'badge-warn' : 'badge-no');
+        const distCls = c.dist <= 20 ? 'badge-ok' : (c.dist <= 35 ? 'badge-info' : 'badge-warn');
+        const srcTag = c.abSrc === 'AirDNA' ? '<span class="ml-1 px-1.5 py-0.5 rounded badge-info">AirDNA</span>' : '<span class="ml-1 text-[var(--muted-foreground)]">(stima)</span>';
+        return `
+          <tr class="hover:bg-[var(--background)] transition">
+            <td class="py-2.5 px-3"><div class="font-semibold">${c.id}</div><div class="text-[var(--muted-foreground)]">${c.reg}</div></td>
+            <td class="py-2.5 px-2 text-center"><span class="px-2 py-0.5 rounded-full font-mono ${distCls}">${c.dist} km</span></td>
+            <td class="py-2.5 px-2"><div class="font-medium">${c.rail}</div><div class="text-[var(--muted-foreground)]">${c.drivers}</div></td>
+            <td class="py-2.5 px-2 text-right font-mono">${c.saleMq.toLocaleString('it-IT')} €</td>
+            <td class="py-2.5 px-2 text-right font-mono">${c.rentMq.toFixed(2).replace('.', ',')} €</td>
+            <td class="py-2.5 px-2 text-right"><span class="px-2 py-0.5 rounded-full font-mono font-semibold ${yCls}">${fmtPct(c.grossYield)}</span></td>
+            <td class="py-2.5 px-2 text-right font-mono"><span class="font-semibold">${c.adr} €</span> · ${c.occ}%${srcTag}</td>
+            <td class="py-2.5 px-2 text-center text-[var(--muted-foreground)]">${c.mgmt}</td>
+            <td class="py-2.5 px-3 text-right"><button onclick="loadCityInSim(${c.idx})" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">Simula →</button></td>
+          </tr>`;
+      }).join('');
+    }
+
+    function loadCityInSim(idx) {
+      const c = CITIES[idx];
+      document.getElementById('simLoadedName').textContent = `Stima di mercato — ${c.id} (50 mq)`;
+      document.getElementById('zona').value = idx;
+      document.getElementById('modalita').value = 'ml';
+      document.getElementById('mq').value = 50;
+      document.getElementById('prezzo').value = Math.min(125000, Math.round((c.saleMq * 50 * 0.92) / 1000) * 1000);
+      document.getElementById('rendita').value = 0;
+      document.getElementById('condominio').value = 90;
+      document.getElementById('arretrati').value = 0;
+      document.getElementById('lavori').value = 4000;
+      document.getElementById('arredo').value = 7000;
+      document.getElementById('extraAb').value = 2000;
+      document.getElementById('canone').value = Math.round((c.rentMq * 50) / 10) * 10;
+      document.getElementById('adr').value = c.adr;
+      document.getElementById('occ').value = c.occ;
+      recalc();
+      switchMainTab('sim');
+    }
+
+    // TAB 3: Simulator
+    function initZones() {
+      const sel = document.getElementById('zona');
+      sel.innerHTML = '';
+      CITIES.forEach((c, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${c.id} (${c.dist} km)`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function onZoneChange() {
+      const c = CITIES[+document.getElementById('zona').value];
+      const mq = +document.getElementById('mq').value || 50;
+      document.getElementById('canone').value = Math.round((c.rentMq * mq) / 10) * 10;
+      document.getElementById('adr').value = c.adr;
+      document.getElementById('occ').value = c.occ;
+      recalc();
+    }
+
+    function switchSimSubTab(tab) {
+      const isComp = tab === 'comp';
+      document.getElementById('tabComp').classList.toggle('hidden', !isComp);
+      document.getElementById('tabSens').classList.toggle('hidden', isComp);
+      document.getElementById('tabBtnComp').className = isComp
+        ? 'px-4 py-2.5 border-b-2 border-[var(--primary)] text-[var(--foreground)] cursor-pointer'
+        : 'px-4 py-2.5 border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer';
+      document.getElementById('tabBtnSens').className = !isComp
+        ? 'px-4 py-2.5 border-b-2 border-[var(--primary)] text-[var(--foreground)] cursor-pointer'
+        : 'px-4 py-2.5 border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer';
+    }
+
+    function setSensMode(mode) {
+      sensMode = mode;
+      document.getElementById('btnSensDir').className = mode === 'dir'
+        ? 'px-3 py-1 bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer'
+        : 'px-3 py-1 bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer';
+      document.getElementById('btnSensPm').className = mode === 'pm'
+        ? 'px-3 py-1 bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer'
+        : 'px-3 py-1 bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer';
+      recalc();
+    }
+
+    function recalc() {
+      const c = CITIES[+document.getElementById('zona').value];
+      document.getElementById('zoneDistBadge').textContent = `${c.dist} km · ${c.mgmt}`;
+      const adr = +document.getElementById('adr').value;
+      const occPct = +document.getElementById('occ').value;
+      document.getElementById('adrVal').textContent = adr + ' €';
+      document.getElementById('occVal').textContent = `${occPct}% (${Math.round(365 * occPct / 100)} notti)`;
+
+      const inp = {
+        modalita: document.getElementById('modalita').value,
+        mq: +document.getElementById('mq').value || 50,
+        prezzo: +document.getElementById('prezzo').value || 0,
+        rendita: +document.getElementById('rendita').value || 0,
+        condominio: +document.getElementById('condominio').value || 0,
+        arretrati: +document.getElementById('arretrati').value || 0,
+        lavori: +document.getElementById('lavori').value || 0,
+        arredo: +document.getElementById('arredo').value || 0,
+        extraAb: +document.getElementById('extraAb').value || 0,
+        canone: +document.getElementById('canone').value || 0,
+        taxLungo: +document.getElementById('taxLungo').value,
+        adr, occ: occPct / 100,
+        durata: +document.getElementById('durata').value || 3,
+        taxAb: +document.getElementById('taxAb').value,
+        otaPct: +document.getElementById('otaPct').value,
+        pmPct: (+document.getElementById('pmPct').value || 25) / 100,
+      };
+      const m = computeModel(inp);
+
+      const scenarios = [
+        { title: 'Affitto Lungo Termine', sub: inp.taxLungo === 0.1 ? '3+2 Concordato (10%)' : '4+4 Libero (21%)', net: m.netLungo, yieldNet: m.resaNettaLungo, target: PARAMS.targetLungo, capex: m.capexLungo, maxOffer: inp.modalita === 'ml' ? m.maxML.lungo : m.maxAsta.lungo, effort: '18 ore/anno (~1,5 h/mese)' },
+        { title: 'Airbnb — Gestione Diretta', sub: `Cedolare ${Math.round(inp.taxAb*100)}% · ${m.notti} notti`, net: m.netDir, yieldNet: m.resaNettaDir, target: PARAMS.targetDir, capex: m.capexAb, maxOffer: inp.modalita === 'ml' ? m.maxML.dir : m.maxAsta.dir, effort: `${Math.round(m.oreDir)} ore/anno (${m.extraOraDir >= 0 ? '+' : ''}${m.extraOraDir.toFixed(0)} €/h extra)` },
+        { title: 'Airbnb — Property Manager', sub: `PM ${Math.round(inp.pmPct*100)}% · Cedolare ${Math.round(inp.taxAb*100)}%`, net: m.netPm, yieldNet: m.resaNettaPm, target: PARAMS.targetPm, capex: m.capexAb, maxOffer: inp.modalita === 'ml' ? m.maxML.pm : m.maxAsta.pm, effort: '12 ore/anno (gestione passiva)' }
+      ];
+
+      document.getElementById('kpiCards').innerHTML = scenarios.map(s => {
+        const okB = s.capex <= PARAMS.budget, okY = s.yieldNet >= s.target;
+        const bCls = (okY && okB) ? 'badge-ok' : (okY ? 'badge-warn' : 'badge-no');
+        const bTxt = (okY && okB) ? `OK (≥${Math.round(s.target*100)}%)` : (okY ? 'FUORI BUDGET' : `NO (<${Math.round(s.target*100)}%)`);
+        const disc = inp.prezzo > 0 ? (s.maxOffer - inp.prezzo) / inp.prezzo : 0;
+        const dTxt = disc < 0 ? fmtPct(disc) : '+' + fmtPct(disc);
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div><div class="text-xs font-semibold">${s.title}</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5">${s.sub}</div></div>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap ${bCls}">${bTxt}</span>
+            </div>
+            <div>
+              <div class="text-2xl font-bold font-mono tabular-nums">${fmtPct2(s.yieldNet)}</div>
+              <div class="text-xs text-[var(--muted-foreground)] font-mono">Netto: <strong class="text-[var(--foreground)]">${fmtEur(s.net)}/anno</strong> (${fmtEur(s.net/12)}/mese)</div>
+            </div>
+            <div class="pt-2 border-t border-[var(--card-border)] text-xs space-y-1">
+              <div class="flex justify-between">
+                <span class="text-[var(--muted-foreground)]">${inp.modalita === 'ml' ? 'Prezzo max ML' : 'Offerta max Asta'}:</span>
+                <span class="font-mono font-semibold">${fmtEur(s.maxOffer)} <span class="text-[var(--muted-foreground)]">(${dTxt})</span></span>
+              </div>
+              <div class="text-[var(--muted-foreground)]">${s.effort}</div>
+            </div>
+          </div>`;
+      }).join('');
+
+      let best = 'Affitto Lungo Termine (' + fmtPct(m.resaNettaLungo) + ')';
+      if (m.resaNettaDir >= m.resaNettaLungo && m.resaNettaDir >= m.resaNettaPm) best = 'Airbnb — Gestione Diretta (' + fmtPct(m.resaNettaDir) + ')';
+      else if (m.resaNettaPm >= m.resaNettaLungo && m.resaNettaPm >= m.resaNettaDir) best = 'Airbnb — Property Manager (' + fmtPct(m.resaNettaPm) + ')';
+      const paraOk = m.resaNettaLungo >= PARAMS.paracadute;
+      document.getElementById('verdictBar').innerHTML = `
+        <div><span class="text-[var(--muted-foreground)]">Miglior resa netta:</span> <strong class="ml-1">${best}</strong></div>
+        <div class="px-2.5 py-1 rounded-lg ${paraOk ? 'badge-ok' : 'badge-warn'} font-medium">
+          Paracadute Lungo (≥4%): ${paraOk ? 'PROTETTO (' + fmtPct(m.resaNettaLungo) + ')' : 'DEBOLE (' + fmtPct(m.resaNettaLungo) + ')'}
+        </div>`;
+
+      const row = (lbl, a, b, cc, cls = '') => `<tr class="${cls}"><td class="py-1.5 pr-2 font-sans ${cls ? 'font-semibold' : ''}">${lbl}</td><td class="py-1.5 px-2 text-right">${a}</td><td class="py-1.5 px-2 text-right">${b}</td><td class="py-1.5 pl-2 text-right">${cc}</td></tr>`;
+      document.getElementById('compBody').innerHTML = [
+        row('Investimento totale (CAPEX, incl. lavori/arredo/arretrati)', fmtEur(m.capexLungo), fmtEur(m.capexAb), fmtEur(m.capexAb), 'bg-[var(--background)]'),
+        row('Ricavo lordo annuo (base cedolare)', fmtEur(m.revLungo), fmtEur(m.revAb), fmtEur(m.revAb), 'font-semibold'),
+        row('− Commissioni portali OTA', '—', fmtEur(-m.otaCost), fmtEur(-m.otaCost)),
+        row('− Property Manager (IVA incl.)', '—', '—', fmtEur(-m.pmCost)),
+        row('− Pulizie & lavanderia (costo reale)', '—', fmtEur(-m.pulReali), fmtEur(-m.pulReali)),
+        row('− Utenze (luce/gas/Wi-Fi) + TARI', '—', fmtEur(-m.utenze), fmtEur(-m.utenze)),
+        row('− Condominio a carico proprietario', fmtEur(-m.condLungo), fmtEur(-m.condAb), fmtEur(-m.condAb)),
+        row('− Consumabili + Usura + Assicurazione', fmtEur(-(m.manutL + PARAMS.insLungo)), fmtEur(-(m.consAb + m.manutAb + PARAMS.insAb)), fmtEur(-(m.consAb + m.manutAb + PARAMS.insAb))),
+        row('− IMU + Fondo straordinarie', fmtEur(-(m.imu + m.straord)), fmtEur(-(m.imu + m.straord)), fmtEur(-(m.imu + m.straord))),
+        row('− Cedolare secca (sul lordo)', fmtEur(-m.cedLungo), fmtEur(-m.cedAb), fmtEur(-m.cedAb)),
+        row('REDDITO NETTO ANNUO', fmtEur(m.netLungo), fmtEur(m.netDir), fmtEur(m.netPm), 'bg-[var(--background)] font-bold'),
+        row('RESA NETTA %', fmtPct2(m.resaNettaLungo), fmtPct2(m.resaNettaDir), fmtPct2(m.resaNettaPm), 'bg-[var(--background)] font-bold'),
+        row('Prezzo Max Offerta — Mercato Libero', fmtEur(m.maxML.lungo), fmtEur(m.maxML.dir), fmtEur(m.maxML.pm), 'font-semibold'),
+        row('Offerta Massima in Asta', fmtEur(m.maxAsta.lungo), fmtEur(m.maxAsta.dir), fmtEur(m.maxAsta.pm), 'font-semibold'),
+      ].join('');
+
+      const baseAdr = Math.max(60, Math.round(inp.adr / 10) * 10);
+      const adrs = [-20, -10, 0, 10, 20, 35, 50].map(d => Math.max(50, baseAdr + d));
+      const occs = [0.40, 0.50, 0.55, 0.60, 0.65, 0.70, 0.80];
+      const isPm = sensMode === 'pm';
+      const target = isPm ? PARAMS.targetPm : PARAMS.targetDir;
+      let htmlSens = `<thead><tr class="border-b border-[var(--card-border)]"><th class="py-2 px-2 text-left font-sans text-[var(--muted-foreground)]">ADR \\ Occ.</th>${occs.map(o => `<th class="py-2 px-2 text-center">${Math.round(o*100)}%</th>`).join('')}</tr></thead><tbody>`;
+      adrs.forEach(a => {
+        htmlSens += `<tr class="border-b border-[var(--card-border)]"><td class="py-1.5 px-2 font-semibold">${a} €</td>`;
+        occs.forEach(o => {
+          const y = m.calcNetAbFor(a, o, isPm) / m.capexAb;
+          const cls = y >= target ? 'cell-ok' : (y >= PARAMS.targetLungo ? 'cell-mid' : 'cell-low');
+          htmlSens += `<td class="py-1.5 px-2 text-center font-semibold ${cls}">${fmtPct(y)}</td>`;
+        });
+        htmlSens += `</tr>`;
+      });
+      document.getElementById('sensTable').innerHTML = htmlSens + '</tbody>';
+
+      const fmtBe = (targetNet, m100) => {
+        if (m100 <= 0) return 'Non sostenibile';
+        const o = (targetNet + m.fixOpAb) / m100;
+        if (o > 1) return '> 100% (serve ADR più alto)';
+        return `${fmtPct(Math.max(0, o))} (~${Math.round(Math.max(0, o) * 365)} notti)`;
+      };
+      document.getElementById('beBoxes').innerHTML = `
+        <div class="border border-[var(--border)] rounded-lg p-3 bg-[var(--background)] space-y-1.5">
+          <div class="font-semibold">Break-even Airbnb Diretto (ADR ${inp.adr} €)</div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Per battere l'Affitto Lungo:</span><span class="font-mono font-semibold">${fmtBe(m.netLungo, m.m100Dir)}</span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Per target 8% netto:</span><span class="font-mono font-semibold">${fmtBe(PARAMS.targetDir * m.capexAb, m.m100Dir)}</span></div>
+        </div>
+        <div class="border border-[var(--border)] rounded-lg p-3 bg-[var(--background)] space-y-1.5">
+          <div class="font-semibold">Break-even Airbnb Property Mgr (ADR ${inp.adr} €)</div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Per battere l'Affitto Lungo:</span><span class="font-mono font-semibold">${fmtBe(m.netLungo, m.m100Pm)}</span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Per target 7% netto:</span><span class="font-mono font-semibold">${fmtBe(PARAMS.targetPm * m.capexAb, m.m100Pm)}</span></div>
+        </div>`;
+    }
+
+    // TAB 5: Checklist
+    const CHK_KEY = 'investimenti_vanzago_chk_v2';
+    function getChkState() { try { return JSON.parse(localStorage.getItem(CHK_KEY) || '{}'); } catch { return {}; } }
+    function toggleChk(key) { const st = getChkState(); st[key] = !st[key]; try { localStorage.setItem(CHK_KEY, JSON.stringify(st)); } catch {} renderChecklist(); }
+    function resetChecklist() { try { localStorage.removeItem(CHK_KEY); } catch {} renderChecklist(); }
+    function renderChecklist() {
+      const st = getChkState(); let total = 0, done = 0;
+      document.getElementById('chkSections').innerHTML = CHECKLIST_DATA.map((sec, si) => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <h3 class="font-semibold text-sm border-b border-[var(--card-border)] pb-2">${sec.title}</h3>
+          <div class="space-y-2">
+            ${sec.items.map((txt, ii) => {
+              const k = `${si}_${ii}`; total++; if (st[k]) done++;
+              return `<label class="flex items-start gap-2 cursor-pointer select-none"><input type="checkbox" ${st[k] ? 'checked' : ''} onchange="toggleChk('${k}')" class="mt-0.5 accent-[var(--primary)]" /><span class="${st[k] ? 'line-through text-[var(--muted-foreground)]' : ''}">${txt}</span></label>`;
+            }).join('')}
+          </div>
+        </div>`).join('');
+      document.getElementById('chkProgress').textContent = `${done} / ${total}`;
+      document.getElementById('chkBar').style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('investimenti_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeButton();
+    }
+    function syncThemeButton() {
+      const btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      const isDark = document.documentElement.classList.contains('dark');
+      btn.textContent = isDark ? '☀ Chiaro' : '☾ Scuro';
+    }
+
+    function updateMetaAndCounts() {
+      const nAll = VERIFIED_DEALS.length;
+      const nAsta = VERIFIED_DEALS.filter(d => d.channel === 'asta').length;
+      const nMl = VERIFIED_DEALS.filter(d => d.channel === 'ml').length;
+      const nOk = VERIFIED_DEALS.filter(d => d.isOk).length;
+      const nRej = META.rejectedCount != null ? META.rejectedCount : REJECTED_AUCTIONS.length;
+
+      document.getElementById('hdrLastUpdate').textContent = META.lastUpdate || '';
+      document.getElementById('kpiLastUpdate').textContent = META.lastUpdate || '';
+      document.getElementById('kpiWindow').textContent = `Finestra aste: ${META.auctionWindow || '≥ 45 gg'}`;
+      document.getElementById('kpiPromoted').textContent = `${nAll} (${nAsta} ${nAsta === 1 ? 'Asta Libera' : 'Aste Libere'} + ${nMl} ML)`;
+      document.getElementById('kpiRejected').textContent = `${nRej} escluse automaticamente`;
+      document.getElementById('kpiTop').textContent = META.topSummary || (VERIFIED_DEALS[0] ? VERIFIED_DEALS[0].cityId : '—');
+      document.getElementById('kpiTopSub').textContent = META.topSub || '';
+      document.getElementById('rejectedBadge').textContent = `${nRej} scartate`;
+
+      document.getElementById('navDeals').textContent = `1. Affari Verificati (${nAll})`;
+      document.getElementById('dfAll').textContent = `Tutti (${nAll})`;
+      document.getElementById('dfAsta').textContent = `Solo Aste Libere (${nAsta})`;
+      document.getElementById('dfMl').textContent = `Mercato Libero (${nMl})`;
+      document.getElementById('dfOk').textContent = `Già OK a Target (${nOk})`;
+    }
+
+    function renderHistory() {
+      const el = document.getElementById('historyList');
+      if (!el) return;
+      if (!HISTORY || !HISTORY.length) {
+        el.innerHTML = '<div class="py-2 text-[var(--muted-foreground)]">Nessun report archiviato.</div>';
+        return;
+      }
+      el.innerHTML = HISTORY.map(h => `
+        <div class="py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <span class="font-semibold">${h.date}</span>
+            <span class="ml-2 px-1.5 py-0.5 rounded badge-info font-mono">${h.promoted} promossi</span>
+            <span class="ml-1 px-1.5 py-0.5 rounded badge-no font-mono">${h.rejected} scartate</span>
+            <div class="text-[var(--muted-foreground)] mt-0.5">${h.highlight}</div>
+          </div>
+          ${h.reportPath ? `<a href="https://github.com/aprescindere23/investimenti-vanzago/blob/main/${h.reportPath}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium no-underline text-[var(--foreground)]">Report MD ↗</a>` : ''}
+        </div>`).join('');
+    }
+
+    function renderAll() {
+      updateMetaAndCounts();
+      initZones();
+      renderDeals();
+      renderRejected();
+      renderHistory();
+      renderMap();
+      if (VERIFIED_DEALS.length > 0) loadDealInSim(0);
+      switchMainTab('deals');
+      renderChecklist();
+      syncThemeButton();
+    }
+
+    async function bootstrapPortal() {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const payload = await res.json();
+          if (payload.meta) META = payload.meta;
+          if (Array.isArray(payload.history)) HISTORY = payload.history;
+          if (Array.isArray(payload.deals)) VERIFIED_DEALS = payload.deals;
+          if (Array.isArray(payload.rejectedAuctions)) REJECTED_AUCTIONS = payload.rejectedAuctions;
+          if (Array.isArray(payload.cities)) CITIES = payload.cities;
+        }
+      } catch (e) {
+        // Fallback silenzioso ai dati incorporati se aperto offline da file://
+      }
+      renderAll();
+    }
+
+    bootstrapPortal();
+  </script>
+</body>
+</html>

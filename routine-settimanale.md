@@ -1,0 +1,56 @@
+# Routine Automatica Settimanale — Scouting Affari Immobiliari (0–50 km da Vanzago)
+
+Configurazione pronta per lo scheduling ricorrente (**ogni lunedì alle 09:00**, `Europe/Rome`, cron `0 9 * * 1`).
+
+---
+
+## Prompt Operativo della Routine
+
+> Usa questo prompt direttamente con `/schedule` (oppure chiedi all'assistente di attivarlo non appena autorizzate le attività pianificate in background sull'account).
+
+```text
+Esegui la scansione settimanale del mercato immobiliare (Mercato Libero e Aste Giudiziarie) per individuare i migliori potenziali affari da mettere a reddito con Affitto Lungo Termine e/o Airbnb entro un raggio di 50 km da Vanzago (MI), e presenta un report sintetico e azionabile in italiano.
+
+VINCOLI E PARAMETRI:
+- Acquisto in contanti (senza mutuo), budget massimo 150.000 € tutto incluso (prezzo + spese/imposte + lavori + arredo + setup). Cerca quindi annunci/aste con prezzo richiesto o base d'asta ≤ 120.000 € (meglio 50.000–105.000 €, anche in ottica di 2 piccoli immobili).
+- Tipologia: monolocale o bilocale vicino a stazioni ferroviarie, M1, università, ospedali, Fiera, Malpensa o laghi.
+- Comuni prioritari per fascia da Vanzago:
+  1. Fascia 0–20 km (gestione diretta Airbnb ideale): Castellanza (LIUC), Legnano, Rho (Fiera/Mazzo/Centro/Stazione), Pero (M1), Saronno, Parabiago, Magenta, Canegrate, Bollate, Garbagnate Milanese, Vanzago.
+  2. Fascia 20–35 km (alto rendimento / Malpensa): Gallarate, Busto Arsizio, Novara, Monza (solo aste).
+  3. Fascia 35–50 km (Laghi & Università / alto ADR Airbnb): Arona (Lago Maggiore), Como (Camerlata/stazioni/aste), Pavia (Università/San Matteo), Varese (passante S5 diretto).
+
+VALUTAZIONE ECONOMICA E FISCALE (NORMATIVA 2026):
+Per ciascun immobile reale trovato, stima tutti e 3 gli scenari:
+1. Affitto Lungo Termine (target resa netta ≥ 5,0%): 11 mesi affittati, cedolare secca 21% (o 10% concordato), IMU 1,06% (rendita×168; se rendita ignota stima valore catastale = 50% del prezzo), 1 mese condominio sfitto, 5 €/mq straordinarie, 150 € assicurazione, 5% usura.
+2. Airbnb Gestione Diretta (target ≥ 8,0% netto) e Airbnb Property Manager (target ≥ 7,0% netto): +2.000 € setup iniziale (gas/CO/estintore, corredo, CIR/CIN), cedolare 21% sul 1° immobile (26% dal 2°, P.IVA dal 3° per L. 199/2025) calcolata sul LORDO, OTA 15% (o 3,7% split-fee Airbnb), PM 25% sul netto OTA, pulizie nette, utenze+Wi-Fi+TARI (85 €/mese + 4 €/notte), condominio 12 mesi/anno, consumabili, 300 € assicurazione, 7% usura.
+- Costi acquisto: Mercato Libero = agenzia 3,66% + registro 9% su valore catastale (min 1.000 €) + 100 € + notaio 2.000 € + 500 € varie + lavori/arredo. Asta = 3% costi asta + 1.000 € fisse + registro 9% + 100 € + lavori/arredo.
+- Calcola sempre Prezzo Massimo d'Offerta (ML o Asta) per centrare il target e verifica il "Paracadute Lungo Termine" (resa lungo ≥ 4%).
+
+FONTI E REGOLE DI VERIFICA OBBLIGATORIE:
+- Cerca solo annunci e aste reali e attivi su portali pubblici (Immobiliare.it, Idealista, Casa.it, Subito, Portale Vendite Pubbliche, AsteGiudiziarie, Astalegale — Tribunali di Milano, Busto Arsizio, Como, Varese, Pavia, Novara, Verbania).
+- FINESTRA ASTE: segnala SOLO aste con data vendita ad almeno 45 giorni dalla data del report (escludi aste troppo vicine senza tempo utile per perizia, visita e preparazione).
+- VERIFICA DOCUMENTALE ASTE (OBBLIGATORIA): per ogni asta candidata scarica e leggi dal Portale delle Vendite Pubbliche (PVP) Avviso di Vendita e Perizia CTU. SCARTA AUTOMATICAMENTE tutti gli immobili OCCUPATI (da terzi o dal debitore) oppure gravati da abusi insanabili o vizi strutturali gravi. Promuovi solo immobili verificati come LIBERI e strutturalmente sani; elenca gli scartati in una breve tabella finale con la motivazione.
+- STIMA LAVORI E ARREDO: verifica sempre lo stato reale (perizia CTU per le aste; descrizione/impianti/caratteristiche per il mercato libero) e inserisci una stima distinta e motivata di: (a) Lavori + eventuali sanatorie/arretrati condominiali ex art. 63; (b) Arredo necessario (0 € se già arredato, 5.500–8.000 € se vuoto, +2.000 € setup sicurezza/biancheria se Airbnb).
+- Non inventare mai annunci, prezzi o URL; indica chiaramente eventuali dati mancanti da verificare.
+
+FORMATO REPORT SETTIMANALE:
+1. Sintesi rapida della settimana (n. immobili verificati, n. promossi, n. scartati per occupazione/vizi).
+2. Tabella dei Potenziali Affari Promossi (Comune, km, Tipo ML/Asta + data, mq, Prezzo, Lavori stim., Arredo stim., CAPEX totale, Resa Netta Lungo / Airbnb Dir. / Airbnb PM, Prezzo Max consigliato, Link).
+3. Schede dettagliate con verifica documentale/stato (impianti, sanatorie, spese condominiali, vincoli) e pro/contro.
+4. Mini-tabella "Scartati dopo verifica documentale" (occupati, vizi strutturali o fuori budget).
+
+AGGIORNAMENTO AUTOMATICO DEL SITO WEB (GITHUB PAGES):
+- Al termine dell'analisi, clona o aggiorna il repository GitHub `aprescindere23/investimenti-vanzago` (branch `main`):
+  1. Salva il report completo in `report-settimanali/YYYY-MM-DD-scouting-verificato.md`.
+  2. Aggiorna `data.json` (`meta`, `deals`, `rejectedAuctions` e aggiungi una nuova voce in testa a `history` con il link al report MD), validandolo con `jq`.
+  3. Esegui `git commit` e `git push` su `main` (o tramite PR se richiesto dalla policy del branch) così GitHub Pages aggiorna automaticamente https://aprescindere23.github.io/investimenti-vanzago/ in ~60 secondi.
+```
+
+---
+
+## Portale Web Online (GitHub Pages)
+
+- **URL Live:** https://aprescindere23.github.io/investimenti-vanzago/
+- **Repository:** https://github.com/aprescindere23/investimenti-vanzago
+- Il sito carica dinamicamente [`data.json`](./data.json) a ogni apertura (senza cache), quindi ogni push settimanale aggiorna automaticamente la pagina senza toccare `index.html`.
+

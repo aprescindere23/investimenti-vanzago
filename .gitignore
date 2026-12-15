@@ -1,0 +1,5 @@
+# Exclude court PDFs from public repo (kept archived locally)
+documenti-aste/
+*.pdf
+.DS_Store
+report-settimanali/2026-12-15-scouting-settimanale.md
