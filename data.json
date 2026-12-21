@@ -28,7 +28,9 @@
   ],
   "deals": [
     {
-      "title": "Gallarate — Via Fratelli Vigorelli 43 ang. Via Olona (NUOVA)",
+      "isNew": true,
+      "addedDate": "21 Dic 2026",
+      "title": "Gallarate — Via Fratelli Vigorelli 43 ang. Via Olona",
       "cityId": "Gallarate",
       "dist": 25,
       "channel": "asta",
@@ -60,6 +62,8 @@
       ]
     },
     {
+      "isNew": false,
+      "addedDate": "15 Dic 2026",
       "title": "San Giorgio su Legnano — Via Don Giacomo Gerli 13",
       "cityId": "San Giorgio su Legnano",
       "dist": 10,
@@ -92,7 +96,9 @@
       ]
     },
     {
-      "title": "Pavia Centro (300 m Centro Storico) — Via San Giovanni Bosco (NUOVA)",
+      "isNew": true,
+      "addedDate": "21 Dic 2026",
+      "title": "Pavia Centro (300 m Centro Storico) — Via San Giovanni Bosco",
       "cityId": "Pavia",
       "dist": 43,
       "channel": "ml",
@@ -124,6 +130,8 @@
       ]
     },
     {
+      "isNew": false,
+      "addedDate": "15 Dic 2026",
       "title": "Galliate (NO) — Viale Cavour 13",
       "cityId": "Galliate (NO)",
       "dist": 28,
@@ -155,6 +163,8 @@
       ]
     },
     {
+      "isNew": false,
+      "addedDate": "15 Dic 2026",
       "title": "Arona Centro (Lago Maggiore) — Via Giuseppe Mazzini 6",
       "cityId": "Arona (Lago Maggiore)",
       "dist": 46,
@@ -186,7 +196,9 @@
       ]
     },
     {
-      "title": "Busto Arsizio (Stazione Nord FNM) — Via Filippo Corridoni 11 (NUOVA)",
+      "isNew": true,
+      "addedDate": "21 Dic 2026",
+      "title": "Busto Arsizio (Stazione Nord FNM) — Via Filippo Corridoni 11",
       "cityId": "Busto Arsizio",
       "dist": 21,
       "channel": "ml",
@@ -217,6 +229,8 @@
       ]
     },
     {
+      "isNew": false,
+      "addedDate": "15 Dic 2026",
       "title": "Gallarate — Via Fratelli Bandiera 7 (Ospedale / Malpensa)",
       "cityId": "Gallarate",
       "dist": 25,
@@ -250,42 +264,49 @@
   ],
   "rejectedAuctions": [
     {
+      "isNew": false,
       "name": "Como — Piazzale Camerlata 9 (RGE 249/2025 · B2444859)",
       "date": "09/02/2027",
       "price": "45.750 €",
       "reason": "OCCUPATO — Verificato su scheda ufficiale Astalegale (Stato di occupazione: Occupato)."
     },
     {
+      "isNew": false,
       "name": "Busto Arsizio — Via Mazzini 28 (RGE 84/2026 · B2443120)",
       "date": "02/03/2027",
       "price": "43.500 €",
       "reason": "OCCUPATO — Verificato su scheda ufficiale Astalegale (Stato di occupazione: OCCUP)."
     },
     {
+      "isNew": false,
       "name": "Rho (Lucernate) — Via Giulio Cesare 13 (RGE 645/2024 · PVP 4669434)",
       "date": "23/02/2027",
       "price": "58.500 €",
       "reason": "ALTO RISCHIO STRUTTURALE — Verificato su Avviso di Vendita & Perizia PDF: libero ma parzialmente al rustico/demolito, solaio imbarcato con lavori strutturali abusivi, senza gas (stufe a legna), deposito crollato (~45.000 € di cantiere + rischio strutturale)."
     },
     {
+      "isNew": true,
       "name": "Legnano — Via Alfieri 14 (RGE 78/2026 · B2439217)",
       "date": "02/02/2027",
       "price": "295.260 €",
       "reason": "FUORI BUDGET + DATA < 45 GIORNI — Sfora ampiamente il budget e scade tra 43 giorni."
     },
     {
+      "isNew": false,
       "name": "Saronno — Via Filippo Reina 83 (RGE 291/2025 · B2437802)",
       "date": "09/02/2027",
       "price": "135.497 €",
       "reason": "FUORI BUDGET — Sfora i 150.000 € tutto incluso già all'offerta minima."
     },
     {
+      "isNew": true,
       "name": "Lurago Marinone — Via Castello 39 (B2433024)",
       "date": "03/02/2027",
       "price": "134.000 €",
       "reason": "DATA < 45 GIORNI + FUORI BUDGET — Scade prima del 04/02/2027 e supera il budget."
     },
     {
+      "isNew": true,
       "name": "Aste Gennaio 2027 (Rho Via Olona 40 · Varese Via Presolana 3 · Gallarate V.le Milano 73 · Busto A. Via Indipendenza)",
       "date": "14–21/01/2027",
       "price": "63k–89k €",
