@@ -12,9 +12,9 @@
     {
       "date": "21 Dicembre 2026",
       "iso": "2026-12-21",
-      "promoted": 7,
+      "promoted": 8,
       "rejected": 10,
-      "highlight": "+3 novità verificate: Asta Libera Gallarate Via Vigorelli 43 (10/03/2027, 58,8k €, 5,71% Lungo / 7,85% AB), Pavia Centro 78k € (8,51% AB + paracadute 4,09%), Busto A. Staz. Nord 80k €.",
+      "highlight": "+3 novità scouting + 1 segnalazione utente analizzata (Canegrate Classe A2 110k € → 2,84%, sconsigliata per resa). Top: Asta Libera Gallarate 5,71% Lungo, Pavia Centro 8,51% AB.",
       "reportPath": "report-settimanali/2026-12-21-scouting-verificato.md"
     },
     {
@@ -27,6 +27,41 @@
     }
   ],
   "deals": [
+    {
+      "isNew": true,
+      "userSubmitted": true,
+      "addedDate": "21 Dic 2026",
+      "title": "Canegrate — Largo Giovane Italia 9 (Casa vista con Giacomo)",
+      "cityId": "Canegrate",
+      "dist": 8,
+      "channel": "ml",
+      "channelLabel": "MERCATO LIBERO · Classe A2 + Box",
+      "verdict": "NO INVEST. (2,84% · Prezzo 1ª casa)",
+      "verdictCls": "badge-no",
+      "isOk": false,
+      "url": "https://class.remax.it/vendita-appartamento/canegrate/canegrate-37881268-1",
+      "urlLabel": "Apri RE/MAX Class ↗",
+      "mq": 46,
+      "prezzo": 110000,
+      "priceNote": "Prezzo richiesto (2.391 €/mq) · Monolocale 46 mq PT + giardino + box incluso · Classe A2 · Non arredato · Issue #1",
+      "rendita": 0,
+      "condominio": 90,
+      "arretrati": 0,
+      "lavori": 1000,
+      "lavoriDetail": "Corte di recente costruzione in Classe A2 (57,18 kWh/mq), ottimo stato, doppi vetri legno, aria condizionata già presente, centralizzato con contabilizzatore: stimati solo 1.000 € per tinteggiatura/piccoli ritocchi.",
+      "arredo": 5500,
+      "arredoDetail": "Non arredato: stimati 5.500 € per cucina completa + arredo compatto monolocale 44 mq calpestabili (+2.000 € se Airbnb).",
+      "canone": 600,
+      "adr": 70,
+      "occ": 42,
+      "ota": 0.0366,
+      "auditFacts": [
+        "NOTA UTENTE (Issue #1): 'Casa vista con Giacomo'. Immobile di ottima qualità costruttiva (Classe A2, zero rischi Case Green, box + giardino + A/C, libero al rogito, a 8 km da Vanzago).",
+        "PERCHÉ È CARO DA INVESTIMENTO: CAPEX tutto incluso ~128.100 € (da privato) → a 600 €/m rende solo 2,84% netto Lungo (3.637 €/anno; anche a 650 €/m sale solo al 3,16%, e col 3+2 al 10% al 3,26%). Sotto al Paracadute 4%.",
+        "ATTENZIONE IVA 10%: l'annuncio parla di 'nuova costruzione' e 'box a scelta' — se vende l'impresa costruttrice (entro 5 anni) scatta IVA 10% su 110k € (11.600 € invece di ~5.050 € registro!), alzando il CAPEX a ~134.600 € (resa 2,70%).",
+        "AIRBNB NON SOSTENIBILE (1,25% netto diretto / -0,73% PM): Canegrate è mercato pendolari S5 senza domanda turistica/fieristica. Verificare inoltre spese condominiali reali (non indicate in annuncio, stimate 90 €/m)."
+      ]
+    },
     {
       "isNew": true,
       "addedDate": "21 Dic 2026",
@@ -314,28 +349,371 @@
     }
   ],
   "cities": [
-    { "id": "San Giorgio su Legnano", "dist": 10, "rail": "Confine Legnano / S5", "drivers": "Corte Agnoletto, vicino Legnano e Canegrate", "saleMq": 1950, "rentMq": 12.26, "adr": 76, "occ": 54, "abSrc": "stima", "tags": ["lungo"], "mgmt": "Diretta OK", "reg": "Lombardia" },
-    { "id": "Castellanza", "dist": 18, "rail": "FNM (Malpensa Exp.)", "drivers": "Università LIUC + Humanitas", "saleMq": 1800, "rentMq": 12.10, "adr": 76, "occ": 52, "abSrc": "stima", "tags": ["lungo"], "mgmt": "Diretta OK", "reg": "Lombardia" },
-    { "id": "Legnano", "dist": 12, "rail": "S5 / Regionali FS", "drivers": "Polo Alto Milanese, Ospedale, alta liquidità", "saleMq": 2000, "rentMq": 12.07, "adr": 78, "occ": 61, "abSrc": "AirDNA", "tags": ["lungo", "ibrido"], "mgmt": "Diretta OK", "reg": "Lombardia" },
-    { "id": "Rho — Fiera / Mazzo", "dist": 6, "rail": "M1 / S5 / S6 / AV", "drivers": "Fiera Milano Rho, MIND, Ospedale Galeazzi", "saleMq": 2093, "rentMq": 14.00, "adr": 102, "occ": 62, "abSrc": "stima", "tags": ["airbnb", "ibrido"], "mgmt": "Diretta OK", "reg": "Lombardia" },
-    { "id": "Rho — Centro / Stazione", "dist": 6, "rail": "S5 / S6 / Regionali", "drivers": "Mercato più liquido (86+ annunci), pendolari", "saleMq": 2521, "rentMq": 13.44, "adr": 88, "occ": 58, "abSrc": "stima", "tags": ["ibrido"], "mgmt": "Diretta OK", "reg": "Lombardia" },
-    { "id": "Pero (M1 / Fiera)", "dist": 10, "rail": "Metro M1", "drivers": "Metro M1 + Fiera Milano (prezzo acquisto alto)", "saleMq": 2897, "rentMq": 13.92, "adr": 105, "occ": 65, "abSrc": "stima", "tags": ["airbnb"], "mgmt": "Diretta OK", "reg": "Lombardia" },
-    { "id": "Canegrate", "dist": 8, "rail": "Passante S5", "drivers": "Pendolari S5 (campione affitti ristretto: cautela)", "saleMq": 2054, "rentMq": 12.00, "adr": 68, "occ": 40, "abSrc": "stima", "tags": ["lungo"], "mgmt": "Diretta OK", "reg": "Lombardia" },
-    { "id": "Parabiago", "dist": 6, "rail": "Passante S5", "drivers": "S5 Milano (cantieri ferrovia = possibili sconti)", "saleMq": 2079, "rentMq": 11.50, "adr": 72, "occ": 45, "abSrc": "stima", "tags": ["lungo"], "mgmt": "Diretta OK", "reg": "Lombardia" },
-    { "id": "Magenta", "dist": 12, "rail": "Passante S6", "drivers": "Ospedale Fornaroli, bilocali da 77k €", "saleMq": 2008, "rentMq": 10.80, "adr": 70, "occ": 44, "abSrc": "stima", "tags": ["lungo"], "mgmt": "Diretta OK", "reg": "Lombardia" },
-    { "id": "Saronno", "dist": 17, "rail": "FNM Hub (Malpensa/S1/S3)", "drivers": "Snodo ferroviario primario, affitto medio 750 €", "saleMq": 2546, "rentMq": 13.11, "adr": 85, "occ": 55, "abSrc": "stima", "tags": ["ibrido"], "mgmt": "Diretta OK", "reg": "Lombardia" },
-    { "id": "Garbagnate Milanese", "dist": 11, "rail": "Passante S1 / S3", "drivers": "Ospedale Salvini, vicinanza MIND/Arese", "saleMq": 2226, "rentMq": 11.60, "adr": 76, "occ": 48, "abSrc": "stima", "tags": [], "mgmt": "Diretta OK", "reg": "Lombardia" },
-    { "id": "Bollate", "dist": 12, "rail": "Passante S1 / S3", "drivers": "Prossimità MIND/Galeazzi (caro senza asta)", "saleMq": 2547, "rentMq": 11.40, "adr": 88, "occ": 56, "abSrc": "stima", "tags": [], "mgmt": "Diretta OK", "reg": "Lombardia" },
-    { "id": "Vanzago", "dist": 0, "rail": "Passante S5", "drivers": "Base locale, mercato affitti molto sottile", "saleMq": 2223, "rentMq": 11.54, "adr": 72, "occ": 45, "abSrc": "stima", "tags": [], "mgmt": "Diretta OK", "reg": "Lombardia" },
-    { "id": "Gallarate", "dist": 25, "rail": "FS Hub (Malpensa/MI)", "drivers": "Aeroporto Malpensa, equipaggi, bilocali da 58k €", "saleMq": 1780, "rentMq": 11.33, "adr": 84, "occ": 62, "abSrc": "AirDNA", "tags": ["lungo", "airbnb", "ibrido"], "mgmt": "Diretta / Co-host", "reg": "Lombardia" },
-    { "id": "Busto Arsizio", "dist": 21, "rail": "FS + FNM Malpensa Exp.", "drivers": "Doppia stazione, bilocali da 65k €, 2 immobili OK", "saleMq": 1971, "rentMq": 11.64, "adr": 80, "occ": 58, "abSrc": "stima", "tags": ["lungo", "ibrido"], "mgmt": "Diretta / Co-host", "reg": "Lombardia" },
-    { "id": "Galliate (NO)", "dist": 28, "rail": "FNM Novara–Milano Cadorna", "drivers": "Confine Novara, prezzi bassissimi, spese quasi zero", "saleMq": 1350, "rentMq": 11.50, "adr": 70, "occ": 48, "abSrc": "stima", "tags": ["lungo"], "mgmt": "Diretta / Co-host", "reg": "Piemonte" },
-    { "id": "Novara", "dist": 35, "rail": "FS Milano–Torino (35m)", "drivers": "Univ. Piemonte Orientale + Ospedale, prezzi bassi", "saleMq": 1764, "rentMq": 10.80, "adr": 78, "occ": 58, "abSrc": "AirDNA", "tags": ["lungo"], "mgmt": "Co-host / PM", "reg": "Piemonte" },
-    { "id": "Abbiategrasso", "dist": 21, "rail": "Regionale / S9", "drivers": "Residenziale sud-ovest Milano", "saleMq": 1990, "rentMq": 10.50, "adr": 68, "occ": 42, "abSrc": "stima", "tags": [], "mgmt": "Diretta / Co-host", "reg": "Lombardia" },
-    { "id": "Monza", "dist": 26, "rail": "S7 / S8 / S9 / S11", "drivers": "Autodromo F1 + Ospedale (prezzi alti: solo aste)", "saleMq": 3298, "rentMq": 14.22, "adr": 111, "occ": 59, "abSrc": "AirDNA", "tags": ["airbnb"], "mgmt": "Diretta / Co-host", "reg": "Lombardia" },
-    { "id": "Varese", "dist": 42, "rail": "Passante S5 diretta! + FNM", "drivers": "Univ. Insubria + Ospedali, S5 diretta, bilocali da 63k €", "saleMq": 1850, "rentMq": 11.98, "adr": 86, "occ": 55, "abSrc": "stima", "tags": ["lungo"], "mgmt": "Co-host / PM", "reg": "Lombardia" },
-    { "id": "Arona (Lago Maggiore)", "dist": 46, "rail": "FS Milano–Domodossola", "drivers": "Turismo Lago Maggiore — miglior rapporto Prezzo/ADR", "saleMq": 2395, "rentMq": 10.50, "adr": 144, "occ": 52, "abSrc": "AirDNA", "tags": ["airbnb"], "mgmt": "PM / Co-host", "reg": "Piemonte" },
-    { "id": "Pavia", "dist": 43, "rail": "S13 / Regionali", "drivers": "Università + Policlinico San Matteo, 64% occ. 12 mesi", "saleMq": 2300, "rentMq": 11.65, "adr": 91, "occ": 64, "abSrc": "AirDNA", "tags": ["airbnb", "ibrido"], "mgmt": "PM / Co-host", "reg": "Lombardia" },
-    { "id": "Como (Camerlata / Perif.)", "dist": 38, "rail": "S11 / FNM Lago", "drivers": "Lago di Como — ADR record 192 € (solo perif./asta)", "saleMq": 2150, "rentMq": 13.00, "adr": 192, "occ": 58, "abSrc": "AirDNA", "tags": ["airbnb"], "mgmt": "PM / Co-host", "reg": "Lombardia" }
+    {
+      "id": "San Giorgio su Legnano",
+      "dist": 10,
+      "rail": "Confine Legnano / S5",
+      "drivers": "Corte Agnoletto, vicino Legnano e Canegrate",
+      "saleMq": 1950,
+      "rentMq": 12.26,
+      "adr": 76,
+      "occ": 54,
+      "abSrc": "stima",
+      "tags": [
+        "lungo"
+      ],
+      "mgmt": "Diretta OK",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Castellanza",
+      "dist": 18,
+      "rail": "FNM (Malpensa Exp.)",
+      "drivers": "Università LIUC + Humanitas",
+      "saleMq": 1800,
+      "rentMq": 12.1,
+      "adr": 76,
+      "occ": 52,
+      "abSrc": "stima",
+      "tags": [
+        "lungo"
+      ],
+      "mgmt": "Diretta OK",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Legnano",
+      "dist": 12,
+      "rail": "S5 / Regionali FS",
+      "drivers": "Polo Alto Milanese, Ospedale, alta liquidità",
+      "saleMq": 2000,
+      "rentMq": 12.07,
+      "adr": 78,
+      "occ": 61,
+      "abSrc": "AirDNA",
+      "tags": [
+        "lungo",
+        "ibrido"
+      ],
+      "mgmt": "Diretta OK",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Rho — Fiera / Mazzo",
+      "dist": 6,
+      "rail": "M1 / S5 / S6 / AV",
+      "drivers": "Fiera Milano Rho, MIND, Ospedale Galeazzi",
+      "saleMq": 2093,
+      "rentMq": 14.0,
+      "adr": 102,
+      "occ": 62,
+      "abSrc": "stima",
+      "tags": [
+        "airbnb",
+        "ibrido"
+      ],
+      "mgmt": "Diretta OK",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Rho — Centro / Stazione",
+      "dist": 6,
+      "rail": "S5 / S6 / Regionali",
+      "drivers": "Mercato più liquido (86+ annunci), pendolari",
+      "saleMq": 2521,
+      "rentMq": 13.44,
+      "adr": 88,
+      "occ": 58,
+      "abSrc": "stima",
+      "tags": [
+        "ibrido"
+      ],
+      "mgmt": "Diretta OK",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Pero (M1 / Fiera)",
+      "dist": 10,
+      "rail": "Metro M1",
+      "drivers": "Metro M1 + Fiera Milano (prezzo acquisto alto)",
+      "saleMq": 2897,
+      "rentMq": 13.92,
+      "adr": 105,
+      "occ": 65,
+      "abSrc": "stima",
+      "tags": [
+        "airbnb"
+      ],
+      "mgmt": "Diretta OK",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Canegrate",
+      "dist": 8,
+      "rail": "Passante S5",
+      "drivers": "Pendolari S5 (campione affitti ristretto: cautela)",
+      "saleMq": 2054,
+      "rentMq": 12.0,
+      "adr": 68,
+      "occ": 40,
+      "abSrc": "stima",
+      "tags": [
+        "lungo"
+      ],
+      "mgmt": "Diretta OK",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Parabiago",
+      "dist": 6,
+      "rail": "Passante S5",
+      "drivers": "S5 Milano (cantieri ferrovia = possibili sconti)",
+      "saleMq": 2079,
+      "rentMq": 11.5,
+      "adr": 72,
+      "occ": 45,
+      "abSrc": "stima",
+      "tags": [
+        "lungo"
+      ],
+      "mgmt": "Diretta OK",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Magenta",
+      "dist": 12,
+      "rail": "Passante S6",
+      "drivers": "Ospedale Fornaroli, bilocali da 77k €",
+      "saleMq": 2008,
+      "rentMq": 10.8,
+      "adr": 70,
+      "occ": 44,
+      "abSrc": "stima",
+      "tags": [
+        "lungo"
+      ],
+      "mgmt": "Diretta OK",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Saronno",
+      "dist": 17,
+      "rail": "FNM Hub (Malpensa/S1/S3)",
+      "drivers": "Snodo ferroviario primario, affitto medio 750 €",
+      "saleMq": 2546,
+      "rentMq": 13.11,
+      "adr": 85,
+      "occ": 55,
+      "abSrc": "stima",
+      "tags": [
+        "ibrido"
+      ],
+      "mgmt": "Diretta OK",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Garbagnate Milanese",
+      "dist": 11,
+      "rail": "Passante S1 / S3",
+      "drivers": "Ospedale Salvini, vicinanza MIND/Arese",
+      "saleMq": 2226,
+      "rentMq": 11.6,
+      "adr": 76,
+      "occ": 48,
+      "abSrc": "stima",
+      "tags": [],
+      "mgmt": "Diretta OK",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Bollate",
+      "dist": 12,
+      "rail": "Passante S1 / S3",
+      "drivers": "Prossimità MIND/Galeazzi (caro senza asta)",
+      "saleMq": 2547,
+      "rentMq": 11.4,
+      "adr": 88,
+      "occ": 56,
+      "abSrc": "stima",
+      "tags": [],
+      "mgmt": "Diretta OK",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Vanzago",
+      "dist": 0,
+      "rail": "Passante S5",
+      "drivers": "Base locale, mercato affitti molto sottile",
+      "saleMq": 2223,
+      "rentMq": 11.54,
+      "adr": 72,
+      "occ": 45,
+      "abSrc": "stima",
+      "tags": [],
+      "mgmt": "Diretta OK",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Gallarate",
+      "dist": 25,
+      "rail": "FS Hub (Malpensa/MI)",
+      "drivers": "Aeroporto Malpensa, equipaggi, bilocali da 58k €",
+      "saleMq": 1780,
+      "rentMq": 11.33,
+      "adr": 84,
+      "occ": 62,
+      "abSrc": "AirDNA",
+      "tags": [
+        "lungo",
+        "airbnb",
+        "ibrido"
+      ],
+      "mgmt": "Diretta / Co-host",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Busto Arsizio",
+      "dist": 21,
+      "rail": "FS + FNM Malpensa Exp.",
+      "drivers": "Doppia stazione, bilocali da 65k €, 2 immobili OK",
+      "saleMq": 1971,
+      "rentMq": 11.64,
+      "adr": 80,
+      "occ": 58,
+      "abSrc": "stima",
+      "tags": [
+        "lungo",
+        "ibrido"
+      ],
+      "mgmt": "Diretta / Co-host",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Galliate (NO)",
+      "dist": 28,
+      "rail": "FNM Novara–Milano Cadorna",
+      "drivers": "Confine Novara, prezzi bassissimi, spese quasi zero",
+      "saleMq": 1350,
+      "rentMq": 11.5,
+      "adr": 70,
+      "occ": 48,
+      "abSrc": "stima",
+      "tags": [
+        "lungo"
+      ],
+      "mgmt": "Diretta / Co-host",
+      "reg": "Piemonte"
+    },
+    {
+      "id": "Novara",
+      "dist": 35,
+      "rail": "FS Milano–Torino (35m)",
+      "drivers": "Univ. Piemonte Orientale + Ospedale, prezzi bassi",
+      "saleMq": 1764,
+      "rentMq": 10.8,
+      "adr": 78,
+      "occ": 58,
+      "abSrc": "AirDNA",
+      "tags": [
+        "lungo"
+      ],
+      "mgmt": "Co-host / PM",
+      "reg": "Piemonte"
+    },
+    {
+      "id": "Abbiategrasso",
+      "dist": 21,
+      "rail": "Regionale / S9",
+      "drivers": "Residenziale sud-ovest Milano",
+      "saleMq": 1990,
+      "rentMq": 10.5,
+      "adr": 68,
+      "occ": 42,
+      "abSrc": "stima",
+      "tags": [],
+      "mgmt": "Diretta / Co-host",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Monza",
+      "dist": 26,
+      "rail": "S7 / S8 / S9 / S11",
+      "drivers": "Autodromo F1 + Ospedale (prezzi alti: solo aste)",
+      "saleMq": 3298,
+      "rentMq": 14.22,
+      "adr": 111,
+      "occ": 59,
+      "abSrc": "AirDNA",
+      "tags": [
+        "airbnb"
+      ],
+      "mgmt": "Diretta / Co-host",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Varese",
+      "dist": 42,
+      "rail": "Passante S5 diretta! + FNM",
+      "drivers": "Univ. Insubria + Ospedali, S5 diretta, bilocali da 63k €",
+      "saleMq": 1850,
+      "rentMq": 11.98,
+      "adr": 86,
+      "occ": 55,
+      "abSrc": "stima",
+      "tags": [
+        "lungo"
+      ],
+      "mgmt": "Co-host / PM",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Arona (Lago Maggiore)",
+      "dist": 46,
+      "rail": "FS Milano–Domodossola",
+      "drivers": "Turismo Lago Maggiore — miglior rapporto Prezzo/ADR",
+      "saleMq": 2395,
+      "rentMq": 10.5,
+      "adr": 144,
+      "occ": 52,
+      "abSrc": "AirDNA",
+      "tags": [
+        "airbnb"
+      ],
+      "mgmt": "PM / Co-host",
+      "reg": "Piemonte"
+    },
+    {
+      "id": "Pavia",
+      "dist": 43,
+      "rail": "S13 / Regionali",
+      "drivers": "Università + Policlinico San Matteo, 64% occ. 12 mesi",
+      "saleMq": 2300,
+      "rentMq": 11.65,
+      "adr": 91,
+      "occ": 64,
+      "abSrc": "AirDNA",
+      "tags": [
+        "airbnb",
+        "ibrido"
+      ],
+      "mgmt": "PM / Co-host",
+      "reg": "Lombardia"
+    },
+    {
+      "id": "Como (Camerlata / Perif.)",
+      "dist": 38,
+      "rail": "S11 / FNM Lago",
+      "drivers": "Lago di Como — ADR record 192 € (solo perif./asta)",
+      "saleMq": 2150,
+      "rentMq": 13.0,
+      "adr": 192,
+      "occ": 58,
+      "abSrc": "AirDNA",
+      "tags": [
+        "airbnb"
+      ],
+      "mgmt": "PM / Co-host",
+      "reg": "Lombardia"
+    }
   ]
 }

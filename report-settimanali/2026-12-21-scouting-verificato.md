@@ -72,3 +72,16 @@
 | **Lurago Marinone**, Via Castello 39 (`B2433024`) | 03/02/2027 | 134.000 € | **DATA < 45 GIORNI + FUORI BUDGET**. |
 | **Aste Gennaio 2027** (Rho Via Olona 40 · Varese Via Presolana 3 · Gallarate V.le Milano 73 · Busto A. Via Indipendenza) | 14–21/01/2027 | 63k–89k € | **DATA TROPPO VICINA (< 45 giorni)** — escluse per regola permanente. |
 | **Busto Arsizio** Via Eritrea 1 (78k €) & Via Giuliani e Dalmati 11 (79k €) | Mercato Libero | 78k–79k € | **GIÀ VENDUTI** (verificato su schede Tempocasa il 21/12/2026). |
+
+---
+
+## 4. Segnalazioni dell'Utente Analizzate (Coda GitHub Issues)
+
+### Issue #1 — Canegrate, Largo Giovane Italia 9 *(Casa vista con Giacomo · 8 km da Vanzago)*
+- **Link:** https://class.remax.it/vendita-appartamento/canegrate/canegrate-37881268-1
+- **Dati verificati:** **110.000 €** (2.391 €/mq) · **Monolocale 46 mq** (44 calpestabili) piano terra + giardino + **box incluso** · Corte di recente costruzione in **Classe A2** (57,18 kWh/mq) · Ottimo stato, doppi vetri, aria condizionata, centralizzato con contabilizzatore · **Non arredato** · Spese condominiali non indicate (stimate 90 €/m).
+- **Lavori & Arredo:** **1.000 €** piccoli ritocchi + **5.500 €** arredo completo → **CAPEX ~128.076 €** (acquisto da privato, imposta registro 9%) oppure **~134.626 €** se venduto da impresa costruttrice con **IVA 10% seconda casa (11.600 €)**.
+- **Rendimenti netti 2026:**
+  - **Affitto Lungo Termine (600 €/m, 4+4 al 21%):** **2,84% netto** (3.637 €/anno; **2,70%** se IVA costruttore). Anche a 650 €/m arriva a 3,16% (o 3,26% col 3+2 concordato 10% a 580 €/m). **Sotto target 5% e sotto paracadute 4%.**
+  - **Airbnb (70 € ADR @ 42% occ.):** **1,25% netto diretto** / **−0,73% con PM** (Canegrate non ha domanda turistica/fieristica).
+- **Verdetto:** **SCONSIGLIATO PER INVESTIMENTO A REDDITO** — immobile eccellente come prima casa, ma a 110.000 € rende meno di metà rispetto alle alternative già in portale (San Giorgio su Legnano 5,39% a 2 km con CAPEX 87k €, Gallarate Asta 5,71% con CAPEX 103,7k €).
