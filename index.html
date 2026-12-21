@@ -37,14 +37,20 @@
     body {
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    input[type="number"], input[type="text"], select {
+    input[type="number"], input[type="text"], textarea, select {
       background-color: var(--background);
       color: var(--foreground);
       border: 1px solid var(--border);
     }
-    input[type="number"]:focus, input[type="text"]:focus, select:focus {
+    input[type="number"]:focus, input[type="text"]:focus, textarea:focus, select:focus {
       outline: 2px solid var(--primary);
       outline-offset: -1px;
+    }
+    .badge-user {
+      background-color: color-mix(in srgb, var(--warning) 20%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 48%, transparent);
+      font-weight: 700;
     }
     .badge-ok {
       background-color: color-mix(in srgb, var(--success) 16%, transparent);
@@ -140,6 +146,9 @@
         </button>
         <button id="navChk" onclick="switchMainTab('chk')" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
           5. Checklist Due Diligence
+        </button>
+        <button id="navSubmit" onclick="switchMainTab('submit')" class="px-3.5 py-2 rounded-lg border-2 border-[var(--primary)] bg-[var(--background)] text-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] cursor-pointer">
+          6. + Invia Link da Analizzare
         </button>
       </div>
     </div>
@@ -560,6 +569,112 @@
         </div>
       </div>
       <div id="chkSections" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 6: INVIA LINK DA ANALIZZARE (CODA ONLINE GITHUB + CHAT)         -->
+    <!-- =================================================================== -->
+    <div id="viewSubmit" class="space-y-4 hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+        <!-- Form Card -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3.5 text-xs">
+          <div class="border-b border-[var(--card-border)] pb-2.5">
+            <h2 class="text-sm font-bold">Invia uno o più link di annunci da analizzare</h2>
+            <p class="text-[var(--muted-foreground)] mt-0.5">
+              Supporta Immobiliare.it, Idealista, Tempocasa, Casa.it, Subito, Portale Vendite Pubbliche (PVP), Astalegale e AsteGiudiziarie.
+            </p>
+          </div>
+
+          <div class="space-y-1">
+            <label for="subLinks" class="font-semibold block">Link agli annunci (uno per riga) *</label>
+            <textarea id="subLinks" rows="4" placeholder="https://www.immobiliare.it/annunci/...&#10;https://pvp.giustizia.it/pvp/it/detail_annuncio.page?idAnnuncio=..." class="w-full rounded-lg p-2.5 text-xs font-mono"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label for="subChannel" class="font-semibold block">Canale</label>
+              <select id="subChannel" class="w-full rounded-lg px-2.5 py-2 text-xs">
+                <option value="Auto">Auto-rileva dal link</option>
+                <option value="Mercato Libero">Mercato Libero</option>
+                <option value="Asta Giudiziaria">Asta Giudiziaria (verifica PDF PVP)</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label for="subCity" class="font-semibold block">Comune / Zona (opzionale)</label>
+              <input id="subCity" type="text" placeholder="es. Legnano, Pavia, Arona..." class="w-full rounded-lg px-2.5 py-2 text-xs" />
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label for="subNotes" class="font-semibold block">Note o richieste specifiche (opzionale)</label>
+            <textarea id="subNotes" rows="2" placeholder="es. Prezzo trattabile a 72.000 € · Verifica se è libero · Valuta soprattutto Airbnb" class="w-full rounded-lg p-2.5 text-xs"></textarea>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="submitLinksToGitHub()" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">
+              Invia alla Coda Online (GitHub) ↗
+            </button>
+            <button onclick="copyLinksForChat()" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--foreground)] font-medium cursor-pointer">
+              Copia per analisi immediata in Chat
+            </button>
+            <button onclick="clearSubmitForm()" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+              Pulisci
+            </button>
+          </div>
+
+          <div id="subFeedback" class="hidden rounded-lg p-2.5 text-xs font-medium"></div>
+
+          <!-- 3-step workflow helper -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-[var(--card-border)] text-[11px]">
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--foreground)]">1. Inserisci in Coda</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Clicca <strong>Invia alla Coda Online</strong> e conferma con 1 clic su GitHub (etichetta <code>da-analizzare</code>).</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--foreground)]">2. Analisi AI Completa</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Ogni lunedì alle 09:00 (o subito scrivendo in chat <em>"analizza i link in coda"</em>) verifico annuncio, PDF PVP, lavori e rese 2026.</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--foreground)]">3. Pubblicazione Live</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">L'immobile entra nel portale con badge <strong>★ SEGNALATO DA TE</strong> e la segnalazione viene chiusa con il verdetto.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live GitHub Queue Card -->
+        <div class="lg:col-span-5 space-y-4 text-xs">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2">
+              <div>
+                <h2 class="text-sm font-bold">Coda Live su GitHub</h2>
+                <p class="text-[var(--muted-foreground)]">Segnalazioni aperte con etichetta <code>da-analizzare</code></p>
+              </div>
+              <button onclick="loadGitHubQueue()" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer font-medium">
+                ↻ Aggiorna
+              </button>
+            </div>
+            <div id="queueOpenList" class="space-y-2 text-[var(--muted-foreground)]">
+              Caricamento coda da GitHub...
+            </div>
+            <div class="pt-1 border-t border-[var(--card-border)] flex justify-between items-center text-[11px]">
+              <a href="https://github.com/aprescindere23/investimenti-vanzago/issues?q=is%3Aissue+label%3Ada-analizzare" target="_blank" rel="noopener noreferrer" class="text-[var(--primary)] hover:underline">Apri tutte le segnalazioni su GitHub ↗</a>
+              <span id="queueUpdatedAt" class="text-[var(--muted-foreground)]"></span>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+            <div class="border-b border-[var(--card-border)] pb-2">
+              <h3 class="text-sm font-semibold">Segnalazioni Già Analizzate</h3>
+              <p class="text-[var(--muted-foreground)]">Storico verdetti chiusi (etichetta <code>analizzato</code>)</p>
+            </div>
+            <div id="queueDoneList" class="space-y-2 text-[var(--muted-foreground)]">
+              Nessuna segnalazione ancora chiusa.
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
 
   </div>
@@ -1300,13 +1415,21 @@
     const fmtPct2 = (n) => (n * 100).toFixed(2).replace('.', ',') + '%';
 
     function switchMainTab(tab) {
-      const map = { deals: 'Deals', map: 'Map', sim: 'Sim', strat: 'Strat', chk: 'Chk' };
+      const map = { deals: 'Deals', map: 'Map', sim: 'Sim', strat: 'Strat', chk: 'Chk', submit: 'Submit' };
       Object.entries(map).forEach(([k, suffix]) => {
-        document.getElementById('view' + suffix).classList.toggle('hidden', k !== tab);
-        document.getElementById('nav' + suffix).className = k === tab
-          ? 'px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer'
-          : 'px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer';
+        const viewEl = document.getElementById('view' + suffix);
+        const navEl = document.getElementById('nav' + suffix);
+        if (viewEl) viewEl.classList.toggle('hidden', k !== tab);
+        if (!navEl) return;
+        if (k === tab) {
+          navEl.className = 'px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer';
+        } else if (k === 'submit') {
+          navEl.className = 'px-3.5 py-2 rounded-lg border-2 border-[var(--primary)] bg-[var(--background)] text-[var(--primary)] font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] cursor-pointer';
+        } else {
+          navEl.className = 'px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer';
+        }
       });
+      if (tab === 'submit') loadGitHubQueue();
     }
 
     function computeModel(inp) {
@@ -1446,6 +1569,7 @@
                 <div class="space-y-1">
                   <div class="flex flex-wrap items-center gap-1.5">
                     ${isNew ? `<span class="px-2 py-0.5 rounded-full badge-new text-[11px]">★ NOVITÀ</span>` : `<span class="px-2 py-0.5 rounded-full border border-[var(--card-border)] text-[var(--muted-foreground)] text-[11px]">Confermato${d.addedDate ? ' · dal ' + d.addedDate : ''}</span>`}
+                    ${d.userSubmitted ? `<span class="px-2 py-0.5 rounded-full badge-user text-[11px]">★ SEGNALATO DA TE</span>` : ''}
                     <span class="px-2 py-0.5 rounded-full font-semibold ${d.channel === 'asta' ? 'badge-info' : 'border border-[var(--border)] text-[var(--muted-foreground)]'}">${d.channelLabel}</span>
                     <span class="px-2 py-0.5 rounded-full font-semibold ${d.verdictCls}">${d.verdict}</span>
                     <span class="text-[var(--muted-foreground)]">${d.dist} km da Vanzago · ${d.mq} mq</span>
@@ -1857,6 +1981,140 @@
         </div>`).join('');
     }
 
+    // TAB 6: Submit Custom Links & Live GitHub Queue
+    const GH_REPO = 'aprescindere23/investimenti-vanzago';
+    function parseSubmittedUrls() {
+      const raw = (document.getElementById('subLinks').value || '').trim();
+      const lines = raw.split(/\s+/).map(s => s.trim()).filter(Boolean);
+      const urls = lines.filter(s => /^https?:\/\/\S+/i.test(s));
+      return { raw, urls };
+    }
+    function showSubFeedback(msg, type) {
+      const el = document.getElementById('subFeedback');
+      if (!el) return;
+      el.className = `rounded-lg p-2.5 text-xs font-medium ${type === 'ok' ? 'badge-ok' : (type === 'err' ? 'badge-no' : 'badge-info')}`;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+    function clearSubmitForm() {
+      document.getElementById('subLinks').value = '';
+      document.getElementById('subCity').value = '';
+      document.getElementById('subNotes').value = '';
+      document.getElementById('subChannel').value = 'Auto';
+      document.getElementById('subFeedback').classList.add('hidden');
+    }
+    function submitLinksToGitHub() {
+      const { urls } = parseSubmittedUrls();
+      if (!urls.length) {
+        showSubFeedback('Incolla almeno un link valido che inizi con http:// o https://', 'err');
+        return;
+      }
+      const channel = document.getElementById('subChannel').value;
+      const city = document.getElementById('subCity').value.trim();
+      const notes = document.getElementById('subNotes').value.trim();
+      const today = new Date().toLocaleDateString('it-IT');
+      const titlePrefix = city ? `[Da analizzare] ${city}` : `[Da analizzare] ${urls.length === 1 ? '1 annuncio' : urls.length + ' annunci'}`;
+      const title = `${titlePrefix} (${today})`;
+      const bodyLines = [
+        '### Link segnalati da analizzare',
+        ...urls.map(u => `- ${u}`),
+        '',
+        `- **Canale:** ${channel}`,
+        city ? `- **Comune / Zona:** ${city}` : null,
+        notes ? `- **Note utente:** ${notes}` : null,
+        '',
+        '_Segnalazione inviata dal Portale Investimenti Immobiliari. Verrà analizzata automaticamente (verifica dati/PDF PVP, stima lavori/arredo, rendimenti 2026) e aggiunta a `data.json`._'
+      ].filter(x => x !== null).join('\n');
+
+      const issueUrl = `https://github.com/${GH_REPO}/issues/new?labels=${encodeURIComponent('da-analizzare')}&title=${encodeURIComponent(title)}&body=${encodeURIComponent(bodyLines)}`;
+      window.open(issueUrl, '_blank', 'noopener,noreferrer');
+      showSubFeedback('Aperta scheda GitHub pre-compilata: premi "Create" su GitHub per mettere i link in coda! Poi clicca "↻ Aggiorna" qui a destra.', 'ok');
+    }
+    async function copyLinksForChat() {
+      const { urls } = parseSubmittedUrls();
+      if (!urls.length) {
+        showSubFeedback('Incolla almeno un link valido prima di copiare.', 'err');
+        return;
+      }
+      const channel = document.getElementById('subChannel').value;
+      const city = document.getElementById('subCity').value.trim();
+      const notes = document.getElementById('subNotes').value.trim();
+      const promptTxt = [
+        'Analizza questi annunci che ti segnalo applicando tutte le nostre regole 2026 (Lungo vs Airbnb Dir./PM, verifica PDF PVP se asta, scarta se occupato/vizi, stima lavori/arredo/arretrati art. 63) e inseriscili nel portale (data.json + artefatto + GitHub Pages) con badge "SEGNALATO DA TE":',
+        ...urls.map(u => '- ' + u),
+        channel !== 'Auto' ? 'Canale: ' + channel : '',
+        city ? 'Comune/Zona: ' + city : '',
+        notes ? 'Note: ' + notes : ''
+      ].filter(Boolean).join('\n');
+      try {
+        await navigator.clipboard.writeText(promptTxt);
+        showSubFeedback('Testo copiato negli appunti! Incollalo subito nella chat Antigravity per l\'analisi immediata.', 'ok');
+      } catch (e) {
+        showSubFeedback('Copia manuale: seleziona i link e incollali direttamente nella chat Antigravity.', 'info');
+      }
+    }
+    function extractUrlsFromText(txt) {
+      return (txt || '').match(/https?:\/\/[^\s)<>"]+/gi) || [];
+    }
+    function escHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    async function loadGitHubQueue() {
+      const openEl = document.getElementById('queueOpenList');
+      const doneEl = document.getElementById('queueDoneList');
+      const navBtn = document.getElementById('navSubmit');
+      if (!openEl || !doneEl) return;
+      try {
+        const [resOpen, resDone] = await Promise.all([
+          fetch(`https://api.github.com/repos/${GH_REPO}/issues?labels=da-analizzare&state=open&per_page=20`, { cache: 'no-store' }),
+          fetch(`https://api.github.com/repos/${GH_REPO}/issues?labels=analizzato&state=all&per_page=10`, { cache: 'no-store' })
+        ]);
+        if (!resOpen.ok) throw new Error('HTTP ' + resOpen.status);
+        const openIssues = (await resOpen.json()).filter(i => !i.pull_request);
+        const doneIssues = resDone.ok ? (await resDone.json()).filter(i => !i.pull_request) : [];
+
+        if (navBtn) {
+          navBtn.textContent = openIssues.length > 0
+            ? `6. + Invia Link (${openIssues.length} in coda)`
+            : '6. + Invia Link da Analizzare';
+        }
+        const tsEl = document.getElementById('queueUpdatedAt');
+        if (tsEl) tsEl.textContent = 'Aggiornato: ' + new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+
+        if (!openIssues.length) {
+          openEl.innerHTML = '<div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">Nessun link in attesa di analisi. Usa il modulo qui a sinistra per segnalare un annuncio!</div>';
+        } else {
+          openEl.innerHTML = openIssues.map(iss => {
+            const links = extractUrlsFromText(iss.body);
+            const dt = new Date(iss.created_at).toLocaleDateString('it-IT');
+            return `
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <a href="${iss.html_url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--foreground)] hover:text-[var(--primary)] no-underline">#${iss.number} · ${escHtml(iss.title)}</a>
+                  <span class="px-1.5 py-0.5 rounded badge-info text-[10px] shrink-0">In coda · ${dt}</span>
+                </div>
+                ${links.length ? `<div class="space-y-0.5">${links.slice(0, 3).map(u => `<div class="truncate"><a href="${u}" target="_blank" rel="noopener noreferrer" class="text-[var(--primary)] hover:underline">${escHtml(u)}</a></div>`).join('')}</div>` : ''}
+              </div>`;
+          }).join('');
+        }
+
+        if (!doneIssues.length) {
+          doneEl.innerHTML = '<div class="text-[var(--muted-foreground)]">Nessuna segnalazione ancora chiusa.</div>';
+        } else {
+          doneEl.innerHTML = doneIssues.map(iss => {
+            const dt = new Date(iss.updated_at).toLocaleDateString('it-IT');
+            return `
+              <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-between gap-2">
+                <a href="${iss.html_url}" target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--foreground)] hover:text-[var(--primary)] no-underline truncate">#${iss.number} · ${escHtml(iss.title)}</a>
+                <span class="px-1.5 py-0.5 rounded badge-ok text-[10px] shrink-0">Analizzato · ${dt}</span>
+              </div>`;
+          }).join('');
+        }
+      } catch (e) {
+        openEl.innerHTML = `<div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">Impossibile leggere la coda in anteprima offline/sandbox. <a href="https://github.com/${GH_REPO}/issues?q=is%3Aissue+label%3Ada-analizzare" target="_blank" rel="noopener noreferrer" class="text-[var(--primary)] underline">Apri la coda direttamente su GitHub ↗</a></div>`;
+      }
+    }
+
     function renderAll() {
       updateMetaAndCounts();
       initZones();
@@ -1868,6 +2126,7 @@
       switchMainTab('deals');
       renderChecklist();
       syncThemeButton();
+      loadGitHubQueue();
     }
 
     async function bootstrapPortal() {

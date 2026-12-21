@@ -39,10 +39,19 @@ FORMATO REPORT SETTIMANALE:
 3. Schede dettagliate con verifica documentale/stato (impianti, sanatorie, spese condominiali, vincoli) e pro/contro.
 4. Mini-tabella "Scartati dopo verifica documentale" (occupati, vizi strutturali o fuori budget).
 
+CODA LINK SEGNALATI DALL'UTENTE (OBBLIGATORIA):
+- Prima di iniziare lo scouting generico, controlla tutte le segnalazioni aperte dell'utente su GitHub:
+  `gh issue list -R aprescindere23/investimenti-vanzago --label da-analizzare --state open --json number,title,body,createdAt`
+- Per ogni link contenuto in una Issue aperta:
+  1. Apri e verifica l'annuncio reale (se è un'asta, scarica e leggi anche Avviso di Vendita e Perizia CTU dal PVP).
+  2. Applica le stesse identiche regole di verifica (stima lavori/sanatoria, arredo, arretrati art. 63, calcolo rendimenti 2026 Lungo/Airbnb Dir./PM, Paracadute Lungo, scarto se occupato o con vizi gravi).
+  3. Se promosso (o comunque utile come confronto richiesto dall'utente), aggiungilo in `data.json` dentro `deals` con `"isNew": true`, `"userSubmitted": true` e `"addedDate": "GG Mmm YYYY"`; se è un'asta scartata (occupata/vizi/fuori budget), aggiungila in `rejectedAuctions` con `"isNew": true` e motivazione esatta.
+  4. Al termine del push su `main`, commenta la Issue con il verdetto sintetico (CAPEX, rese nette 2026, pro/contro ed esito), aggiungi l'etichetta `analizzato`, rimuovi `da-analizzare` e chiudi la Issue (`gh issue close`).
+
 AGGIORNAMENTO AUTOMATICO DEL SITO WEB (GITHUB PAGES):
 - Al termine dell'analisi, clona o aggiorna il repository GitHub `aprescindere23/investimenti-vanzago` (branch `main`):
   1. Salva il report completo in `report-settimanali/YYYY-MM-DD-scouting-verificato.md`.
-  2. Aggiorna `data.json` (`meta`, `deals`, `rejectedAuctions` e aggiungi una nuova voce in testa a `history` con il link al report MD), impostando `"isNew": true` e `"addedDate": "GG Mmm YYYY"` sui nuovi annunci/scarti della settimana e `"isNew": false` su quelli già presenti nelle settimane precedenti, poi valida con `jq`.
+  2. Aggiorna `data.json` (`meta`, `deals`, `rejectedAuctions` e aggiungi una nuova voce in testa a `history` con il link al report MD), impostando `"isNew": true` e `"addedDate": "GG Mmm YYYY"` sui nuovi annunci/scarti della settimana (e `"userSubmitted": true` su quelli segnalati dall'utente) e `"isNew": false` su quelli già presenti nelle settimane precedenti, poi valida con `jq`.
   3. Esegui `git commit` e `git push` su `main` (o tramite PR se richiesto dalla policy del branch) così GitHub Pages aggiorna automaticamente https://aprescindere23.github.io/investimenti-vanzago/ in ~60 secondi.
 ```
 
