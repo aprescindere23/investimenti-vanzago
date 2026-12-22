@@ -57,7 +57,7 @@ MONITORAGGIO RISPOSTE AGENZIE SU GMAIL (ETICHETTA `Investimenti/Agenzie` · `Lab
 AGGIORNAMENTO AUTOMATICO DEL SITO WEB (GITHUB PAGES):
 - Al termine dell'analisi, clona o aggiorna il repository GitHub `aprescindere23/investimenti-vanzago` (branch `main`):
   1. Salva il report completo in `report-settimanali/YYYY-MM-DD-scouting-verificato.md`.
-  2. Aggiorna `data.json` (`meta`, `deals`, `rejectedAuctions` e aggiungi una nuova voce in testa a `history` con il link al report MD), impostando `"isNew": true` e `"addedDate": "GG Mmm YYYY"` sui nuovi annunci/scarti della settimana (e `"userSubmitted": true` su quelli segnalati dall'utente) e `"isNew": false` su quelli già presenti nelle settimane precedenti, poi valida con `jq`.
+  2. Aggiorna `data.json` (`meta`, `deals`, `rejectedAuctions` e aggiungi una nuova voce in testa a `history` con il link al report MD), assegnando a ogni annuncio un `"dealId"` univoco in formato slug (es. `"legnano-achilli-7"`, necessario per collegare automaticamente i thread Gmail delle agenzie), impostando `"isNew": true` e `"addedDate": "GG Mmm YYYY"` sui nuovi annunci/scarti della settimana (e `"userSubmitted": true` su quelli segnalati dall'utente) e `"isNew": false` su quelli già presenti nelle settimane precedenti, poi valida con `jq`.
   3. Esegui `git commit` e `git push` su `main` (o tramite PR se richiesto dalla policy del branch) così GitHub Pages aggiorna automaticamente https://aprescindere23.github.io/investimenti-vanzago/ in ~60 secondi.
 ```
 

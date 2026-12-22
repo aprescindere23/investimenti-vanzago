@@ -71,7 +71,8 @@
       "agencyName": "Cardea Immobiliare (Alex Mihai)",
       "agencyEmail": "info@cardeaimmobiliare.it",
       "agencyPhone": "0331 056427 / 324 086 4992",
-      "agencyRef": "Cast4"
+      "agencyRef": "Cast4",
+      "dealId": "legnano-achilli-7"
     },
     {
       "isNew": true,
@@ -109,7 +110,8 @@
       "agencyName": "Tempocasa Novara (Mattia Broggio)",
       "agencyEmail": "",
       "agencyPhone": "0321 34314",
-      "agencyRef": "NB450"
+      "agencyRef": "NB450",
+      "dealId": "novara-univ-nb450"
     },
     {
       "isNew": false,
@@ -148,7 +150,8 @@
       "agencyName": "RE/MAX Class (Samuele Stefano)",
       "agencyEmail": "",
       "agencyPhone": "02 47927084",
-      "agencyRef": "37881268-1"
+      "agencyRef": "37881268-1",
+      "dealId": "canegrate-giovane-italia-9"
     },
     {
       "isNew": false,
@@ -186,7 +189,8 @@
       "agencyName": "Custode G.I.V.G. s.r.l. (Delegato Avv. Silvia Marini)",
       "agencyEmail": "visite.ba@givg.it",
       "agencyPhone": "0331 322665",
-      "agencyRef": "RGE 103/2022 · B2444342"
+      "agencyRef": "RGE 103/2022 · B2444342",
+      "dealId": "gallarate-vigorelli-43"
     },
     {
       "isNew": false,
@@ -224,7 +228,8 @@
       "agencyName": "Custode G.I.V.G. s.r.l. — Tribunale Busto Arsizio",
       "agencyEmail": "visite.ba@givg.it",
       "agencyPhone": "0331 322665",
-      "agencyRef": "RGE 95/2026 · PVP 4668460"
+      "agencyRef": "RGE 95/2026 · PVP 4668460",
+      "dealId": "sangiorgio-gerli-13"
     },
     {
       "isNew": false,
@@ -262,7 +267,8 @@
       "agencyName": "Tempocasa Pavia Giardino",
       "agencyEmail": "paviagiardino@tempocasa.it",
       "agencyPhone": "0382 403726",
-      "agencyRef": "Gio116"
+      "agencyRef": "Gio116",
+      "dealId": "pavia-bosco-gio116"
     },
     {
       "isNew": false,
@@ -299,7 +305,8 @@
       "agencyName": "SIM Immobiliare Novara",
       "agencyEmail": "",
       "agencyPhone": "",
-      "agencyRef": "T2361"
+      "agencyRef": "T2361",
+      "dealId": "galliate-cavour-13"
     },
     {
       "isNew": false,
@@ -336,7 +343,8 @@
       "agencyName": "Tempocasa Arona",
       "agencyEmail": "",
       "agencyPhone": "0322 011436",
-      "agencyRef": "12306383"
+      "agencyRef": "12306383",
+      "dealId": "arona-mazzini-6"
     },
     {
       "isNew": false,
@@ -373,7 +381,8 @@
       "agencyName": "Tempocasa Busto Arsizio",
       "agencyEmail": "bustoarsizio@tempocasa.it",
       "agencyPhone": "0331 1463962",
-      "agencyRef": "CORR11"
+      "agencyRef": "CORR11",
+      "dealId": "busto-corridoni-11"
     },
     {
       "isNew": false,
@@ -410,7 +419,8 @@
       "agencyName": "Qualityeffe (Giuseppe Favale)",
       "agencyEmail": "info@qualityeffe.com",
       "agencyPhone": "02 48019748",
-      "agencyRef": "GF_Fratelli Bandiera 7"
+      "agencyRef": "GF_Fratelli Bandiera 7",
+      "dealId": "gallarate-bandiera-7"
     }
   ],
   "rejectedAuctions": [

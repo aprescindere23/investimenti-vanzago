@@ -37,12 +37,12 @@
     body {
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    input[type="number"], input[type="text"], textarea, select {
+    input[type="number"], input[type="text"], input[type="password"], input[type="url"], textarea, select {
       background-color: var(--background);
       color: var(--foreground);
       border: 1px solid var(--border);
     }
-    input[type="number"]:focus, input[type="text"]:focus, textarea:focus, select:focus {
+    input[type="number"]:focus, input[type="text"]:focus, input[type="password"]:focus, input[type="url"]:focus, textarea:focus, select:focus {
       outline: 2px solid var(--primary);
       outline-offset: -1px;
     }
@@ -95,6 +95,20 @@
     .row-new {
       background-color: color-mix(in srgb, var(--primary) 6%, transparent);
     }
+    .msg-me {
+      background-color: color-mix(in srgb, var(--primary) 8%, var(--background));
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--card-border));
+      border-left: 3px solid var(--primary);
+    }
+    .msg-agency {
+      background-color: color-mix(in srgb, var(--success) 10%, var(--background));
+      border: 1px solid color-mix(in srgb, var(--success) 38%, var(--card-border));
+      border-left: 3px solid var(--success);
+    }
+    .thread-box-reply {
+      border-color: color-mix(in srgb, var(--success) 55%, var(--border));
+      background-color: color-mix(in srgb, var(--success) 4%, var(--background));
+    }
   </style>
   <script>
     (function initTheme() {
@@ -124,6 +138,9 @@
           <span class="px-2 py-0.5 rounded-full badge-ok">Airbnb Dir. ≥ 8%</span>
           <span class="px-2 py-0.5 rounded-full badge-warn">Airbnb PM ≥ 7%</span>
           <span class="px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">Aste ≥ 45 gg · Solo Libere</span>
+          <button id="hdrGmailBtn" onclick="openGmailSetupModal()" class="px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer font-medium" title="Configura invio email diretto e sincronizzazione thread Gmail">
+            ⚙ Gmail Live
+          </button>
           <button id="themeToggle" onclick="toggleTheme()" class="px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer font-medium" title="Cambia tema chiaro/scuro">
             Tema
           </button>
@@ -196,11 +213,37 @@
         </button>
       </div>
 
+      <!-- Gmail Live Agency Sync Bar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 text-xs space-y-2">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+          <div class="space-y-0.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <strong class="text-sm">💬 Scambi &amp; Risposte Agenzie (Gmail Live)</strong>
+              <span id="gmailStatusBadge" class="px-2 py-0.5 rounded-full badge-warn font-semibold">● Da configurare</span>
+              <span id="gmailRepliesBadge" class="hidden px-2 py-0.5 rounded-full badge-ok font-semibold"></span>
+            </div>
+            <div id="gmailStatusSub" class="text-[var(--muted-foreground)]">
+              Configura il bridge gratuito Google Apps Script (90 sec, 1 volta sola) per inviare email e aggiornare i thread di ogni annuncio direttamente da qui.
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="btnSyncGmail" onclick="syncGmailThreads()" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">
+              ↻ Verifica Risposte Agenzie
+            </button>
+            <button onclick="openGmailSetupModal()" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer">
+              ⚙ Configura Gmail Live
+            </button>
+          </div>
+        </div>
+        <div id="gmailSyncBanner" class="hidden rounded-lg p-2.5 text-xs font-medium"></div>
+      </div>
+
       <!-- Filter pills for deals -->
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex flex-wrap gap-1.5">
           <button id="dfAll" onclick="setDealFilter('all')" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Tutti (7)</button>
           <button id="dfNew" onclick="setDealFilter('new')" class="px-3 py-1.5 rounded-lg border-2 border-[var(--primary)] bg-[var(--card)] text-[var(--primary)] font-semibold cursor-pointer">★ Solo Novità (3)</button>
+          <button id="dfThreads" onclick="setDealFilter('threads')" class="hidden px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">💬 Con Scambi / Risposte (0)</button>
           <button id="dfAsta" onclick="setDealFilter('asta')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">Solo Aste Libere (2)</button>
           <button id="dfMl" onclick="setDealFilter('ml')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">Mercato Libero (5)</button>
           <button id="dfOk" onclick="setDealFilter('ok')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">Già OK a Target (5)</button>
@@ -210,6 +253,9 @@
 
       <!-- Promoted Deal Cards -->
       <div id="dealsContainer" class="space-y-3"></div>
+
+      <!-- Unmatched Agency Threads (if any in Investimenti/Agenzie without [ID:...]) -->
+      <div id="unmatchedThreadsBox" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs"></div>
 
       <!-- Rejected Auctions Audit Table -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
@@ -680,16 +726,25 @@
   </div>
 
   <!-- =================================================================== -->
-  <!-- MODAL: INVIA / PREPARA EMAIL AGENZIA O CUSTODE ASTA                 -->
+  <!-- MODAL: INVIA / RISPONDI EMAIL AGENZIA O CUSTODE ASTA                -->
   <!-- =================================================================== -->
   <div id="emailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5" style="background-color: rgba(15, 23, 42, 0.65);" onclick="if (event.target === this) closeEmailModal()">
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-4 sm:p-5 space-y-3.5 text-xs shadow-xl">
       <div class="flex items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
         <div>
-          <h3 class="text-sm font-bold">✉ Contatta Agenzia / Custode — Richiesta Informazioni</h3>
+          <h3 id="emModalTitle" class="text-sm font-bold">✉ Contatta Agenzia / Custode — Invio Diretto Gmail</h3>
           <div id="emAgencyMeta" class="text-[var(--muted-foreground)] mt-0.5"></div>
         </div>
         <button onclick="closeEmailModal()" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--error)] cursor-pointer font-semibold">✕</button>
+      </div>
+
+      <div id="emReplyBanner" class="hidden rounded-lg p-2.5 badge-info text-xs"></div>
+
+      <div id="emNoConfigWarn" class="hidden rounded-lg p-2.5 badge-warn text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <span><strong>Gmail Live non ancora configurato:</strong> collegalo in 90 sec per inviare direttamente da questo pulsante e aggiornare il thread dell'annuncio.</span>
+        <button onclick="closeEmailModal(); openGmailSetupModal();" class="shrink-0 px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">
+          ⚙ Configura ora
+        </button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -703,7 +758,7 @@
         </div>
       </div>
 
-      <div class="space-y-1">
+      <div id="emSubjectWrap" class="space-y-1">
         <label for="emSubject" class="font-semibold block">Oggetto</label>
         <input id="emSubject" type="text" class="w-full rounded-lg px-2.5 py-2 text-xs" />
       </div>
@@ -713,19 +768,81 @@
         <textarea id="emBody" rows="11" class="w-full rounded-lg p-2.5 text-xs leading-relaxed"></textarea>
       </div>
 
-      <div class="flex flex-wrap gap-2 pt-1">
-        <button onclick="openInGmailWeb()" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <button id="btnSendDirect" onclick="sendEmailDirectly()" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold cursor-pointer">
+          ✉ Invia Ora Direttamente
+        </button>
+        <button onclick="openInGmailWeb()" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer">
           Apri in Gmail Web ↗
         </button>
-        <button onclick="openInMailClient()" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer">
-          Apri in Outlook / Mail
+        <button onclick="openInMailClient()" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium cursor-pointer">
+          Outlook / Mail
         </button>
-        <button onclick="copyForGmailAgent()" class="px-3.5 py-2 rounded-lg border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)] font-semibold cursor-pointer">
-          Copia per Agente Gmail (Bozza + Etichetta)
+        <button onclick="copyForGmailAgent()" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--muted-foreground)] font-medium cursor-pointer">
+          Copia per Agente
         </button>
       </div>
 
       <div id="emFeedback" class="hidden rounded-lg p-2.5 text-xs font-medium"></div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL: CONFIGURAZIONE GMAIL LIVE (GOOGLE APPS SCRIPT BRIDGE)        -->
+  <!-- =================================================================== -->
+  <div id="gmailSetupModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5" style="background-color: rgba(15, 23, 42, 0.65);" onclick="if (event.target === this) closeGmailSetupModal()">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-4 sm:p-5 space-y-4 text-xs shadow-xl">
+      <div class="flex items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
+        <div>
+          <h3 class="text-sm font-bold">⚙ Configura Gmail Live — Invio Diretto &amp; Thread Agenzie</h3>
+          <div class="text-[var(--muted-foreground)] mt-0.5">
+            Connessione privata salvata <strong>solo nel tuo browser</strong> (localStorage): nessuna credenziale o PIN viene mai pubblicata su GitHub.
+          </div>
+        </div>
+        <button onclick="closeGmailSetupModal()" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--error)] cursor-pointer font-semibold">✕</button>
+      </div>
+
+      <!-- Connection Form -->
+      <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-3">
+        <div class="space-y-1">
+          <label for="gsUrl" class="font-semibold block">URL Web App Google Apps Script</label>
+          <input id="gsUrl" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full rounded-lg px-2.5 py-2 text-xs font-mono" />
+        </div>
+        <div class="space-y-1">
+          <label for="gsToken" class="font-semibold block">PIN Segreto (lo stesso che hai impostato in <code>API_SECRET</code>)</label>
+          <input id="gsToken" type="password" placeholder="Inserisci il tuo PIN segreto..." class="w-full rounded-lg px-2.5 py-2 text-xs font-mono" />
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnTestGmailCfg" onclick="saveAndTestGmailConfig()" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">
+            ✓ Testa e Salva Connessione
+          </button>
+          <button onclick="clearGmailConfig()" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--error)] text-[var(--muted-foreground)] font-medium cursor-pointer">
+            Disconnetti da questo browser
+          </button>
+        </div>
+        <div id="gsFeedback" class="hidden rounded-lg p-2.5 text-xs font-medium"></div>
+      </div>
+
+      <!-- 4-step Setup Guide -->
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 class="font-bold text-xs">Guida rapida attivazione (gratuito, 90 secondi, una sola volta)</h4>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="copyCodeGs()" class="px-2.5 py-1 rounded-lg border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)] font-semibold cursor-pointer">
+              📋 Copia Codice Code.gs
+            </button>
+            <a href="https://github.com/aprescindere23/investimenti-vanzago/blob/main/backend-apps-script/Code.gs" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium no-underline text-[var(--foreground)]">
+              Vedi Code.gs su GitHub ↗
+            </a>
+          </div>
+        </div>
+        <ol class="list-decimal pl-5 space-y-1.5 text-[var(--muted-foreground)] leading-relaxed">
+          <li>Apri <a href="https://script.google.com/home/start" target="_blank" rel="noopener noreferrer" class="text-[var(--primary)] underline">script.google.com</a> con il tuo account Gmail e clicca <strong class="text-[var(--foreground)]">Nuovo progetto</strong>.</li>
+          <li>Premi <strong class="text-[var(--foreground)]">📋 Copia Codice Code.gs</strong> qui sopra, incollalo nell'editor (sostituendo tutto) e cambia la riga <code class="px-1 py-0.5 rounded bg-[var(--muted)]">API_SECRET</code> con una tua password/PIN segreta.</li>
+          <li>Clicca <strong class="text-[var(--foreground)]">Esegui deploy → Nuovo deployment</strong>, scegli tipo <strong class="text-[var(--foreground)]">App web</strong>, imposta <em>Esegui come: <strong>Me</strong></em> e <em>Chi ha accesso: <strong>Chiunque</strong></em>, quindi autorizza l'accesso a Gmail e copia l'<strong class="text-[var(--foreground)]">URL App web</strong> (finisce con <code class="px-1 py-0.5 rounded bg-[var(--muted)]">/exec</code>).</li>
+          <li>Incolla URL e PIN nei campi qui sopra e premi <strong class="text-[var(--foreground)]">✓ Testa e Salva Connessione</strong>. Da quel momento potrai inviare email, rispondere nei thread e verificare nuove risposte con un click da PC o smartphone!</li>
+        </ol>
+      </div>
     </div>
   </div>
 
@@ -821,7 +938,7 @@
     "rail": "M1 / S5 / S6 / AV",
     "drivers": "Fiera Milano Rho, MIND, Ospedale Galeazzi",
     "saleMq": 2093,
-    "rentMq": 14.0,
+    "rentMq": 14,
     "adr": 102,
     "occ": 62,
     "abSrc": "stima",
@@ -870,7 +987,7 @@
     "rail": "Passante S5",
     "drivers": "Pendolari S5 (campione affitti ristretto: cautela)",
     "saleMq": 2054,
-    "rentMq": 12.0,
+    "rentMq": 12,
     "adr": 68,
     "occ": 40,
     "abSrc": "stima",
@@ -1122,7 +1239,7 @@
     "rail": "S11 / FNM Lago",
     "drivers": "Lago di Como — ADR record 192 € (solo perif./asta)",
     "saleMq": 2150,
-    "rentMq": 13.0,
+    "rentMq": 13,
     "adr": 192,
     "occ": 58,
     "abSrc": "AirDNA",
@@ -1170,7 +1287,8 @@
     "agencyName": "Cardea Immobiliare (Alex Mihai)",
     "agencyEmail": "info@cardeaimmobiliare.it",
     "agencyPhone": "0331 056427 / 324 086 4992",
-    "agencyRef": "Cast4"
+    "agencyRef": "Cast4",
+    "dealId": "legnano-achilli-7"
   },
   {
     "isNew": true,
@@ -1208,7 +1326,8 @@
     "agencyName": "Tempocasa Novara (Mattia Broggio)",
     "agencyEmail": "",
     "agencyPhone": "0321 34314",
-    "agencyRef": "NB450"
+    "agencyRef": "NB450",
+    "dealId": "novara-univ-nb450"
   },
   {
     "isNew": false,
@@ -1247,7 +1366,8 @@
     "agencyName": "RE/MAX Class (Samuele Stefano)",
     "agencyEmail": "",
     "agencyPhone": "02 47927084",
-    "agencyRef": "37881268-1"
+    "agencyRef": "37881268-1",
+    "dealId": "canegrate-giovane-italia-9"
   },
   {
     "isNew": false,
@@ -1285,7 +1405,8 @@
     "agencyName": "Custode G.I.V.G. s.r.l. (Delegato Avv. Silvia Marini)",
     "agencyEmail": "visite.ba@givg.it",
     "agencyPhone": "0331 322665",
-    "agencyRef": "RGE 103/2022 · B2444342"
+    "agencyRef": "RGE 103/2022 · B2444342",
+    "dealId": "gallarate-vigorelli-43"
   },
   {
     "isNew": false,
@@ -1323,7 +1444,8 @@
     "agencyName": "Custode G.I.V.G. s.r.l. — Tribunale Busto Arsizio",
     "agencyEmail": "visite.ba@givg.it",
     "agencyPhone": "0331 322665",
-    "agencyRef": "RGE 95/2026 · PVP 4668460"
+    "agencyRef": "RGE 95/2026 · PVP 4668460",
+    "dealId": "sangiorgio-gerli-13"
   },
   {
     "isNew": false,
@@ -1361,7 +1483,8 @@
     "agencyName": "Tempocasa Pavia Giardino",
     "agencyEmail": "paviagiardino@tempocasa.it",
     "agencyPhone": "0382 403726",
-    "agencyRef": "Gio116"
+    "agencyRef": "Gio116",
+    "dealId": "pavia-bosco-gio116"
   },
   {
     "isNew": false,
@@ -1398,7 +1521,8 @@
     "agencyName": "SIM Immobiliare Novara",
     "agencyEmail": "",
     "agencyPhone": "",
-    "agencyRef": "T2361"
+    "agencyRef": "T2361",
+    "dealId": "galliate-cavour-13"
   },
   {
     "isNew": false,
@@ -1435,7 +1559,8 @@
     "agencyName": "Tempocasa Arona",
     "agencyEmail": "",
     "agencyPhone": "0322 011436",
-    "agencyRef": "12306383"
+    "agencyRef": "12306383",
+    "dealId": "arona-mazzini-6"
   },
   {
     "isNew": false,
@@ -1472,7 +1597,8 @@
     "agencyName": "Tempocasa Busto Arsizio",
     "agencyEmail": "bustoarsizio@tempocasa.it",
     "agencyPhone": "0331 1463962",
-    "agencyRef": "CORR11"
+    "agencyRef": "CORR11",
+    "dealId": "busto-corridoni-11"
   },
   {
     "isNew": false,
@@ -1509,7 +1635,8 @@
     "agencyName": "Qualityeffe (Giuseppe Favale)",
     "agencyEmail": "info@qualityeffe.com",
     "agencyPhone": "02 48019748",
-    "agencyRef": "GF_Fratelli Bandiera 7"
+    "agencyRef": "GF_Fratelli Bandiera 7",
+    "dealId": "gallarate-bandiera-7"
   }
 ];
     let REJECTED_AUCTIONS = [
@@ -1721,17 +1848,21 @@
     // TAB 1: Render Verified Deals & Rejected Table
     function setDealFilter(f) {
       dealFilter = f;
-      const ids = { all: 'dfAll', new: 'dfNew', asta: 'dfAsta', ml: 'dfMl', ok: 'dfOk' };
+      const ids = { all: 'dfAll', new: 'dfNew', threads: 'dfThreads', asta: 'dfAsta', ml: 'dfMl', ok: 'dfOk' };
       Object.entries(ids).forEach(([k, id]) => {
         const el = document.getElementById(id);
         if (!el) return;
+        const isHidden = el.classList.contains('hidden');
         if (k === f) {
           el.className = 'px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer';
         } else if (k === 'new') {
           el.className = 'px-3 py-1.5 rounded-lg border-2 border-[var(--primary)] bg-[var(--card)] text-[var(--primary)] font-semibold cursor-pointer';
+        } else if (k === 'threads') {
+          el.className = 'px-3 py-1.5 rounded-lg border-2 border-[var(--success)] bg-[var(--card)] text-[var(--success)] font-semibold cursor-pointer';
         } else {
           el.className = 'px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer';
         }
+        if (isHidden && k !== f) el.classList.add('hidden');
       });
       const btnBanner = document.getElementById('btnBannerNew');
       if (btnBanner) {
@@ -1745,6 +1876,7 @@
         .filter(d => {
           if (dealFilter === 'all') return true;
           if (dealFilter === 'new') return !!d.isNew;
+          if (dealFilter === 'threads') return getDealThreads(d).length > 0;
           if (dealFilter === 'ok') return !!d.isOk;
           return d.channel === dealFilter;
         })
@@ -1765,8 +1897,11 @@
         const maxLungo = d.channel === 'asta' ? m.maxAsta.lungo : m.maxML.lungo;
         const isNew = !!d.isNew;
         const addedLabel = d.addedDate || META.lastUpdate || '';
+        const dealId = getDealId(d);
+        const threads = getDealThreads(d);
+        const hasNewReply = threads.some(th => th.hasNewAgencyReply);
         return `
-          <div class="${isNew ? 'card-new' : 'bg-[var(--card)] border-[var(--border)]'} border rounded-xl overflow-hidden text-xs">
+          <div id="deal-card-${escAttr(dealId)}" class="${isNew ? 'card-new' : 'bg-[var(--card)] border-[var(--border)]'} border rounded-xl overflow-hidden text-xs">
             ${isNew ? `
               <div class="new-ribbon px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
                 <span>★ NUOVO ANNUNCIO — Aggiunto nello scouting del ${addedLabel}</span>
@@ -1778,6 +1913,7 @@
                   <div class="flex flex-wrap items-center gap-1.5">
                     ${isNew ? `<span class="px-2 py-0.5 rounded-full badge-new text-[11px]">★ NOVITÀ</span>` : `<span class="px-2 py-0.5 rounded-full border border-[var(--card-border)] text-[var(--muted-foreground)] text-[11px]">Confermato${d.addedDate ? ' · dal ' + d.addedDate : ''}</span>`}
                     ${d.userSubmitted ? `<span class="px-2 py-0.5 rounded-full badge-user text-[11px]">★ SEGNALATO DA TE</span>` : ''}
+                    ${hasNewReply ? `<span class="px-2 py-0.5 rounded-full badge-ok text-[11px] font-bold">● RISPOSTA AGENZIA</span>` : ''}
                     <span class="px-2 py-0.5 rounded-full font-semibold ${d.channel === 'asta' ? 'badge-info' : 'border border-[var(--border)] text-[var(--muted-foreground)]'}">${d.channelLabel}</span>
                     <span class="px-2 py-0.5 rounded-full font-semibold ${d.verdictCls}">${d.verdict}</span>
                     <span class="text-[var(--muted-foreground)]">${d.dist} km da Vanzago · ${d.mq} mq</span>
@@ -1787,7 +1923,7 @@
                 </div>
                 <div class="flex flex-wrap gap-2 shrink-0">
                   <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium no-underline text-[var(--foreground)]">${d.urlLabel}</a>
-                  <button onclick="openEmailModal(${d.idx})" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--foreground)] font-medium cursor-pointer">✉ Info Agenzia</button>
+                  <button onclick="openEmailModal(${d.idx})" class="px-3 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] font-semibold cursor-pointer">✉ Invia Email</button>
                   <button onclick="loadDealInSim(${d.idx})" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">Simula questo immobile →</button>
                 </div>
               </div>
@@ -1816,6 +1952,9 @@
                   </ul>
                 </div>
               </div>
+
+              <!-- Per-Deal Agency Email Thread Panel -->
+              ${renderDealThreadBox(d, threads)}
             </div>
           </div>`;
       }).join('');
@@ -2324,12 +2463,378 @@
       }
     }
 
-    // MODAL: Agency / Custodian Email Composer
-    let activeEmailDealIdx = 0;
+    // =====================================================================
+    // GMAIL LIVE BRIDGE: INVIO DIRETTO, SYNC RISPOSTE & THREAD PER ANNUNCIO
+    // =====================================================================
     const SIGN_KEY = 'investimenti_email_sign';
+    const GMAIL_CFG_KEY = 'investimenti_gmail_cfg';
+    const GMAIL_CACHE_KEY = 'investimenti_gmail_threads_cache';
+
+    let activeEmailDealIdx = 0;
+    let activeReplyThreadId = null;
+    let GMAIL_STATE = {
+      syncedAt: null,
+      account: '',
+      totalThreads: 0,
+      totalReplies: 0,
+      awaitingUser: 0,
+      byDeal: {},
+      unmatched: []
+    };
+
+    function escAttr(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function getDealId(d) {
+      if (d && d.dealId) return String(d.dealId);
+      return String((d && d.title) || 'deal').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+    }
     function getSavedSign() {
       try { return localStorage.getItem(SIGN_KEY) || ''; } catch (e) { return ''; }
     }
+    function getGmailConfig() {
+      try {
+        const raw = localStorage.getItem(GMAIL_CFG_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.url && parsed.token) return parsed;
+      } catch (e) {}
+      return null;
+    }
+    function saveGmailConfig(cfg) {
+      try { localStorage.setItem(GMAIL_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+    }
+    function loadGmailCache() {
+      try {
+        const raw = localStorage.getItem(GMAIL_CACHE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          GMAIL_STATE = {
+            syncedAt: parsed.syncedAt || null,
+            account: parsed.account || '',
+            totalThreads: parsed.totalThreads || 0,
+            totalReplies: parsed.totalReplies || 0,
+            awaitingUser: parsed.awaitingUser || 0,
+            byDeal: parsed.byDeal || {},
+            unmatched: Array.isArray(parsed.unmatched) ? parsed.unmatched : []
+          };
+        }
+      } catch (e) {}
+    }
+    function saveGmailCache() {
+      try { localStorage.setItem(GMAIL_CACHE_KEY, JSON.stringify(GMAIL_STATE)); } catch (e) {}
+    }
+    function getDealThreads(d) {
+      const id = getDealId(d);
+      const list = (GMAIL_STATE.byDeal && Array.isArray(GMAIL_STATE.byDeal[id])) ? GMAIL_STATE.byDeal[id] : [];
+      return list;
+    }
+    function formatSenderShort(fromStr) {
+      const s = String(fromStr || '').trim();
+      const nameMatch = s.match(/^"?([^"<]+?)"?\s*<[^>]+>/);
+      return nameMatch ? nameMatch[1].trim() : s;
+    }
+
+    function renderSingleThreadCard(th, dealIdx) {
+      const msgs = Array.isArray(th.messages) ? th.messages : [];
+      const replyBtn = dealIdx >= 0
+        ? `<button onclick="openReplyModal(${dealIdx}, '${escAttr(th.threadId)}')" class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">↩ Rispondi nel thread</button>`
+        : `<button onclick="openReplyUnmatched('${escAttr(th.threadId)}')" class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">↩ Rispondi nel thread</button>`;
+
+      return `
+        <div class="rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-2.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-1.5">
+            <div class="min-w-0">
+              <div class="font-semibold text-[var(--foreground)] truncate" title="${escAttr(th.subject)}">${escHtml(th.subject || '(senza oggetto)')}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">
+                ${msgs.length} ${msgs.length === 1 ? 'messaggio' : 'messaggi'} · Ultimo: ${escHtml(th.lastDateLabel || '')}
+                ${th.hasNewAgencyReply ? ' · <strong class="text-[var(--success)]">Ultima risposta dall\'agenzia</strong>' : ' · In attesa di risposta'}
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              ${replyBtn}
+              ${th.gmailUrl ? `<a href="${escAttr(th.gmailUrl)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] no-underline text-[var(--foreground)]">Apri in Gmail ↗</a>` : ''}
+            </div>
+          </div>
+          <div class="space-y-2">
+            ${msgs.map(m => {
+              const isMe = !!m.isMe;
+              const bodyTxt = String(m.body || '').trim();
+              const isLong = bodyTxt.length > 420;
+              const previewTxt = isLong ? bodyTxt.slice(0, 420) + '…' : bodyTxt;
+              const atts = Array.isArray(m.attachments) ? m.attachments : [];
+              return `
+                <div class="${isMe ? 'msg-me' : 'msg-agency'} rounded-lg p-2.5 space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1 text-[11px]">
+                    <span class="font-bold ${isMe ? 'text-[var(--primary)]' : 'text-[var(--success)]'}">
+                      ${isMe ? 'Tu (inviata)' : 'Agenzia · ' + escHtml(formatSenderShort(m.from))}
+                    </span>
+                    <span class="text-[var(--muted-foreground)] font-mono">${escHtml(m.dateLabel || '')}</span>
+                  </div>
+                  ${isLong ? `
+                    <div class="whitespace-pre-wrap leading-relaxed text-[var(--foreground)]">${escHtml(previewTxt)}</div>
+                    <details class="text-[11px]">
+                      <summary class="cursor-pointer text-[var(--primary)] font-semibold">Mostra messaggio completo</summary>
+                      <div class="mt-1.5 whitespace-pre-wrap leading-relaxed text-[var(--foreground)] pt-1.5 border-t border-[var(--card-border)]">${escHtml(bodyTxt)}</div>
+                    </details>
+                  ` : `<div class="whitespace-pre-wrap leading-relaxed text-[var(--foreground)]">${escHtml(bodyTxt)}</div>`}
+                  ${atts.length ? `<div class="flex flex-wrap gap-1 pt-1">${atts.map(a => `<span class="px-1.5 py-0.5 rounded bg-[var(--muted)] text-[10px] font-mono">📎 ${escHtml(a)}</span>`).join('')}</div>` : ''}
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderDealThreadBox(d, threads) {
+      const dealId = getDealId(d);
+      const hasThreads = threads && threads.length > 0;
+      const hasNewReply = hasThreads && threads.some(th => th.hasNewAgencyReply);
+      const totalMsgs = hasThreads ? threads.reduce((acc, th) => acc + (th.messages ? th.messages.length : 0), 0) : 0;
+      const latestThread = hasThreads ? threads[0] : null;
+      const agencyInfo = [d.agencyName, d.agencyEmail, d.agencyPhone ? ('Tel. ' + d.agencyPhone) : '', d.agencyRef ? ('Rif. ' + d.agencyRef) : ''].filter(Boolean).join(' · ');
+
+      let statusBadge = '<span class="px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)] text-[11px]">Nessuno scambio ancora</span>';
+      if (hasNewReply) {
+        statusBadge = `<span class="px-2 py-0.5 rounded-full badge-ok text-[11px] font-bold">● Nuova risposta dall'agenzia! (${totalMsgs} msg)</span>`;
+      } else if (hasThreads) {
+        statusBadge = `<span class="px-2 py-0.5 rounded-full badge-info text-[11px] font-semibold">⏳ In attesa di risposta (${totalMsgs} msg)</span>`;
+      }
+
+      return `
+        <div class="rounded-lg border ${hasNewReply ? 'thread-box-reply' : 'border-[var(--card-border)] bg-[var(--background)]'} p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <span class="font-semibold text-[var(--foreground)]">💬 Thread Email Agenzia</span>
+              ${statusBadge}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <button onclick="syncGmailThreads('${escAttr(dealId)}')" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-[var(--foreground)] font-medium cursor-pointer" title="Controlla su Gmail eventuali risposte per questo annuncio">
+                ↻ Aggiorna thread
+              </button>
+              ${latestThread ? `<button onclick="openReplyModal(${d.idx}, '${escAttr(latestThread.threadId)}')" class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">↩ Rispondi</button>` : ''}
+              <button onclick="openEmailModal(${d.idx})" class="px-2.5 py-1 rounded-md border border-[var(--primary)] bg-[var(--card)] text-[var(--primary)] font-semibold cursor-pointer">
+                ✉ Nuova Email
+              </button>
+            </div>
+          </div>
+          ${agencyInfo ? `<div class="text-[11px] text-[var(--muted-foreground)]">${escHtml(agencyInfo)}</div>` : ''}
+          ${hasThreads
+            ? `<div class="space-y-2">${threads.map(th => renderSingleThreadCard(th, d.idx)).join('')}</div>`
+            : `<div class="text-[11px] text-[var(--muted-foreground)]">Nessuna email scambiata ancora su questo annuncio. Premi <strong class="text-[var(--foreground)]">✉ Nuova Email</strong> per scrivere direttamente all'agenzia, poi usa <strong class="text-[var(--foreground)]">↻ Aggiorna thread</strong> per vedere qui tutte le risposte.</div>`
+          }
+        </div>`;
+    }
+
+    function renderUnmatchedThreads() {
+      const box = document.getElementById('unmatchedThreadsBox');
+      if (!box) return;
+      const list = Array.isArray(GMAIL_STATE.unmatched) ? GMAIL_STATE.unmatched : [];
+      if (!list.length) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2">
+          <div>
+            <h3 class="text-sm font-semibold">📬 Altri Scambi in Gmail (Etichetta <code>Investimenti/Agenzie</code>)</h3>
+            <p class="text-[var(--muted-foreground)]">Thread trovati in Gmail non ancora associati a una scheda specifica tramite <code>[ID:...]</code>.</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full badge-info font-semibold">${list.length}</span>
+        </div>
+        <div class="space-y-2">
+          ${list.map(th => renderSingleThreadCard(th, -1)).join('')}
+        </div>`;
+    }
+
+    function renderGmailBar() {
+      const cfg = getGmailConfig();
+      const statusBadge = document.getElementById('gmailStatusBadge');
+      const repliesBadge = document.getElementById('gmailRepliesBadge');
+      const statusSub = document.getElementById('gmailStatusSub');
+      const hdrBtn = document.getElementById('hdrGmailBtn');
+      const dfThreads = document.getElementById('dfThreads');
+
+      const dealsWithThreads = VERIFIED_DEALS.filter(d => getDealThreads(d).length > 0).length;
+      if (dfThreads) {
+        dfThreads.textContent = `💬 Con Scambi (${dealsWithThreads})`;
+        dfThreads.classList.toggle('hidden', dealsWithThreads === 0);
+      }
+
+      if (!cfg) {
+        if (statusBadge) {
+          statusBadge.className = 'px-2 py-0.5 rounded-full badge-warn font-semibold';
+          statusBadge.textContent = '● Da configurare';
+        }
+        if (repliesBadge) repliesBadge.classList.add('hidden');
+        if (statusSub) {
+          statusSub.textContent = 'Configura il bridge gratuito Google Apps Script (90 sec, 1 volta sola) per inviare email e aggiornare i thread di ogni annuncio direttamente da qui.';
+        }
+        if (hdrBtn) {
+          hdrBtn.textContent = '⚙ Gmail Live';
+          hdrBtn.className = 'px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer font-medium';
+        }
+        return;
+      }
+
+      if (statusBadge) {
+        statusBadge.className = 'px-2 py-0.5 rounded-full badge-ok font-semibold';
+        statusBadge.textContent = GMAIL_STATE.account ? `● Connesso (${GMAIL_STATE.account})` : '● Gmail Live connesso';
+      }
+      if (hdrBtn) {
+        hdrBtn.textContent = GMAIL_STATE.awaitingUser > 0 ? `● Gmail (${GMAIL_STATE.awaitingUser} risp.)` : '● Gmail Live';
+        hdrBtn.className = 'px-2.5 py-0.5 rounded-full badge-ok cursor-pointer font-semibold';
+      }
+      if (repliesBadge) {
+        if (GMAIL_STATE.awaitingUser > 0) {
+          repliesBadge.className = 'px-2 py-0.5 rounded-full badge-ok font-bold';
+          repliesBadge.textContent = `${GMAIL_STATE.awaitingUser} ${GMAIL_STATE.awaitingUser === 1 ? 'nuova risposta agenzia!' : 'nuove risposte agenzie!'}`;
+          repliesBadge.classList.remove('hidden');
+        } else if (GMAIL_STATE.totalThreads > 0) {
+          repliesBadge.className = 'px-2 py-0.5 rounded-full badge-info font-semibold';
+          repliesBadge.textContent = `${GMAIL_STATE.totalThreads} ${GMAIL_STATE.totalThreads === 1 ? 'thread attivo' : 'thread attivi'}`;
+          repliesBadge.classList.remove('hidden');
+        } else {
+          repliesBadge.classList.add('hidden');
+        }
+      }
+      if (statusSub) {
+        if (GMAIL_STATE.syncedAt) {
+          const dt = new Date(GMAIL_STATE.syncedAt).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+          statusSub.textContent = `Ultimo controllo risposte: ${dt} · ${GMAIL_STATE.totalThreads} scambi trovati in Gmail · ${GMAIL_STATE.totalReplies} thread con risposta agenzia.`;
+        } else {
+          statusSub.textContent = 'Bridge configurato. Premi «↻ Verifica Risposte Agenzie» per sincronizzare tutti i thread Gmail degli annunci.';
+        }
+      }
+    }
+
+    function showGmailSyncBanner(msg, type) {
+      const el = document.getElementById('gmailSyncBanner');
+      if (!el) return;
+      el.className = `rounded-lg p-2.5 text-xs font-medium ${type === 'ok' ? 'badge-ok' : (type === 'err' ? 'badge-no' : 'badge-info')}`;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    async function callGmailBridge(payload, overrideCfg) {
+      const cfg = overrideCfg || getGmailConfig();
+      if (!cfg || !cfg.url || !cfg.token) {
+        throw new Error('Gmail Live non è ancora configurato. Clicca "⚙ Configura Gmail Live".');
+      }
+      const res = await fetch(cfg.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...payload, token: cfg.token })
+      });
+      const text = await res.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch (e) {
+        throw new Error('Risposta non valida dal Web App Apps Script (verifica che il deployment sia "App web" con accesso "Chiunque" e URL che termina con /exec).');
+      }
+      if (!data.ok) {
+        throw new Error(data.error || 'Errore sconosciuto dal bridge Gmail.');
+      }
+      return data;
+    }
+
+    async function syncGmailThreads(focusDealId) {
+      const cfg = getGmailConfig();
+      if (!cfg) {
+        showGmailSyncBanner('Configura prima Gmail Live (ci vogliono 90 secondi una sola volta) per verificare le risposte e aggiornare i thread.', 'info');
+        openGmailSetupModal();
+        return;
+      }
+      const btn = document.getElementById('btnSyncGmail');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '↻ Controllo Gmail in corso...';
+      }
+      showGmailSyncBanner('Connessione a Gmail in corso: recupero scambi e risposte delle agenzie...', 'info');
+      try {
+        const dealsPayload = VERIFIED_DEALS.map(d => ({
+          dealId: getDealId(d),
+          title: d.title || '',
+          agencyEmail: d.agencyEmail || '',
+          agencyRef: d.agencyRef || ''
+        }));
+        const data = await callGmailBridge({ action: 'sync', deals: dealsPayload });
+        GMAIL_STATE = {
+          syncedAt: data.syncedAt || new Date().toISOString(),
+          account: data.account || cfg.email || '',
+          totalThreads: data.totalThreads || 0,
+          totalReplies: data.totalReplies || 0,
+          awaitingUser: data.awaitingUser || 0,
+          byDeal: data.byDeal || {},
+          unmatched: Array.isArray(data.unmatched) ? data.unmatched : []
+        };
+        saveGmailCache();
+        renderGmailBar();
+        renderDeals();
+        renderUnmatchedThreads();
+
+        const nowStr = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+        const summary = GMAIL_STATE.awaitingUser > 0
+          ? `✓ Aggiornato alle ${nowStr} — Trovati ${GMAIL_STATE.totalThreads} scambi e ${GMAIL_STATE.awaitingUser} ${GMAIL_STATE.awaitingUser === 1 ? 'nuova risposta dall\'agenzia!' : 'nuove risposte dalle agenzie!'}`
+          : `✓ Aggiornato alle ${nowStr} — ${GMAIL_STATE.totalThreads} ${GMAIL_STATE.totalThreads === 1 ? 'thread trovato' : 'thread trovati'} in Gmail (nessuna nuova risposta in sospeso).`;
+        showGmailSyncBanner(summary, 'ok');
+
+        if (focusDealId) {
+          const card = document.getElementById('deal-card-' + focusDealId);
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      } catch (err) {
+        showGmailSyncBanner('Errore sincronizzazione Gmail: ' + (err.message || err), 'err');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '↻ Verifica Risposte Agenzie';
+        }
+      }
+    }
+
+    function mergeThreadIntoState(dealId, threadObj) {
+      if (!threadObj) return;
+      if (!GMAIL_STATE.byDeal) GMAIL_STATE.byDeal = {};
+      if (dealId) {
+        const list = Array.isArray(GMAIL_STATE.byDeal[dealId]) ? GMAIL_STATE.byDeal[dealId] : [];
+        const idx = list.findIndex(t => t.threadId === threadObj.threadId);
+        if (idx >= 0) list[idx] = threadObj;
+        else list.unshift(threadObj);
+        list.sort((a, b) => (b.lastDateMs || 0) - (a.lastDateMs || 0));
+        GMAIL_STATE.byDeal[dealId] = list;
+      } else {
+        const list = Array.isArray(GMAIL_STATE.unmatched) ? GMAIL_STATE.unmatched : [];
+        const idx = list.findIndex(t => t.threadId === threadObj.threadId);
+        if (idx >= 0) list[idx] = threadObj;
+        else list.unshift(threadObj);
+        GMAIL_STATE.unmatched = list;
+      }
+      // Ricalcola contatori locali
+      let total = 0, replies = 0, awaiting = 0;
+      Object.values(GMAIL_STATE.byDeal).forEach(arr => {
+        (arr || []).forEach(th => {
+          total++;
+          if (th.agencyReplyCount > 0) replies++;
+          if (th.hasNewAgencyReply) awaiting++;
+        });
+      });
+      (GMAIL_STATE.unmatched || []).forEach(th => {
+        total++;
+        if (th.agencyReplyCount > 0) replies++;
+        if (th.hasNewAgencyReply) awaiting++;
+      });
+      GMAIL_STATE.totalThreads = total;
+      GMAIL_STATE.totalReplies = replies;
+      GMAIL_STATE.awaitingUser = awaiting;
+      GMAIL_STATE.syncedAt = new Date().toISOString();
+      saveGmailCache();
+    }
+
+    // MODAL: Agency / Custodian Email Composer & Direct Send / Reply
     function buildAgencyEmailBody(d, sign) {
       const refTxt = d.agencyRef ? ` (Rif. ${d.agencyRef})` : '';
       if (d.channel === 'asta') {
@@ -2367,11 +2872,31 @@
         sign
       ].join('\n');
     }
+    function buildReplyBody(sign) {
+      return [
+        'Buongiorno,',
+        '',
+        'Grazie mille per le informazioni.',
+        '',
+        '',
+        'Cordiali saluti,',
+        sign
+      ].join('\n');
+    }
     function openEmailModal(idx) {
       activeEmailDealIdx = idx;
+      activeReplyThreadId = null;
       const d = VERIFIED_DEALS[idx];
       if (!d) return;
       const sign = getSavedSign();
+      const cfg = getGmailConfig();
+      document.getElementById('emModalTitle').textContent = '✉ Contatta Agenzia / Custode — Invio Diretto Gmail';
+      document.getElementById('emReplyBanner').classList.add('hidden');
+      document.getElementById('emNoConfigWarn').classList.toggle('hidden', !!cfg);
+      document.getElementById('emTo').disabled = false;
+      document.getElementById('emSubjectWrap').classList.remove('hidden');
+      document.getElementById('btnSendDirect').textContent = '✉ Invia Ora Direttamente';
+
       document.getElementById('emSign').value = sign;
       const refTxt = d.agencyRef ? ` · Rif. ${d.agencyRef}` : '';
       const phoneTxt = d.agencyPhone ? ` · Tel. ${d.agencyPhone}` : '';
@@ -2384,41 +2909,174 @@
       document.getElementById('emFeedback').classList.add('hidden');
       document.getElementById('emailModal').classList.remove('hidden');
     }
+    function openReplyModal(idx, threadId) {
+      activeEmailDealIdx = idx;
+      activeReplyThreadId = threadId;
+      const d = VERIFIED_DEALS[idx];
+      const threads = d ? getDealThreads(d) : [];
+      const th = threads.find(t => t.threadId === threadId);
+      const sign = getSavedSign();
+      const cfg = getGmailConfig();
+      const lastAgencyMsg = th && th.messages ? [...th.messages].reverse().find(m => !m.isMe) : null;
+
+      document.getElementById('emModalTitle').textContent = '↩ Rispondi nel Thread Email Agenzia';
+      const rb = document.getElementById('emReplyBanner');
+      rb.textContent = `Stai rispondendo dentro il thread esistente: "${th ? th.subject : threadId}"`;
+      rb.classList.remove('hidden');
+      document.getElementById('emNoConfigWarn').classList.toggle('hidden', !!cfg);
+      document.getElementById('emAgencyMeta').textContent = d ? d.title : 'Thread Gmail';
+      document.getElementById('emTo').value = (lastAgencyMsg ? lastAgencyMsg.from : (d ? d.agencyEmail : '')) || '';
+      document.getElementById('emTo').disabled = true;
+      document.getElementById('emSubject').value = th ? ('Re: ' + th.subject) : '';
+      document.getElementById('emSubjectWrap').classList.add('hidden');
+      document.getElementById('emSign').value = sign;
+      document.getElementById('emBody').value = buildReplyBody(sign);
+      document.getElementById('btnSendDirect').textContent = '↩ Invia Risposta nel Thread';
+      document.getElementById('emFeedback').classList.add('hidden');
+      document.getElementById('emailModal').classList.remove('hidden');
+    }
+    function openReplyUnmatched(threadId) {
+      activeEmailDealIdx = -1;
+      activeReplyThreadId = threadId;
+      const th = (GMAIL_STATE.unmatched || []).find(t => t.threadId === threadId);
+      const sign = getSavedSign();
+      const cfg = getGmailConfig();
+      const lastAgencyMsg = th && th.messages ? [...th.messages].reverse().find(m => !m.isMe) : null;
+
+      document.getElementById('emModalTitle').textContent = '↩ Rispondi nel Thread Gmail';
+      const rb = document.getElementById('emReplyBanner');
+      rb.textContent = `Stai rispondendo dentro il thread esistente: "${th ? th.subject : threadId}"`;
+      rb.classList.remove('hidden');
+      document.getElementById('emNoConfigWarn').classList.toggle('hidden', !!cfg);
+      document.getElementById('emAgencyMeta').textContent = 'Thread in Investimenti/Agenzie';
+      document.getElementById('emTo').value = lastAgencyMsg ? lastAgencyMsg.from : '';
+      document.getElementById('emTo').disabled = true;
+      document.getElementById('emSubject').value = th ? ('Re: ' + th.subject) : '';
+      document.getElementById('emSubjectWrap').classList.add('hidden');
+      document.getElementById('emSign').value = sign;
+      document.getElementById('emBody').value = buildReplyBody(sign);
+      document.getElementById('btnSendDirect').textContent = '↩ Invia Risposta nel Thread';
+      document.getElementById('emFeedback').classList.add('hidden');
+      document.getElementById('emailModal').classList.remove('hidden');
+    }
     function closeEmailModal() {
       document.getElementById('emailModal').classList.add('hidden');
+      activeReplyThreadId = null;
     }
     function onSignChange() {
       const sign = document.getElementById('emSign').value || '';
       try { localStorage.setItem(SIGN_KEY, sign); } catch (e) {}
+      if (activeReplyThreadId) {
+        document.getElementById('emBody').value = buildReplyBody(sign);
+        return;
+      }
       const d = VERIFIED_DEALS[activeEmailDealIdx];
       if (d) document.getElementById('emBody').value = buildAgencyEmailBody(d, sign);
     }
-    function showEmFeedback(msg, ok) {
+    function showEmFeedback(msg, type) {
       const el = document.getElementById('emFeedback');
-      el.className = `rounded-lg p-2.5 text-xs font-medium ${ok ? 'badge-ok' : 'badge-info'}`;
+      el.className = `rounded-lg p-2.5 text-xs font-medium ${type === 'ok' ? 'badge-ok' : (type === 'err' ? 'badge-no' : 'badge-info')}`;
       el.textContent = msg;
       el.classList.remove('hidden');
+    }
+    async function sendEmailDirectly() {
+      const cfg = getGmailConfig();
+      if (!cfg) {
+        showEmFeedback('Per inviare direttamente con 1 click configura prima "⚙ Gmail Live" (oppure usa "Apri in Gmail Web ↗").', 'err');
+        document.getElementById('emNoConfigWarn').classList.remove('hidden');
+        return;
+      }
+      const to = document.getElementById('emTo').value.trim();
+      const subject = document.getElementById('emSubject').value.trim();
+      const body = document.getElementById('emBody').value.trim();
+      if (!body) {
+        showEmFeedback('Inserisci il testo del messaggio prima di inviare.', 'err');
+        return;
+      }
+      if (!activeReplyThreadId && (!to || to.indexOf('@') === -1)) {
+        showEmFeedback('Inserisci un indirizzo email destinatario valido.', 'err');
+        return;
+      }
+
+      const d = activeEmailDealIdx >= 0 ? VERIFIED_DEALS[activeEmailDealIdx] : null;
+      const dealId = d ? getDealId(d) : '';
+      const btn = document.getElementById('btnSendDirect');
+      const prevLabel = btn ? btn.textContent : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Invio in corso...';
+      }
+      showEmFeedback('Invio email tramite il tuo Gmail collegato in corso...', 'info');
+
+      try {
+        let data;
+        if (activeReplyThreadId) {
+          data = await callGmailBridge({
+            action: 'reply',
+            threadId: activeReplyThreadId,
+            body: body
+          });
+        } else {
+          data = await callGmailBridge({
+            action: 'send',
+            to: to,
+            subject: subject,
+            body: body,
+            dealId: dealId
+          });
+        }
+
+        if (data.thread) {
+          mergeThreadIntoState(dealId, data.thread);
+          renderGmailBar();
+          renderDeals();
+          renderUnmatchedThreads();
+        }
+        showEmFeedback(
+          activeReplyThreadId
+            ? '✓ Risposta inviata nel thread e salvata in Investimenti/Agenzie!'
+            : `✓ Email inviata a ${to}, etichettata in Investimenti/Agenzie e aggiunta al thread dell'annuncio!`,
+          'ok'
+        );
+        setTimeout(() => {
+          closeEmailModal();
+          if (dealId) {
+            const card = document.getElementById('deal-card-' + dealId);
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }, 1200);
+      } catch (err) {
+        showEmFeedback('Errore invio email: ' + (err.message || err), 'err');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = prevLabel;
+        }
+      }
     }
     function openInGmailWeb() {
       const to = document.getElementById('emTo').value.trim();
       const su = document.getElementById('emSubject').value.trim();
       const body = document.getElementById('emBody').value;
-      const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
+      const d = activeEmailDealIdx >= 0 ? VERIFIED_DEALS[activeEmailDealIdx] : null;
+      const tag = d ? `\n\n--\nRif. scheda: [ID:${getDealId(d)}]` : '';
+      const fullBody = (tag && body.indexOf('[ID:') === -1) ? (body + tag) : body;
+      const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(fullBody)}`;
       window.open(url, '_blank', 'noopener,noreferrer');
-      showEmFeedback('Aperta composizione su Gmail Web! Ricorda di aggiungere l\'etichetta Investimenti/Agenzie.', true);
+      showEmFeedback('Aperta composizione su Gmail Web con il tag [ID:...] già inserito per agganciare automaticamente il thread.', 'ok');
     }
     function openInMailClient() {
       const to = document.getElementById('emTo').value.trim();
       const su = document.getElementById('emSubject').value.trim();
       const body = document.getElementById('emBody').value;
       window.location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
-      showEmFeedback('Aperto il client di posta predefinito (Outlook / Mail).', true);
+      showEmFeedback('Aperto il client di posta predefinito (Outlook / Mail).', 'ok');
     }
     async function copyForGmailAgent() {
       const to = document.getElementById('emTo').value.trim() || '[cerca email agenzia dall\'annuncio]';
       const su = document.getElementById('emSubject').value.trim();
       const body = document.getElementById('emBody').value;
-      const d = VERIFIED_DEALS[activeEmailDealIdx];
+      const d = activeEmailDealIdx >= 0 ? VERIFIED_DEALS[activeEmailDealIdx] : null;
       const promptTxt = [
         `Prepara in Bozze Gmail (etichetta Investimenti/Agenzie) questa email per l'immobile ${d ? d.title : ''} (${d ? d.url : ''}):`,
         `A: ${to}`,
@@ -2428,17 +3086,113 @@
       ].join('\n');
       try {
         await navigator.clipboard.writeText(promptTxt);
-        showEmFeedback('Prompt copiato! Incollalo nella chat Antigravity per creare la bozza (o inviarla) tramite il tuo Gmail collegato.', true);
+        showEmFeedback('Prompt copiato! Incollalo nella chat Antigravity per creare la bozza tramite il tuo Gmail collegato.', 'ok');
       } catch (e) {
-        showEmFeedback('Copia il testo direttamente dal riquadro qui sopra e incollalo nella chat Antigravity.', false);
+        showEmFeedback('Copia il testo direttamente dal riquadro qui sopra e incollalo nella chat Antigravity.', 'info');
       }
     }
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeEmailModal(); });
+
+    // MODAL: Gmail Live Setup (Apps Script URL + PIN)
+    function openGmailSetupModal() {
+      const cfg = getGmailConfig();
+      document.getElementById('gsUrl').value = cfg ? cfg.url : '';
+      document.getElementById('gsToken').value = cfg ? cfg.token : '';
+      document.getElementById('gsFeedback').classList.add('hidden');
+      document.getElementById('gmailSetupModal').classList.remove('hidden');
+    }
+    function closeGmailSetupModal() {
+      document.getElementById('gmailSetupModal').classList.add('hidden');
+    }
+    function showGsFeedback(msg, type) {
+      const el = document.getElementById('gsFeedback');
+      el.className = `rounded-lg p-2.5 text-xs font-medium ${type === 'ok' ? 'badge-ok' : (type === 'err' ? 'badge-no' : 'badge-info')}`;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+    async function saveAndTestGmailConfig() {
+      const url = (document.getElementById('gsUrl').value || '').trim();
+      const token = (document.getElementById('gsToken').value || '').trim();
+      if (!url || !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(url)) {
+        showGsFeedback('Inserisci un URL valido di Google Apps Script Web App (deve iniziare con https://script.google.com/macros/s/ e terminare con /exec).', 'err');
+        return;
+      }
+      if (!token) {
+        showGsFeedback('Inserisci il PIN segreto (API_SECRET) che hai impostato in Code.gs.', 'err');
+        return;
+      }
+      const btn = document.getElementById('btnTestGmailCfg');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Test connessione in corso...';
+      }
+      showGsFeedback('Verifica connessione con il tuo Google Apps Script in corso...', 'info');
+      try {
+        const data = await callGmailBridge({ action: 'ping' }, { url, token });
+        saveGmailConfig({ url, token, email: data.email || '' });
+        GMAIL_STATE.account = data.email || GMAIL_STATE.account;
+        saveGmailCache();
+        renderGmailBar();
+        showGsFeedback(`✓ Connessione riuscita! Account collegato: ${data.email || 'Gmail'} · Etichetta: ${data.label || 'Investimenti/Agenzie'}. Avvio prima sincronizzazione...`, 'ok');
+        setTimeout(() => {
+          closeGmailSetupModal();
+          syncGmailThreads();
+        }, 1000);
+      } catch (err) {
+        showGsFeedback('Test fallito: ' + (err.message || err), 'err');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '✓ Testa e Salva Connessione';
+        }
+      }
+    }
+    function clearGmailConfig() {
+      try {
+        localStorage.removeItem(GMAIL_CFG_KEY);
+        localStorage.removeItem(GMAIL_CACHE_KEY);
+      } catch (e) {}
+      GMAIL_STATE = { syncedAt: null, account: '', totalThreads: 0, totalReplies: 0, awaitingUser: 0, byDeal: {}, unmatched: [] };
+      document.getElementById('gsUrl').value = '';
+      document.getElementById('gsToken').value = '';
+      renderGmailBar();
+      renderDeals();
+      renderUnmatchedThreads();
+      showGsFeedback('Configurazione rimossa da questo browser.', 'info');
+    }
+    async function copyCodeGs() {
+      const urls = [
+        './backend-apps-script/Code.gs',
+        `https://raw.githubusercontent.com/${GH_REPO}/main/backend-apps-script/Code.gs`
+      ];
+      for (const u of urls) {
+        try {
+          const res = await fetch(u, { cache: 'no-store' });
+          if (res.ok) {
+            const code = await res.text();
+            await navigator.clipboard.writeText(code);
+            showGsFeedback('✓ Codice Code.gs copiato negli appunti! Incollalo su script.google.com, cambia API_SECRET e fai Deploy -> App web.', 'ok');
+            return;
+          }
+        } catch (e) {}
+      }
+      window.open(`https://github.com/${GH_REPO}/blob/main/backend-apps-script/Code.gs`, '_blank', 'noopener,noreferrer');
+      showGsFeedback('Aperto Code.gs su GitHub: usa il pulsante "Copy raw file" in alto a destra.', 'info');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeEmailModal();
+        closeGmailSetupModal();
+      }
+    });
 
     function renderAll() {
+      loadGmailCache();
       updateMetaAndCounts();
+      renderGmailBar();
       initZones();
       renderDeals();
+      renderUnmatchedThreads();
       renderRejected();
       renderHistory();
       renderMap();
