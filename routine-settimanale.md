@@ -48,6 +48,12 @@ CODA LINK SEGNALATI DALL'UTENTE (OBBLIGATORIA):
   3. Se promosso (o comunque utile come confronto richiesto dall'utente), aggiungilo in `data.json` dentro `deals` con `"isNew": true`, `"userSubmitted": true` e `"addedDate": "GG Mmm YYYY"`; se è un'asta scartata (occupata/vizi/fuori budget), aggiungila in `rejectedAuctions` con `"isNew": true` e motivazione esatta.
   4. Al termine del push su `main`, commenta la Issue con il verdetto sintetico (CAPEX, rese nette 2026, pro/contro ed esito), aggiungi l'etichetta `analizzato`, rimuovi `da-analizzare` e chiudi la Issue (`gh issue close`).
 
+MONITORAGGIO RISPOSTE AGENZIE SU GMAIL (ETICHETTA `Investimenti/Agenzie` · `Label_18`):
+- Se il plugin `gmail` è collegato, controlla eventuali risposte ricevute da agenzie immobiliari o Custodi aste (`gmail readonly read "label:Investimenti/Agenzie is:unread" --max 10` e ricerche per agenzie contattate negli ultimi 7 giorni, seguendo `agente-email-agenzie.md`).
+- Per ogni risposta utile ricevuta:
+  1. Aggiorna i campi reali in `data.json` (rendita catastale esatta, spese condominiali reali, APE, lavori/arredi, divieti Airbnb) e annota in `auditFacts` che il dato è stato confermato via email dall'agenzia.
+  2. Salva in Gmail una bozza di risposta/follow-up pronta per l'utente usando `gmail mutate create-draft` (mai `mutate send` in automatico) e segnala le novità nel riepilogo finale.
+
 AGGIORNAMENTO AUTOMATICO DEL SITO WEB (GITHUB PAGES):
 - Al termine dell'analisi, clona o aggiorna il repository GitHub `aprescindere23/investimenti-vanzago` (branch `main`):
   1. Salva il report completo in `report-settimanali/YYYY-MM-DD-scouting-verificato.md`.
