@@ -794,12 +794,23 @@
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-4 sm:p-5 space-y-4 text-xs shadow-xl">
       <div class="flex items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
         <div>
-          <h3 class="text-sm font-bold">⚙ Configura Gmail Live — Invio Diretto &amp; Thread Agenzie</h3>
+          <h3 class="text-sm font-bold">🔒 Configura Gmail Live (Modalità Protetta)</h3>
           <div class="text-[var(--muted-foreground)] mt-0.5">
-            Connessione privata salvata <strong>solo nel tuo browser</strong> (localStorage): nessuna credenziale o PIN viene mai pubblicata su GitHub.
+            Connessione diretta HTTPS tra il tuo browser e il tuo Google Apps Script: zero credenziali su GitHub.
           </div>
         </div>
         <button onclick="closeGmailSetupModal()" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--error)] cursor-pointer font-semibold">✕</button>
+      </div>
+
+      <!-- Active Hardened Protections Box -->
+      <div class="p-3 rounded-lg badge-ok space-y-1">
+        <div class="font-bold">🛡 Protezioni attive nel bridge Code.gs (v2 Hardened):</div>
+        <ul class="list-disc pl-4 space-y-0.5 text-[11px]">
+          <li>Password <code>API_SECRET</code> obbligatoria ≥ 16 caratteri con confronto <em>constant-time</em>.</li>
+          <li><strong>Anti brute-force:</strong> dopo 5 tentativi errati blocca tutto per 15 min e ti manda un'email di allerta.</li>
+          <li><strong>Limite invii:</strong> massimo <strong>15 email/giorno</strong> e 1 solo destinatario per email.</li>
+          <li><strong>Isolamento stretto:</strong> legge e risponde <strong>solo</strong> nei thread etichettati <code>Investimenti/Agenzie</code> (mai il resto della tua Gmail).</li>
+        </ul>
       </div>
 
       <!-- Connection Form -->
@@ -808,10 +819,24 @@
           <label for="gsUrl" class="font-semibold block">URL Web App Google Apps Script</label>
           <input id="gsUrl" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full rounded-lg px-2.5 py-2 text-xs font-mono" />
         </div>
-        <div class="space-y-1">
-          <label for="gsToken" class="font-semibold block">PIN Segreto (lo stesso che hai impostato in <code>API_SECRET</code>)</label>
-          <input id="gsToken" type="password" placeholder="Inserisci il tuo PIN segreto..." class="w-full rounded-lg px-2.5 py-2 text-xs font-mono" />
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <label for="gsToken" class="font-semibold">Password Segreta (<code>API_SECRET</code>, min. 16 car.)</label>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="generateStrongSecret()" class="px-2 py-0.5 rounded-md border border-[var(--primary)] bg-[var(--card)] text-[var(--primary)] font-semibold cursor-pointer">
+                🔑 Genera Password Sicura (24 car.)
+              </button>
+              <button type="button" id="btnToggleTokenVis" onclick="toggleTokenVisibility()" class="px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">
+                👁 Mostra
+              </button>
+            </div>
+          </div>
+          <input id="gsToken" type="password" placeholder="Inserisci o genera una password casuale ≥ 16 caratteri..." class="w-full rounded-lg px-2.5 py-2 text-xs font-mono" />
         </div>
+        <label class="flex items-start gap-2 cursor-pointer text-[11px] text-[var(--muted-foreground)] select-none">
+          <input id="gsSessionOnly" type="checkbox" class="mt-0.5 accent-[var(--primary)]" />
+          <span><strong class="text-[var(--foreground)]">🔒 Salva solo per questa sessione</strong> (si cancella automaticamente alla chiusura della scheda del browser; consigliato su PC condivisi o aziendali).</span>
+        </label>
         <div class="flex flex-wrap items-center gap-2">
           <button id="btnTestGmailCfg" onclick="saveAndTestGmailConfig()" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">
             ✓ Testa e Salva Connessione
@@ -823,13 +848,13 @@
         <div id="gsFeedback" class="hidden rounded-lg p-2.5 text-xs font-medium"></div>
       </div>
 
-      <!-- 4-step Setup Guide -->
+      <!-- 4-step Setup / Upgrade Guide -->
       <div class="space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h4 class="font-bold text-xs">Guida rapida attivazione (gratuito, 90 secondi, una sola volta)</h4>
+          <h4 class="font-bold text-xs">Guida attivazione o aggiornamento sicurezza (60 secondi)</h4>
           <div class="flex flex-wrap gap-1.5">
             <button onclick="copyCodeGs()" class="px-2.5 py-1 rounded-lg border border-[var(--primary)] bg-[var(--background)] text-[var(--primary)] font-semibold cursor-pointer">
-              📋 Copia Codice Code.gs
+              📋 Copia Codice Code.gs (v2 Hardened)
             </button>
             <a href="https://github.com/aprescindere23/investimenti-vanzago/blob/main/backend-apps-script/Code.gs" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-medium no-underline text-[var(--foreground)]">
               Vedi Code.gs su GitHub ↗
@@ -837,10 +862,10 @@
           </div>
         </div>
         <ol class="list-decimal pl-5 space-y-1.5 text-[var(--muted-foreground)] leading-relaxed">
-          <li>Apri <a href="https://script.google.com/home/start" target="_blank" rel="noopener noreferrer" class="text-[var(--primary)] underline">script.google.com</a> con il tuo account Gmail e clicca <strong class="text-[var(--foreground)]">Nuovo progetto</strong>.</li>
-          <li>Premi <strong class="text-[var(--foreground)]">📋 Copia Codice Code.gs</strong> qui sopra, incollalo nell'editor (sostituendo tutto) e cambia la riga <code class="px-1 py-0.5 rounded bg-[var(--muted)]">API_SECRET</code> con una tua password/PIN segreta.</li>
-          <li>Clicca <strong class="text-[var(--foreground)]">Esegui deploy → Nuovo deployment</strong>, scegli tipo <strong class="text-[var(--foreground)]">App web</strong>, imposta <em>Esegui come: <strong>Me</strong></em> e <em>Chi ha accesso: <strong>Chiunque</strong></em>, quindi autorizza l'accesso a Gmail e copia l'<strong class="text-[var(--foreground)]">URL App web</strong> (finisce con <code class="px-1 py-0.5 rounded bg-[var(--muted)]">/exec</code>).</li>
-          <li>Incolla URL e PIN nei campi qui sopra e premi <strong class="text-[var(--foreground)]">✓ Testa e Salva Connessione</strong>. Da quel momento potrai inviare email, rispondere nei thread e verificare nuove risposte con un click da PC o smartphone!</li>
+          <li>Premi <strong class="text-[var(--foreground)]">🔑 Genera Password Sicura (24 car.)</strong> qui sopra (la copia già negli appunti) oppure usa una tua password casuale ≥ 16 caratteri.</li>
+          <li>Apri il tuo progetto su <a href="https://script.google.com/home/start" target="_blank" rel="noopener noreferrer" class="text-[var(--primary)] underline">script.google.com</a>, incolla il nuovo <strong class="text-[var(--foreground)]">Code.gs (v2 Hardened)</strong> e sostituisci <code class="px-1 py-0.5 rounded bg-[var(--muted)]">API_SECRET</code> con la tua password, poi salva.</li>
+          <li>Se è la prima volta: <strong class="text-[var(--foreground)]">Esegui deploy → Nuovo deployment → App web</strong> (<em>Esegui come: Me</em>, <em>Chiunque</em>). Se stai aggiornando un deploy esistente: <strong class="text-[var(--foreground)]">Esegui deploy → Gestisci deployment → ✎ → Versione: Nuova versione → Esegui deploy</strong> (l'URL <code>/exec</code> resta uguale!).</li>
+          <li>Premi <strong class="text-[var(--foreground)]">✓ Testa e Salva Connessione</strong> qui sopra: vedrai confermata la modalità protetta e la quota invii giornaliera (0/15).</li>
         </ol>
       </div>
     </div>
@@ -2475,6 +2500,9 @@
     let GMAIL_STATE = {
       syncedAt: null,
       account: '',
+      hardened: false,
+      dailyUsed: null,
+      dailyLimit: null,
       totalThreads: 0,
       totalReplies: 0,
       awaitingUser: 0,
@@ -2485,6 +2513,10 @@
     function escAttr(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
+    function safeGmailUrl(u) {
+      const s = String(u || '').trim();
+      return /^https:\/\/mail\.google\.com\//i.test(s) ? s : '';
+    }
     function getDealId(d) {
       if (d && d.dealId) return String(d.dealId);
       return String((d && d.title) || 'deal').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
@@ -2494,25 +2526,46 @@
     }
     function getGmailConfig() {
       try {
-        const raw = localStorage.getItem(GMAIL_CFG_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.url && parsed.token) return parsed;
+        const sRaw = sessionStorage.getItem(GMAIL_CFG_KEY);
+        if (sRaw) {
+          const parsed = JSON.parse(sRaw);
+          if (parsed && parsed.url && parsed.token) return { ...parsed, sessionOnly: true };
+        }
+      } catch (e) {}
+      try {
+        const lRaw = localStorage.getItem(GMAIL_CFG_KEY);
+        if (lRaw) {
+          const parsed = JSON.parse(lRaw);
+          if (parsed && parsed.url && parsed.token) return { ...parsed, sessionOnly: false };
+        }
       } catch (e) {}
       return null;
     }
     function saveGmailConfig(cfg) {
-      try { localStorage.setItem(GMAIL_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+      const sessionOnly = !!(cfg && cfg.sessionOnly);
+      const clean = { url: cfg.url, token: cfg.token, email: cfg.email || '', sessionOnly };
+      try {
+        if (sessionOnly) {
+          sessionStorage.setItem(GMAIL_CFG_KEY, JSON.stringify(clean));
+          localStorage.removeItem(GMAIL_CFG_KEY);
+        } else {
+          localStorage.setItem(GMAIL_CFG_KEY, JSON.stringify(clean));
+          sessionStorage.removeItem(GMAIL_CFG_KEY);
+        }
+      } catch (e) {}
     }
     function loadGmailCache() {
       try {
-        const raw = localStorage.getItem(GMAIL_CACHE_KEY);
+        const raw = sessionStorage.getItem(GMAIL_CACHE_KEY) || localStorage.getItem(GMAIL_CACHE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
           GMAIL_STATE = {
             syncedAt: parsed.syncedAt || null,
             account: parsed.account || '',
+            hardened: !!parsed.hardened,
+            dailyUsed: parsed.dailyUsed != null ? parsed.dailyUsed : null,
+            dailyLimit: parsed.dailyLimit != null ? parsed.dailyLimit : null,
             totalThreads: parsed.totalThreads || 0,
             totalReplies: parsed.totalReplies || 0,
             awaitingUser: parsed.awaitingUser || 0,
@@ -2523,7 +2576,15 @@
       } catch (e) {}
     }
     function saveGmailCache() {
-      try { localStorage.setItem(GMAIL_CACHE_KEY, JSON.stringify(GMAIL_STATE)); } catch (e) {}
+      const cfg = getGmailConfig();
+      try {
+        if (cfg && cfg.sessionOnly) {
+          sessionStorage.setItem(GMAIL_CACHE_KEY, JSON.stringify(GMAIL_STATE));
+          localStorage.removeItem(GMAIL_CACHE_KEY);
+        } else {
+          localStorage.setItem(GMAIL_CACHE_KEY, JSON.stringify(GMAIL_STATE));
+        }
+      } catch (e) {}
     }
     function getDealThreads(d) {
       const id = getDealId(d);
@@ -2538,6 +2599,7 @@
 
     function renderSingleThreadCard(th, dealIdx) {
       const msgs = Array.isArray(th.messages) ? th.messages : [];
+      const gmailHref = safeGmailUrl(th.gmailUrl);
       const replyBtn = dealIdx >= 0
         ? `<button onclick="openReplyModal(${dealIdx}, '${escAttr(th.threadId)}')" class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">↩ Rispondi nel thread</button>`
         : `<button onclick="openReplyUnmatched('${escAttr(th.threadId)}')" class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">↩ Rispondi nel thread</button>`;
@@ -2554,7 +2616,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-1.5 shrink-0">
               ${replyBtn}
-              ${th.gmailUrl ? `<a href="${escAttr(th.gmailUrl)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] no-underline text-[var(--foreground)]">Apri in Gmail ↗</a>` : ''}
+              ${gmailHref ? `<a href="${escAttr(gmailHref)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] no-underline text-[var(--foreground)]">Apri in Gmail ↗</a>` : ''}
             </div>
           </div>
           <div class="space-y-2">
@@ -2679,12 +2741,13 @@
         return;
       }
 
+      const secTag = (GMAIL_STATE.hardened ? '🛡 Protetto' : '● Connesso') + (cfg.sessionOnly ? ' (solo sessione)' : '');
       if (statusBadge) {
         statusBadge.className = 'px-2 py-0.5 rounded-full badge-ok font-semibold';
-        statusBadge.textContent = GMAIL_STATE.account ? `● Connesso (${GMAIL_STATE.account})` : '● Gmail Live connesso';
+        statusBadge.textContent = GMAIL_STATE.account ? `${secTag} · ${GMAIL_STATE.account}` : secTag;
       }
       if (hdrBtn) {
-        hdrBtn.textContent = GMAIL_STATE.awaitingUser > 0 ? `● Gmail (${GMAIL_STATE.awaitingUser} risp.)` : '● Gmail Live';
+        hdrBtn.textContent = GMAIL_STATE.awaitingUser > 0 ? `🛡 Gmail (${GMAIL_STATE.awaitingUser} risp.)` : (GMAIL_STATE.hardened ? '🛡 Gmail Protetto' : '● Gmail Live');
         hdrBtn.className = 'px-2.5 py-0.5 rounded-full badge-ok cursor-pointer font-semibold';
       }
       if (repliesBadge) {
@@ -2701,11 +2764,14 @@
         }
       }
       if (statusSub) {
+        const quotaTxt = (GMAIL_STATE.dailyLimit != null && GMAIL_STATE.dailyUsed != null)
+          ? ` · Invii oggi: ${GMAIL_STATE.dailyUsed}/${GMAIL_STATE.dailyLimit}`
+          : '';
         if (GMAIL_STATE.syncedAt) {
           const dt = new Date(GMAIL_STATE.syncedAt).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-          statusSub.textContent = `Ultimo controllo risposte: ${dt} · ${GMAIL_STATE.totalThreads} scambi trovati in Gmail · ${GMAIL_STATE.totalReplies} thread con risposta agenzia.`;
+          statusSub.textContent = `Ultimo controllo risposte: ${dt} · ${GMAIL_STATE.totalThreads} scambi in Investimenti/Agenzie · ${GMAIL_STATE.totalReplies} con risposta agenzia${quotaTxt}.`;
         } else {
-          statusSub.textContent = 'Bridge configurato. Premi «↻ Verifica Risposte Agenzie» per sincronizzare tutti i thread Gmail degli annunci.';
+          statusSub.textContent = `Bridge configurato${quotaTxt}. Premi «↻ Verifica Risposte Agenzie» per sincronizzare i thread Gmail degli annunci.`;
         }
       }
     }
@@ -2765,6 +2831,9 @@
         GMAIL_STATE = {
           syncedAt: data.syncedAt || new Date().toISOString(),
           account: data.account || cfg.email || '',
+          hardened: !!data.hardened,
+          dailyUsed: data.dailyUsed != null ? data.dailyUsed : GMAIL_STATE.dailyUsed,
+          dailyLimit: data.dailyLimit != null ? data.dailyLimit : GMAIL_STATE.dailyLimit,
           totalThreads: data.totalThreads || 0,
           totalReplies: data.totalReplies || 0,
           awaitingUser: data.awaitingUser || 0,
@@ -2779,7 +2848,7 @@
         const nowStr = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
         const summary = GMAIL_STATE.awaitingUser > 0
           ? `✓ Aggiornato alle ${nowStr} — Trovati ${GMAIL_STATE.totalThreads} scambi e ${GMAIL_STATE.awaitingUser} ${GMAIL_STATE.awaitingUser === 1 ? 'nuova risposta dall\'agenzia!' : 'nuove risposte dalle agenzie!'}`
-          : `✓ Aggiornato alle ${nowStr} — ${GMAIL_STATE.totalThreads} ${GMAIL_STATE.totalThreads === 1 ? 'thread trovato' : 'thread trovati'} in Gmail (nessuna nuova risposta in sospeso).`;
+          : `✓ Aggiornato alle ${nowStr} — ${GMAIL_STATE.totalThreads} ${GMAIL_STATE.totalThreads === 1 ? 'thread trovato' : 'thread trovati'} in Investimenti/Agenzie (nessuna nuova risposta in sospeso).`;
         showGmailSyncBanner(summary, 'ok');
 
         if (focusDealId) {
@@ -3026,16 +3095,24 @@
           });
         }
 
+        if (data.dailyUsed != null) GMAIL_STATE.dailyUsed = data.dailyUsed;
+        if (data.dailyLimit != null) GMAIL_STATE.dailyLimit = data.dailyLimit;
         if (data.thread) {
           mergeThreadIntoState(dealId, data.thread);
           renderGmailBar();
           renderDeals();
           renderUnmatchedThreads();
+        } else {
+          saveGmailCache();
+          renderGmailBar();
         }
+        const quotaMsg = (data.dailyRemaining != null && data.dailyLimit != null)
+          ? ` (rimasti ${data.dailyRemaining}/${data.dailyLimit} invii oggi)`
+          : '';
         showEmFeedback(
           activeReplyThreadId
-            ? '✓ Risposta inviata nel thread e salvata in Investimenti/Agenzie!'
-            : `✓ Email inviata a ${to}, etichettata in Investimenti/Agenzie e aggiunta al thread dell'annuncio!`,
+            ? `✓ Risposta inviata nel thread e salvata in Investimenti/Agenzie!${quotaMsg}`
+            : `✓ Email inviata a ${to}, etichettata in Investimenti/Agenzie e aggiunta al thread dell'annuncio!${quotaMsg}`,
           'ok'
         );
         setTimeout(() => {
@@ -3092,16 +3169,52 @@
       }
     }
 
-    // MODAL: Gmail Live Setup (Apps Script URL + PIN)
+    // MODAL: Gmail Live Setup (Apps Script URL + Hardened Secret)
     function openGmailSetupModal() {
       const cfg = getGmailConfig();
       document.getElementById('gsUrl').value = cfg ? cfg.url : '';
       document.getElementById('gsToken').value = cfg ? cfg.token : '';
+      document.getElementById('gsToken').type = 'password';
+      const visBtn = document.getElementById('btnToggleTokenVis');
+      if (visBtn) visBtn.textContent = '👁 Mostra';
+      const sessCb = document.getElementById('gsSessionOnly');
+      if (sessCb) sessCb.checked = !!(cfg && cfg.sessionOnly);
       document.getElementById('gsFeedback').classList.add('hidden');
       document.getElementById('gmailSetupModal').classList.remove('hidden');
     }
     function closeGmailSetupModal() {
+      document.getElementById('gsToken').type = 'password';
       document.getElementById('gmailSetupModal').classList.add('hidden');
+    }
+    function toggleTokenVisibility() {
+      const inp = document.getElementById('gsToken');
+      const btn = document.getElementById('btnToggleTokenVis');
+      if (!inp) return;
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      if (btn) btn.textContent = show ? '🙈 Nascondi' : '👁 Mostra';
+    }
+    async function generateStrongSecret() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#-_+=';
+      const bytes = new Uint32Array(24);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(bytes);
+      } else {
+        for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 1e9);
+      }
+      let out = '';
+      for (let i = 0; i < bytes.length; i++) out += chars[bytes[i] % chars.length];
+      const inp = document.getElementById('gsToken');
+      inp.value = out;
+      inp.type = 'text';
+      const btn = document.getElementById('btnToggleTokenVis');
+      if (btn) btn.textContent = '🙈 Nascondi';
+      try {
+        await navigator.clipboard.writeText(out);
+        showGsFeedback('🔑 Nuova password casuale da 24 caratteri generata e copiata negli appunti! Incollala in API_SECRET dentro Code.gs su script.google.com e pubblica una Nuova versione.', 'ok');
+      } catch (e) {
+        showGsFeedback('🔑 Nuova password casuale da 24 caratteri generata nel campo qui sopra! Copiala in API_SECRET dentro Code.gs su script.google.com.', 'ok');
+      }
     }
     function showGsFeedback(msg, type) {
       const el = document.getElementById('gsFeedback');
@@ -3112,12 +3225,13 @@
     async function saveAndTestGmailConfig() {
       const url = (document.getElementById('gsUrl').value || '').trim();
       const token = (document.getElementById('gsToken').value || '').trim();
+      const sessionOnly = !!(document.getElementById('gsSessionOnly') && document.getElementById('gsSessionOnly').checked);
       if (!url || !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(url)) {
         showGsFeedback('Inserisci un URL valido di Google Apps Script Web App (deve iniziare con https://script.google.com/macros/s/ e terminare con /exec).', 'err');
         return;
       }
-      if (!token) {
-        showGsFeedback('Inserisci il PIN segreto (API_SECRET) che hai impostato in Code.gs.', 'err');
+      if (!token || token.length < 16) {
+        showGsFeedback('Per massima sicurezza la password API_SECRET deve avere almeno 16 caratteri. Premi "🔑 Genera Password Sicura (24 car.)", incollala in Code.gs e pubblica una Nuova versione.', 'err');
         return;
       }
       const btn = document.getElementById('btnTestGmailCfg');
@@ -3128,15 +3242,20 @@
       showGsFeedback('Verifica connessione con il tuo Google Apps Script in corso...', 'info');
       try {
         const data = await callGmailBridge({ action: 'ping' }, { url, token });
-        saveGmailConfig({ url, token, email: data.email || '' });
+        saveGmailConfig({ url, token, email: data.email || '', sessionOnly });
         GMAIL_STATE.account = data.email || GMAIL_STATE.account;
+        GMAIL_STATE.hardened = !!data.hardened;
+        if (data.dailyUsed != null) GMAIL_STATE.dailyUsed = data.dailyUsed;
+        if (data.dailyLimit != null) GMAIL_STATE.dailyLimit = data.dailyLimit;
         saveGmailCache();
         renderGmailBar();
-        showGsFeedback(`✓ Connessione riuscita! Account collegato: ${data.email || 'Gmail'} · Etichetta: ${data.label || 'Investimenti/Agenzie'}. Avvio prima sincronizzazione...`, 'ok');
+        const modeTxt = data.hardened ? '🛡 Modalità Protetta v2 attiva' : '⚠ Stai ancora usando Code.gs v1 (aggiorna a v2 Hardened)';
+        const quotaTxt = (data.dailyUsed != null && data.dailyLimit != null) ? ` · Invii oggi: ${data.dailyUsed}/${data.dailyLimit}` : '';
+        showGsFeedback(`✓ Connessione riuscita! ${modeTxt} · Account: ${data.email || 'Gmail'}${quotaTxt}. Avvio sincronizzazione...`, 'ok');
         setTimeout(() => {
           closeGmailSetupModal();
           syncGmailThreads();
-        }, 1000);
+        }, 1200);
       } catch (err) {
         showGsFeedback('Test fallito: ' + (err.message || err), 'err');
       } finally {
@@ -3150,14 +3269,18 @@
       try {
         localStorage.removeItem(GMAIL_CFG_KEY);
         localStorage.removeItem(GMAIL_CACHE_KEY);
+        sessionStorage.removeItem(GMAIL_CFG_KEY);
+        sessionStorage.removeItem(GMAIL_CACHE_KEY);
       } catch (e) {}
-      GMAIL_STATE = { syncedAt: null, account: '', totalThreads: 0, totalReplies: 0, awaitingUser: 0, byDeal: {}, unmatched: [] };
+      GMAIL_STATE = { syncedAt: null, account: '', hardened: false, dailyUsed: null, dailyLimit: null, totalThreads: 0, totalReplies: 0, awaitingUser: 0, byDeal: {}, unmatched: [] };
       document.getElementById('gsUrl').value = '';
       document.getElementById('gsToken').value = '';
+      const sessCb = document.getElementById('gsSessionOnly');
+      if (sessCb) sessCb.checked = false;
       renderGmailBar();
       renderDeals();
       renderUnmatchedThreads();
-      showGsFeedback('Configurazione rimossa da questo browser.', 'info');
+      showGsFeedback('Configurazione e cache rimosse da questo browser (sia sessione che memoria locale).', 'info');
     }
     async function copyCodeGs() {
       const urls = [
@@ -3166,11 +3289,11 @@
       ];
       for (const u of urls) {
         try {
-          const res = await fetch(u, { cache: 'no-store' });
+          const res = await fetch(u + '?t=' + Date.now(), { cache: 'no-store' });
           if (res.ok) {
             const code = await res.text();
             await navigator.clipboard.writeText(code);
-            showGsFeedback('✓ Codice Code.gs copiato negli appunti! Incollalo su script.google.com, cambia API_SECRET e fai Deploy -> App web.', 'ok');
+            showGsFeedback('✓ Codice Code.gs (v2 Hardened) copiato negli appunti! Incollalo su script.google.com, metti la tua password ≥ 16 car. in API_SECRET e fai Nuova versione.', 'ok');
             return;
           }
         } catch (e) {}

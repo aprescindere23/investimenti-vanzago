@@ -1,45 +1,119 @@
 /**
- * Micro-Backend Gmail Live per Portale Investimenti Immobiliari
- * -------------------------------------------------------------
- * Deploy su https://script.google.com con l'account Gmail dedicato (es. aprescindere23@gmail.com).
- * 1. Imposta qui sotto una tua password/PIN segreto in API_SECRET.
- * 2. Clicca "Esegui deploy" -> "Nuovo deployment" -> Tipo: "App web"
- *    - Esegui come: Me
- *    - Chi ha accesso: Chiunque (tutte le chiamate sono comunque bloccate se manca API_SECRET!)
- * 3. Copia l'URL Web App (https://script.google.com/macros/s/.../exec) e incollalo
- *    nel pannello "⚙ Gmail Live" del tuo portale web insieme al tuo API_SECRET.
+ * Micro-Backend Gmail Live (HARDENED) per Portale Investimenti Immobiliari
+ * ------------------------------------------------------------------------
+ * Misure di sicurezza attive lato server (Google Apps Script):
+ * 1. API_SECRET obbligatoriamente >= 16 caratteri (confronto constant-time).
+ * 2. Blocco anti brute-force: 5 tentativi errati -> blocco 15 minuti + email di avviso a te.
+ * 3. Limite giornaliero invii: max 15 email/giorno (anti-abuso / anti-spam).
+ * 4. Isolamento stretto in lettura (sync): legge SOLO thread con etichetta
+ *    `Investimenti/Agenzie` o tag `[ID:<slug>]` — MAI il resto della tua Gmail
+ *    e MAI indirizzi arbitrari passati dal browser.
+ * 5. Isolamento stretto in risposta (reply): consente risposte SOLO dentro
+ *    thread gia' etichettati `Investimenti/Agenzie`.
+ * 6. Validazione rigorosa destinatario (1 solo indirizzo, no injection), lunghezza
+ *    testo/oggetto, e nessun dato sensibile esposto in GET.
+ *
+ * Come attivare / aggiornare su https://script.google.com:
+ * 1. Sostituisci API_SECRET qui sotto con una password casuale >= 16 caratteri
+ *    (puoi generarla con 1 click dentro "⚙ Configura Gmail Live" sul portale).
+ * 2. Salva -> Esegui deploy -> Gestisci deployment -> Modifica (matita) ->
+ *    Versione: "Nuova versione" -> Esegui deploy.
  */
 
-const API_SECRET = 'CAMBIA_CON_IL_TUO_PIN_SEGRETO_2026';
+const API_SECRET = 'CAMBIA_CON_PASSWORD_CASUALE_ALMENO_16_CARATTERI';
 const LABEL_NAME = 'Investimenti/Agenzie';
-const MY_EMAIL = Session.getEffectiveUser().getEmail() || Session.getActiveUser().getEmail() || '';
+const MAX_DAILY_SENDS = 15;
+const MAX_FAILED_ATTEMPTS = 5;
+const LOCKOUT_SECONDS = 900; // 15 minuti
+const MIN_SECRET_LEN = 16;
 
-function doGet(e) {
-  return jsonOut({
-    ok: true,
-    service: 'Portale Investimenti — Gmail Bridge',
-    hint: 'Usa POST text/plain con { token, action: "ping" | "send" | "reply" | "sync" }'
-  });
+function getOwnerEmail() {
+  return Session.getEffectiveUser().getEmail() || Session.getActiveUser().getEmail() || '';
+}
+
+function getConfiguredSecret() {
+  const propSecret = PropertiesService.getScriptProperties().getProperty('API_SECRET');
+  return String(propSecret || API_SECRET || '').trim();
+}
+
+function isPlaceholderOrWeakSecret(secret) {
+  if (!secret || secret.length < MIN_SECRET_LEN) return true;
+  if (secret.indexOf('CAMBIA_CON_') === 0) return true;
+  return false;
+}
+
+function safeEqual(a, b) {
+  const sa = String(a || '');
+  const sb = String(b || '');
+  const len = Math.max(sa.length, sb.length);
+  let diff = sa.length ^ sb.length;
+  for (let i = 0; i < len; i++) {
+    diff |= (sa.charCodeAt(i) || 0) ^ (sb.charCodeAt(i) || 0);
+  }
+  return diff === 0;
+}
+
+function doGet() {
+  // Risposta minima senza esporre account, etichette o dettagli interni
+  return jsonOut({ ok: true, status: 'ready' });
 }
 
 function doPost(e) {
-  try {
-    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
-    const req = JSON.parse(raw);
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) {
+    return jsonOut({ ok: false, error: 'Richiesta gia\' in elaborazione, riprova tra qualche secondo.' });
+  }
 
-    if (!req.token || req.token !== API_SECRET || API_SECRET === 'CAMBIA_CON_IL_TUO_PIN_SEGRETO_2026') {
+  try {
+    const cache = CacheService.getScriptCache();
+    if (cache.get('auth_locked') === '1') {
       return jsonOut({
         ok: false,
-        error: API_SECRET === 'CAMBIA_CON_IL_TUO_PIN_SEGRETO_2026'
-          ? 'Configura prima API_SECRET in Code.gs e rifai il deployment.'
-          : 'PIN segreto non valido.'
+        error: 'Troppi tentativi con PIN errato. Accesso temporaneamente bloccato per 15 minuti per sicurezza.'
       });
     }
 
-    const action = req.action || 'ping';
+    const secret = getConfiguredSecret();
+    if (isPlaceholderOrWeakSecret(secret)) {
+      return jsonOut({
+        ok: false,
+        error: 'Sicurezza: imposta in Code.gs una password API_SECRET casuale di almeno ' + MIN_SECRET_LEN + ' caratteri e pubblica una Nuova versione.'
+      });
+    }
+
+    const raw = (e && e.postData && e.postData.contents) ? String(e.postData.contents) : '{}';
+    if (raw.length > 50000) {
+      return jsonOut({ ok: false, error: 'Payload troppo grande.' });
+    }
+
+    let req;
+    try {
+      req = JSON.parse(raw);
+    } catch (parseErr) {
+      return jsonOut({ ok: false, error: 'JSON non valido.' });
+    }
+
+    if (!req || typeof req.token !== 'string' || !safeEqual(req.token.trim(), secret)) {
+      registerFailedAuth(cache);
+      return jsonOut({ ok: false, error: 'Password / PIN segreto non valido.' });
+    }
+
+    // Autenticazione riuscita: azzera contatore errori
+    cache.remove('auth_fails');
+
+    const action = String(req.action || 'ping');
     if (action === 'ping') {
       ensureLabel(LABEL_NAME);
-      return jsonOut({ ok: true, email: MY_EMAIL, label: LABEL_NAME });
+      const quota = getDailyQuotaStatus();
+      return jsonOut({
+        ok: true,
+        email: getOwnerEmail(),
+        label: LABEL_NAME,
+        hardened: true,
+        dailyUsed: quota.used,
+        dailyLimit: quota.limit,
+        dailyRemaining: quota.remaining
+      });
     }
 
     if (action === 'send') {
@@ -54,10 +128,67 @@ function doPost(e) {
       return jsonOut(handleSync(req));
     }
 
-    return jsonOut({ ok: false, error: 'Azione non supportata: ' + action });
+    return jsonOut({ ok: false, error: 'Azione non supportata.' });
   } catch (err) {
     return jsonOut({ ok: false, error: String(err && err.message ? err.message : err) });
+  } finally {
+    lock.releaseLock();
   }
+}
+
+function registerFailedAuth(cache) {
+  const prev = parseInt(cache.get('auth_fails') || '0', 10) || 0;
+  const next = prev + 1;
+  cache.put('auth_fails', String(next), LOCKOUT_SECONDS);
+  if (next >= MAX_FAILED_ATTEMPTS) {
+    cache.put('auth_locked', '1', LOCKOUT_SECONDS);
+    // Invia 1 email di avviso sicurezza al proprietario (max 1 ogni 15 min)
+    if (!cache.get('auth_alert_sent')) {
+      cache.put('auth_alert_sent', '1', LOCKOUT_SECONDS);
+      const owner = getOwnerEmail();
+      if (owner) {
+        try {
+          GmailApp.sendEmail(
+            owner,
+            '[Sicurezza Portale Investimenti] Blocco temporaneo dopo ' + next + ' PIN errati',
+            'Il tuo bridge Gmail Live (Google Apps Script) ha rilevato ' + next +
+            ' tentativi consecutivi con API_SECRET errato ed ha attivato un blocco automatico di 15 minuti.\n\n' +
+            'Se non sei stato tu, cambia API_SECRET in script.google.com e pubblica una nuova versione (o revoca il deployment).'
+          );
+        } catch (ignored) {}
+      }
+    }
+  }
+}
+
+function getTodayKey() {
+  return 'sends_' + Utilities.formatDate(new Date(), 'Europe/Rome', 'yyyy-MM-dd');
+}
+
+function getDailyQuotaStatus() {
+  const props = PropertiesService.getScriptProperties();
+  const key = getTodayKey();
+  const used = parseInt(props.getProperty(key) || '0', 10) || 0;
+  return {
+    key: key,
+    used: used,
+    limit: MAX_DAILY_SENDS,
+    remaining: Math.max(0, MAX_DAILY_SENDS - used)
+  };
+}
+
+function consumeDailyQuota() {
+  const props = PropertiesService.getScriptProperties();
+  const q = getDailyQuotaStatus();
+  if (q.used >= q.limit) {
+    throw new Error('Limite sicurezza raggiunto: massimo ' + q.limit + ' email inviabili al giorno.');
+  }
+  props.setProperty(q.key, String(q.used + 1));
+  return {
+    used: q.used + 1,
+    limit: q.limit,
+    remaining: Math.max(0, q.limit - (q.used + 1))
+  };
 }
 
 function ensureLabel(name) {
@@ -72,31 +203,48 @@ function ensureLabel(name) {
   return label;
 }
 
+function isValidSingleEmail(addr) {
+  if (!addr || addr.length > 150) return false;
+  if (/[\r\n,;<>]/.test(addr)) return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(addr);
+}
+
+function isValidDealId(id) {
+  return /^[a-z0-9-]{3,50}$/.test(id);
+}
+
 function handleSend(req) {
   const to = String(req.to || '').trim();
-  const dealId = String(req.dealId || '').trim();
-  let subject = String(req.subject || '').trim();
+  const dealId = String(req.dealId || '').trim().toLowerCase();
+  const subject = String(req.subject || '').replace(/[\r\n]+/g, ' ').trim();
   const body = String(req.body || '').trim();
 
-  if (!to || to.indexOf('@') === -1) {
-    return { ok: false, error: 'Indirizzo email destinatario non valido.' };
+  if (!isValidSingleEmail(to)) {
+    return { ok: false, error: 'Indirizzo email destinatario non valido (consentito 1 solo destinatario).' };
   }
-  if (!subject || !body) {
-    return { ok: false, error: 'Oggetto e testo email sono obbligatori.' };
+  if (!isValidDealId(dealId)) {
+    return { ok: false, error: 'Identificativo annuncio (dealId) mancante o non valido.' };
+  }
+  if (!subject || subject.length > 180) {
+    return { ok: false, error: 'Oggetto obbligatorio (max 180 caratteri).' };
+  }
+  if (!body || body.length > 4000) {
+    return { ok: false, error: 'Testo email obbligatorio (max 4000 caratteri).' };
   }
 
-  // Aggiunge tag riferimento discreto in fondo al testo per agganciare automaticamente il thread all'annuncio
-  const tag = dealId ? ('[ID:' + dealId + ']') : '';
-  const finalBody = (tag && body.indexOf(tag) === -1)
+  const quota = consumeDailyQuota();
+
+  // Aggiunge tag riferimento [ID:dealId] per aggancio univoco e sicuro del thread
+  const tag = '[ID:' + dealId + ']';
+  const finalBody = body.indexOf(tag) === -1
     ? (body + '\n\n--\nRif. scheda: ' + tag)
     : body;
 
   GmailApp.sendEmail(to, subject, finalBody);
   Utilities.sleep(1200);
 
-  // Etichetta automaticamente il thread appena inviato in Investimenti/Agenzie
   const label = ensureLabel(LABEL_NAME);
-  const q = 'in:sent to:' + to + (tag ? ' "' + tag + '"' : '');
+  const q = 'in:sent to:' + to + ' "' + tag + '"';
   const threads = GmailApp.search(q, 0, 3);
   let threadObj = null;
   if (threads.length > 0) {
@@ -108,66 +256,83 @@ function handleSend(req) {
     ok: true,
     sentTo: to,
     dealId: dealId,
+    dailyUsed: quota.used,
+    dailyLimit: quota.limit,
+    dailyRemaining: quota.remaining,
     thread: threadObj
   };
+}
+
+function threadHasLabel(thread, labelName) {
+  const labels = thread.getLabels();
+  for (let i = 0; i < labels.length; i++) {
+    if (labels[i].getName() === labelName) return true;
+  }
+  return false;
 }
 
 function handleReply(req) {
   const threadId = String(req.threadId || '').trim();
   const body = String(req.body || '').trim();
-  if (!threadId || !body) {
-    return { ok: false, error: 'threadId e testo risposta sono obbligatori.' };
+  if (!threadId || !/^[a-zA-Z0-9_-]{6,64}$/.test(threadId)) {
+    return { ok: false, error: 'threadId non valido.' };
   }
+  if (!body || body.length > 4000) {
+    return { ok: false, error: 'Testo risposta obbligatorio (max 4000 caratteri).' };
+  }
+
   const thread = GmailApp.getThreadById(threadId);
   if (!thread) {
-    return { ok: false, error: 'Thread Gmail non trovato: ' + threadId };
+    return { ok: false, error: 'Thread Gmail non trovato.' };
   }
-  const label = ensureLabel(LABEL_NAME);
+
+  // SICUREZZA: consente risposte SOLO su thread gia' appartenenti a Investimenti/Agenzie
+  if (!threadHasLabel(thread, LABEL_NAME)) {
+    return {
+      ok: false,
+      error: 'Sicurezza: impossibile rispondere a un thread fuori dall\'etichetta ' + LABEL_NAME + '.'
+    };
+  }
+
+  const quota = consumeDailyQuota();
   thread.reply(body);
-  thread.addLabel(label);
   Utilities.sleep(800);
+
   return {
     ok: true,
+    dailyUsed: quota.used,
+    dailyLimit: quota.limit,
+    dailyRemaining: quota.remaining,
     thread: serializeThread(GmailApp.getThreadById(threadId))
   };
 }
 
 function handleSync(req) {
-  const deals = Array.isArray(req.deals) ? req.deals : [];
+  const deals = Array.isArray(req.deals) ? req.deals.slice(0, 80) : [];
   const label = ensureLabel(LABEL_NAME);
 
-  // Recupera tutti i thread etichettati Investimenti/Agenzie + eventuali risposte recenti da agenzie conosciute
+  // SICUREZZA: lettura strettamente confinata a:
+  // 1) Thread gia' etichettati Investimenti/Agenzie
+  // 2) Thread contenenti il tag esatto "[ID:" (generato dal portale) negli ultimi 180 gg
+  // Nessuna ricerca arbitraria su indirizzi email forniti dal client!
   const threadMap = {};
   const labeled = label.getThreads(0, 60);
   labeled.forEach(function (t) { threadMap[t.getId()] = t; });
 
-  // Cerca anche thread non ancora etichettati che contengano [ID:...] o indirizzi email delle agenzie in elenco
   const tagged = GmailApp.search('"[ID:" newer_than:180d', 0, 40);
   tagged.forEach(function (t) {
     threadMap[t.getId()] = t;
     t.addLabel(label);
   });
 
-  const emailsToCheck = deals
-    .map(function (d) { return String(d.agencyEmail || '').trim().toLowerCase(); })
-    .filter(function (em, i, arr) { return em && em.indexOf('@') > 0 && arr.indexOf(em) === i; });
-
-  if (emailsToCheck.length > 0) {
-    const emailQuery = '(' + emailsToCheck.map(function (em) { return 'from:' + em + ' OR to:' + em; }).join(' OR ') + ') newer_than:90d';
-    const extra = GmailApp.search(emailQuery, 0, 40);
-    extra.forEach(function (t) {
-      threadMap[t.getId()] = t;
-      t.addLabel(label);
-    });
-  }
-
   const allSerialized = Object.keys(threadMap).map(function (id) {
     return serializeThread(threadMap[id]);
   });
 
-  // Associa i thread ai rispettivi dealId
   const byDeal = {};
-  deals.forEach(function (d) { byDeal[d.dealId] = []; });
+  deals.forEach(function (d) {
+    if (d && d.dealId) byDeal[String(d.dealId)] = [];
+  });
   const unmatched = [];
 
   allSerialized.forEach(function (th) {
@@ -177,26 +342,26 @@ function handleSync(req) {
     // 1. Match esatto tramite [ID:dealId]
     let matchedDealId = null;
     for (let i = 0; i < deals.length; i++) {
-      const idTag = ('[id:' + String(deals[i].dealId || '').toLowerCase() + ']');
-      if (deals[i].dealId && fullHaystack.indexOf(idTag) !== -1) {
-        matchedDealId = deals[i].dealId;
+      const id = String((deals[i] && deals[i].dealId) || '').toLowerCase();
+      if (id && fullHaystack.indexOf('[id:' + id + ']') !== -1) {
+        matchedDealId = String(deals[i].dealId);
         break;
       }
     }
 
-    // 2. Fallback: match per riferimento agenzia o indirizzo/via nel soggetto o corpo + email agenzia
+    // 2. Fallback solo tra i thread GIA' dentro Investimenti/Agenzie
     if (!matchedDealId) {
       for (let i = 0; i < deals.length; i++) {
-        const d = deals[i];
+        const d = deals[i] || {};
         const em = String(d.agencyEmail || '').trim().toLowerCase();
         const ref = String(d.agencyRef || '').trim().toLowerCase();
         const streetKey = extractStreetKey(d.title);
         if (ref && ref.length >= 4 && fullHaystack.indexOf(ref) !== -1) {
-          matchedDealId = d.dealId;
+          matchedDealId = String(d.dealId);
           break;
         }
         if (streetKey && fullHaystack.indexOf(streetKey) !== -1 && (!em || participants.indexOf(em) !== -1)) {
-          matchedDealId = d.dealId;
+          matchedDealId = String(d.dealId);
           break;
         }
       }
@@ -209,7 +374,6 @@ function handleSync(req) {
     }
   });
 
-  // Ordina ogni elenco per data ultimo messaggio decrescente
   Object.keys(byDeal).forEach(function (k) {
     byDeal[k].sort(function (a, b) { return b.lastDateMs - a.lastDateMs; });
   });
@@ -223,10 +387,16 @@ function handleSync(req) {
     });
   });
 
+  const quota = getDailyQuotaStatus();
+
   return {
     ok: true,
+    hardened: true,
     syncedAt: new Date().toISOString(),
-    account: MY_EMAIL,
+    account: getOwnerEmail(),
+    dailyUsed: quota.used,
+    dailyLimit: quota.limit,
+    dailyRemaining: quota.remaining,
     totalThreads: allSerialized.length,
     totalReplies: totalReplies,
     awaitingUser: awaitingUser,
@@ -244,7 +414,7 @@ function extractStreetKey(title) {
 
 function serializeThread(thread) {
   const msgs = thread.getMessages();
-  const myLower = MY_EMAIL.toLowerCase();
+  const myLower = getOwnerEmail().toLowerCase();
   let agencyReplyCount = 0;
 
   const serializedMsgs = msgs.map(function (m) {
@@ -253,7 +423,6 @@ function serializeThread(thread) {
     const isMe = myLower ? (from.toLowerCase().indexOf(myLower) !== -1) : false;
     if (!isMe) agencyReplyCount++;
     const rawBody = (m.getPlainBody() || '').replace(/\r/g, '');
-    // Pulisce citazioni eccessive mantenendo il testo leggibile
     const cleanBody = rawBody.split(/\nIl giorno .* ha scritto:|\nOn .* wrote:|\n-----\s*Original Message/i)[0].trim();
     const atts = m.getAttachments().map(function (a) { return a.getName(); });
     return {
