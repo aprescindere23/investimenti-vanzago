@@ -1,14 +1,22 @@
 {
   "meta": {
-    "lastUpdate": "21 Dicembre 2026",
-    "lastUpdateIso": "2026-12-21",
-    "auctionWindow": "da 04 Feb 2027 (≥ 45 gg)",
-    "rejectedCount": 10,
-    "topSummary": "Gallarate Asta (5,71%) · Pavia AB (8,51%)",
-    "topSub": "San Giorgio 5,39% · Galliate 5,02%",
-    "reportPath": "report-settimanali/2026-12-21-scouting-verificato.md"
+    "lastUpdate": "22 Dicembre 2026",
+    "lastUpdateIso": "2026-12-22",
+    "auctionWindow": "da 05 Feb 2027 (≥ 45 gg)",
+    "rejectedCount": 11,
+    "topSummary": "Gallarate Asta (5,71%) · Legnano ML (5,05%)",
+    "topSub": "Novara Univ. 5,09% · Pavia AB 8,51%",
+    "reportPath": "report-settimanali/2026-12-22-scouting-verificato.md"
   },
   "history": [
+    {
+      "date": "22 Dicembre 2026",
+      "iso": "2026-12-22",
+      "promoted": 10,
+      "rejected": 11,
+      "highlight": "Run manuale: +2 affari ML già >5% a prezzo pieno (Legnano P.zza Achilli 68k € → 5,05% Lungo / 7,0% AB; Novara Univ. 55k € → 5,09% Lungo). Asta Legnano Via Crispi 5 (03/03/27) in attesa pubblicazione PVP.",
+      "reportPath": "report-settimanali/2026-12-22-scouting-verificato.md"
+    },
     {
       "date": "21 Dicembre 2026",
       "iso": "2026-12-21",
@@ -29,6 +37,74 @@
   "deals": [
     {
       "isNew": true,
+      "addedDate": "22 Dic 2026",
+      "title": "Legnano (Sant'Ambrogio – San Magno) — Piazza Raoul Achilli 7",
+      "cityId": "Legnano",
+      "dist": 12,
+      "channel": "ml",
+      "channelLabel": "MERCATO LIBERO (-5,6%) · Ristrutt. 1 anno fa",
+      "verdict": "OK LUNGO (5,05% · Top ML 0–20 km)",
+      "verdictCls": "badge-ok",
+      "isOk": true,
+      "url": "https://www.immobiliare.it/annunci/133417776/",
+      "urlLabel": "Apri Immobiliare.it ↗",
+      "mq": 47,
+      "prezzo": 68000,
+      "priceNote": "Già ribassato da 72k € (1.447 €/mq vs media 2.000 €/mq!) · 3°p no asc. · Balcone + cantina 9 mq · Spese 55 €/m!",
+      "rendita": 0,
+      "condominio": 55,
+      "arretrati": 0,
+      "lavori": 2000,
+      "lavoriDetail": "Ristrutturato circa 1 anno fa (ottimo stato, infissi PVC doppi vetri, autonomo gas): stimati solo 2.000 € per split A/C e piccoli ritocchi.",
+      "arredo": 3500,
+      "arredoDetail": "Già parzialmente arredato: stimati 3.500 € per completamento arredo pronto all'affitto (+2.000 € setup se Airbnb).",
+      "canone": 620,
+      "adr": 78,
+      "occ": 61,
+      "ota": 0.0366,
+      "auditFacts": [
+        "A soli 12 km da Vanzago (gestione diretta facilissima): CAPEX reale ~81.650 € → già al 5,05% netto Lungo (4.126 €/anno) a prezzo pieno!",
+        "AirDNA Legnano (78 € ADR · 61% occ.): 7,00% netto Airbnb Diretto con Paracadute Lungo blindato al 5,05% (trattando verso 62–64k € sale a ~5,4% Lungo / ~7,5% AB).",
+        "Lascia quasi 70.000 € residui nel budget da 150k € (combinabile con un secondo low-ticket).",
+        "Da verificare in visita: APE definitivo (attualmente 'in attesa di certificazione'), elenco arredi inclusi e regolamento condominiale."
+      ]
+    },
+    {
+      "isNew": true,
+      "addedDate": "22 Dic 2026",
+      "title": "Novara (Zona Universitaria) — Bilocale con Posto Auto (Rif. NB450)",
+      "cityId": "Novara",
+      "dist": 35,
+      "channel": "ml",
+      "channelLabel": "MERCATO LIBERO · Già locato fino ago '27",
+      "verdict": "OK LUNGO (5,09% · Ideale 2 imm.)",
+      "verdictCls": "badge-ok",
+      "isOk": true,
+      "url": "https://tempocasa.it/it/vendita/novara/novara/bilocale/16226100",
+      "urlLabel": "Apri Tempocasa ↗",
+      "mq": 55,
+      "prezzo": 55000,
+      "priceNote": "Prezzo richiesto (1.000 €/mq!) · 2° piano · Cantina + posto auto inclusi · Spese 50 €/m (600 €/anno)!",
+      "rendita": 0,
+      "condominio": 50,
+      "arretrati": 0,
+      "lavori": 5000,
+      "lavoriDetail": "Stabile 1950 in Classe G, già dotato di riscaldamento autonomo e infissi alluminio doppio vetro: stimati 5.000 € di rinfrescata/clima/manutenzione al cambio inquilino.",
+      "arredo": 5500,
+      "arredoDetail": "Stimati 5.500 € per arredo completo bilocale 55 mq (da verificare se già arredato dal proprietario attuale).",
+      "canone": 560,
+      "adr": 78,
+      "occ": 58,
+      "ota": 0.0366,
+      "auditFacts": [
+        "CAPEX ~72.600 € → già al 5,09% netto Lungo (3.695 €/anno) e 7,44% Airbnb Diretto (AirDNA Novara 78 € @ 58%) a prezzo pieno.",
+        "Attualmente locato fino ad agosto 2027 (rendita immediata dal rogito, poi libero per rinnovo a mercato o studenti Università Piemonte Orientale).",
+        "Lascia >77.000 € nel budget: combinabile con Legnano (81,6k €) o Galliate (66,8k €) per arrivare a 2 immobili entro 150k €!",
+        "Da verificare in agenzia: canone attuale, regolarità pagamenti dell'inquilino e stato della caldaia (Classe G)."
+      ]
+    },
+    {
+      "isNew": false,
       "userSubmitted": true,
       "addedDate": "21 Dic 2026",
       "title": "Canegrate — Largo Giovane Italia 9 (Casa vista con Giacomo)",
@@ -63,7 +139,7 @@
       ]
     },
     {
-      "isNew": true,
+      "isNew": false,
       "addedDate": "21 Dic 2026",
       "title": "Gallarate — Via Fratelli Vigorelli 43 ang. Via Olona",
       "cityId": "Gallarate",
@@ -131,7 +207,7 @@
       ]
     },
     {
-      "isNew": true,
+      "isNew": false,
       "addedDate": "21 Dic 2026",
       "title": "Pavia Centro (300 m Centro Storico) — Via San Giovanni Bosco",
       "cityId": "Pavia",
@@ -231,7 +307,7 @@
       ]
     },
     {
-      "isNew": true,
+      "isNew": false,
       "addedDate": "21 Dic 2026",
       "title": "Busto Arsizio (Stazione Nord FNM) — Via Filippo Corridoni 11",
       "cityId": "Busto Arsizio",
@@ -299,6 +375,13 @@
   ],
   "rejectedAuctions": [
     {
+      "isNew": true,
+      "name": "Legnano — Via Francesco Crispi 5 (RGE 168/2025 · Lotto 1)",
+      "date": "03/03/2027",
+      "price": "78.975 €",
+      "reason": "IN ATTESA PUBBLICAZIONE PVP — Verificato direttamente sul PVP il 22/12/2026: Busto Arsizio oggi pubblicato fino al 02/03/2027; Avviso e Perizia CTU ufficiali non ancora scaricabili (da ricontrollare al prossimo giro)."
+    },
+    {
       "isNew": false,
       "name": "Como — Piazzale Camerlata 9 (RGE 249/2025 · B2444859)",
       "date": "09/02/2027",
@@ -320,7 +403,7 @@
       "reason": "ALTO RISCHIO STRUTTURALE — Verificato su Avviso di Vendita & Perizia PDF: libero ma parzialmente al rustico/demolito, solaio imbarcato con lavori strutturali abusivi, senza gas (stufe a legna), deposito crollato (~45.000 € di cantiere + rischio strutturale)."
     },
     {
-      "isNew": true,
+      "isNew": false,
       "name": "Legnano — Via Alfieri 14 (RGE 78/2026 · B2439217)",
       "date": "02/02/2027",
       "price": "295.260 €",
@@ -334,14 +417,14 @@
       "reason": "FUORI BUDGET — Sfora i 150.000 € tutto incluso già all'offerta minima."
     },
     {
-      "isNew": true,
+      "isNew": false,
       "name": "Lurago Marinone — Via Castello 39 (B2433024)",
       "date": "03/02/2027",
       "price": "134.000 €",
       "reason": "DATA < 45 GIORNI + FUORI BUDGET — Scade prima del 04/02/2027 e supera il budget."
     },
     {
-      "isNew": true,
+      "isNew": false,
       "name": "Aste Gennaio 2027 (Rho Via Olona 40 · Varese Via Presolana 3 · Gallarate V.le Milano 73 · Busto A. Via Indipendenza)",
       "date": "14–21/01/2027",
       "price": "63k–89k €",
