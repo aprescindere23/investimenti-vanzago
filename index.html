@@ -137,7 +137,7 @@
           <span class="px-2 py-0.5 rounded-full badge-info">Lungo ≥ 5%</span>
           <span class="px-2 py-0.5 rounded-full badge-ok">Airbnb Dir. ≥ 8%</span>
           <span class="px-2 py-0.5 rounded-full badge-warn">Airbnb PM ≥ 7%</span>
-          <span class="px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">Aste ≥ 45 gg · Solo Libere</span>
+          <span class="px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">Aste ≥ 45 gg · Solo Libere · Contesto ≥ 6/10</span>
           <button id="hdrGmailBtn" onclick="openGmailSetupModal()" class="px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer font-medium" title="Configura invio email diretto e sincronizzazione thread Gmail">
             ⚙ Gmail Live
           </button>
@@ -188,14 +188,14 @@
           <div id="kpiNewSub" class="text-[var(--primary)] font-semibold mt-0.5">★ 3 novità questa settimana</div>
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
-          <div class="text-[var(--muted-foreground)]">Aste Scartate su Perizia</div>
-          <div id="kpiRejected" class="text-sm font-bold mt-0.5">10 escluse automaticamente</div>
-          <div class="text-[var(--muted-foreground)] mt-0.5">Occupate, vizi o &lt;45 gg</div>
+          <div class="text-[var(--muted-foreground)]">Scartati (Perizia + Contesto)</div>
+          <div id="kpiRejected" class="text-sm font-bold mt-0.5">11 aste + 4 contesto &lt; 6/10</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">Occupate, vizi o stabili/zone brutte</div>
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
           <div class="text-[var(--muted-foreground)]">Top Opportunità Attuale</div>
-          <div id="kpiTop" class="text-sm font-bold mt-0.5">Gallarate Asta (5,71%) · Pavia AB (8,51%)</div>
-          <div id="kpiTopSub" class="text-[var(--muted-foreground)] mt-0.5">San Giorgio 5,39% · Galliate 5,02%</div>
+          <div id="kpiTop" class="text-sm font-bold mt-0.5">San Giorgio Asta (5,39% · 7,0/10)</div>
+          <div id="kpiTopSub" class="text-[var(--muted-foreground)] mt-0.5">Legnano ML 5,05% · Gallarate Bandiera 7,5/10</div>
         </div>
       </div>
 
@@ -241,14 +241,15 @@
       <!-- Filter pills for deals -->
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex flex-wrap gap-1.5">
-          <button id="dfAll" onclick="setDealFilter('all')" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Tutti (7)</button>
-          <button id="dfNew" onclick="setDealFilter('new')" class="px-3 py-1.5 rounded-lg border-2 border-[var(--primary)] bg-[var(--card)] text-[var(--primary)] font-semibold cursor-pointer">★ Solo Novità (3)</button>
+          <button id="dfAll" onclick="setDealFilter('all')" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Tutti (6)</button>
+          <button id="dfSolid" onclick="setDealFilter('solid')" class="px-3 py-1.5 rounded-lg border-2 border-[var(--success)] bg-[var(--card)] text-[var(--success)] font-semibold cursor-pointer">🏙 Contesto Solido ≥ 7/10 (3)</button>
+          <button id="dfNew" onclick="setDealFilter('new')" class="px-3 py-1.5 rounded-lg border-2 border-[var(--primary)] bg-[var(--card)] text-[var(--primary)] font-semibold cursor-pointer">★ Solo Novità (1)</button>
           <button id="dfThreads" onclick="setDealFilter('threads')" class="hidden px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">💬 Con Scambi / Risposte (0)</button>
-          <button id="dfAsta" onclick="setDealFilter('asta')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">Solo Aste Libere (2)</button>
+          <button id="dfAsta" onclick="setDealFilter('asta')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">Solo Aste Libere (1)</button>
           <button id="dfMl" onclick="setDealFilter('ml')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">Mercato Libero (5)</button>
-          <button id="dfOk" onclick="setDealFilter('ok')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">Già OK a Target (5)</button>
+          <button id="dfOk" onclick="setDealFilter('ok')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">Già OK a Target (2)</button>
         </div>
-        <span class="text-[var(--muted-foreground)]">Gli annunci nuovi appaiono sempre <strong>in alto con bordo blu e badge ★ NOVITÀ</strong>.</span>
+        <span class="text-[var(--muted-foreground)]">Regola selettiva attiva: scarto automatico sotto <strong>6/10</strong> · Airbnb solo <strong>≥ 7/10</strong>.</span>
       </div>
 
       <!-- Promoted Deal Cards -->
@@ -256,6 +257,31 @@
 
       <!-- Unmatched Agency Threads (if any in Investimenti/Agenzie without [ID:...]) -->
       <div id="unmatchedThreadsBox" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs"></div>
+
+      <!-- Rejected by Visual Context & Building Audit (< 6/10) -->
+      <div id="rejectedContextSection" class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="p-3.5 border-b border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">🏙 Immobili SCARTATI per Contesto / Stabile (&lt; 6/10 — Audit Maps &amp; Street View)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Esclusi automaticamente anche se la resa su carta era alta: palazzoni popolari/degradati, capannoni, binari o micro-zone critiche.</p>
+          </div>
+          <span id="rejectedContextBadge" class="text-xs px-2.5 py-0.5 rounded-full badge-no font-semibold">4 scartati</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[700px]">
+            <thead>
+              <tr class="border-b border-[var(--card-border)] bg-[var(--background)] text-[var(--muted-foreground)]">
+                <th class="text-left py-2 px-3 font-semibold">Immobile &amp; Canale</th>
+                <th class="text-center py-2 px-2 font-semibold">Voto Contesto</th>
+                <th class="text-right py-2 px-2 font-semibold">Prezzo / Resa Carta</th>
+                <th class="text-left py-2 px-3 font-semibold">Motivo Visivo dello Scarto (Street View / Satellite)</th>
+                <th class="text-center py-2 px-2 font-semibold">Verifica</th>
+              </tr>
+            </thead>
+            <tbody id="rejectedContextBody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
 
       <!-- Rejected Auctions Audit Table -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
@@ -873,15 +899,24 @@
 
   <script>
     let META = {
-  "lastUpdate": "22 Dicembre 2026",
-  "lastUpdateIso": "2026-12-22",
+  "lastUpdate": "23 Dicembre 2026",
+  "lastUpdateIso": "2026-12-23",
   "auctionWindow": "da 05 Feb 2027 (≥ 45 gg)",
   "rejectedCount": 11,
-  "topSummary": "Gallarate Asta (5,71%) · Legnano ML (5,05%)",
-  "topSub": "Novara Univ. 5,09% · Pavia AB 8,51%",
-  "reportPath": "report-settimanali/2026-12-22-scouting-verificato.md"
+  "topSummary": "San Giorgio Asta (5,39% · 7,0/10) · Legnano ML (5,05% · 6,5/10)",
+  "topSub": "Gallarate Bandiera 7,5/10 (tratta) · 4 scartati per contesto < 6/10",
+  "reportPath": "report-settimanali/2026-12-22-scouting-verificato.md",
+  "rejectedContextCount": 4
 };
     let HISTORY = [
+  {
+    "date": "23 Dicembre 2026",
+    "iso": "2026-12-23",
+    "promoted": 6,
+    "rejected": 15,
+    "highlight": "Audit Visivo Contesto & Stabile (Google Maps + Street View + Satellite) su tutti i 10 immobili con soglia severa ≥ 6,0/10: scartati 4 immobili in contesti popolari/industriali (Gallarate Vigorelli 3,5/10, Novara Sant'Agabio 4,5/10, Busto Corridoni 4,5/10, Galliate Cavour 5,5/10) e declassato Airbnb su Arona (ferrovia a 20-40 m) e Pavia (depuratore/edilizia economica). Nuova Top Asta: San Giorgio su Legnano (7,0/10 · 5,39%).",
+    "reportPath": "report-settimanali/2026-12-22-scouting-verificato.md"
+  },
   {
     "date": "22 Dicembre 2026",
     "iso": "2026-12-22",
@@ -1277,6 +1312,65 @@
 ];
     let VERIFIED_DEALS = [
   {
+    "isNew": false,
+    "addedDate": "15 Dic 2026",
+    "title": "San Giorgio su Legnano — Via Don Giacomo Gerli 13",
+    "cityId": "San Giorgio su Legnano",
+    "dist": 10,
+    "channel": "asta",
+    "channelLabel": "ASTA LIBERA · 09/02/2027",
+    "verdict": "TOP ASTA LIBERA · OK LUNGO (5,39% · Contesto 7,0)",
+    "verdictCls": "badge-ok",
+    "isOk": true,
+    "url": "https://pvp.giustizia.it/pvp/it/detail_annuncio.page?idAnnuncio=4668460",
+    "urlLabel": "Apri PVP Ufficiale ↗",
+    "mq": 66,
+    "prezzo": 63900,
+    "priceNote": "Offerta minima (Base 85.200 € · Cauzione 15% · Offerte entro 08/02/2027 · 50 gg all'asta)",
+    "rendita": 167.85,
+    "condominio": 70,
+    "arretrati": 1670,
+    "lavori": 10000,
+    "lavoriDetail": "~5.000 € sanatoria edilizia/DOCFA (stima perizia 4k + IVA) + ~5.000 € sgombero, imbiancatura, DiRi caldaia Vaillant e APE. Impianti 2002 + clima Sharp già presenti.",
+    "arredo": 6500,
+    "arredoDetail": "Arredo completo nuovo (vecchi oggetti in perizia da smaltire).",
+    "canone": 680,
+    "adr": 76,
+    "occ": 54,
+    "ota": 0.0366,
+    "auditFacts": [
+      "Verificato LIBERO su Avviso di Vendita ufficiale (pag. 4) e Perizia CTU RGE 95/2026.",
+      "Rendita catastale reale 167,85 € (Cat. A/3) → IMU solo ~299 €/anno! Posto auto in corte incluso.",
+      "Condominio 835 €/anno (~70 €/m), straordinarie deliberate 0 €, arretrati biennio art. 63 ~1.670 €.",
+      "ATTENZIONE: Vincolo artistico Soprintendenza (D.Lgs. 42/2004) → attesa 60 gg post-decreto per mancata prelazione statale; vietate modifiche estetiche esterne."
+    ],
+    "agencyName": "Custode G.I.V.G. s.r.l. — Tribunale Busto Arsizio",
+    "agencyEmail": "visite.ba@givg.it",
+    "agencyPhone": "0331 322665",
+    "agencyRef": "RGE 95/2026 · PVP 4668460",
+    "dealId": "sangiorgio-gerli-13",
+    "contextScore": 7,
+    "contextGrade": "solido",
+    "contextLabel": "🟢 Contesto Solido (7,0/10)",
+    "contextAddress": "Via Don Giacomo Gerli 13, San Giorgio su Legnano, Italy",
+    "contextSub": {
+      "stabile": 7,
+      "zona": 7.5,
+      "rivendibilita": 6.5
+    },
+    "airbnbContextOk": true,
+    "contextSummary": "Corte lombarda nel centro storico di paese: strada silenziosa e pulita (zero graffiti/rifiuti), a 150 m da Municipio, scuole e parco Palacolonne.",
+    "contextPros": [
+      "Centro storico tranquillo e ordinato a 150 m da Municipio, scuola e parco verde",
+      "Facciata parzialmente già ritinteggiata con inferriate ordinate al piano terra",
+      "Nessun degrado visivo, zero graffiti o attività industriali adiacenti"
+    ],
+    "contextCons": [
+      "Via stretta a senso unico senza marciapiedi né parcheggio fronte portone",
+      "Finestre del piano terra direttamente a filo strada"
+    ]
+  },
+  {
     "isNew": true,
     "addedDate": "22 Dic 2026",
     "title": "Legnano (Sant'Ambrogio – San Magno) — Piazza Raoul Achilli 7",
@@ -1284,7 +1378,7 @@
     "dist": 12,
     "channel": "ml",
     "channelLabel": "MERCATO LIBERO (-5,6%) · Ristrutt. 1 anno fa",
-    "verdict": "OK LUNGO (5,05% · Top ML 0–20 km)",
+    "verdict": "OK LUNGO (5,05% · Contesto 6,5 · No Airbnb)",
     "verdictCls": "badge-ok",
     "isOk": true,
     "url": "https://www.immobiliare.it/annunci/133417776/",
@@ -1313,46 +1407,203 @@
     "agencyEmail": "info@cardeaimmobiliare.it",
     "agencyPhone": "0331 056427 / 324 086 4992",
     "agencyRef": "Cast4",
-    "dealId": "legnano-achilli-7"
+    "dealId": "legnano-achilli-7",
+    "contextScore": 6.5,
+    "contextGrade": "discreto",
+    "contextLabel": "🟡 Contesto Misto (6,5/10 · Solo Lungo)",
+    "contextAddress": "Piazza Raoul Achilli 7, Legnano, Italy",
+    "contextSub": {
+      "stabile": 6,
+      "zona": 6.5,
+      "rivendibilita": 7
+    },
+    "airbnbContextOk": false,
+    "contextSummary": "Posizione comodissima (100 m da Corso Magenta / San Magno e 350 m stazione) ma stabile a ballatoio anni '60-'70 un po' datato vicino ai capannoni Franco Tosi.",
+    "contextPros": [
+      "A soli ~100 m da Corso Magenta (negozi, ristoranti, cinema) e ~350 m dalla stazione FS",
+      "Piazzale alberato con parcheggio sotto casa e cortile interno con verde",
+      "Forte liquidità per affitto lungo termine a pendolari (5,05% netto a prezzo pieno)"
+    ],
+    "contextCons": [
+      "Condominio a ballatoio anni '60-'70 con sotto-balconi datati e attività miste al PT (Western Union/minimarket)",
+      "Stabilimento storico Franco Tosi (capannoni) a ~150 m a ovest e ferrovia a ~300 m",
+      "Sotto 7/10 per Airbnb turistico: ideale solo per Lungo Termine (e verificare piano reale con agenzia)"
+    ]
   },
   {
-    "isNew": true,
-    "addedDate": "22 Dic 2026",
-    "title": "Novara (Zona Universitaria) — Bilocale con Posto Auto (Rif. NB450)",
-    "cityId": "Novara",
-    "dist": 35,
+    "isNew": false,
+    "addedDate": "15 Dic 2026",
+    "title": "Gallarate — Via Fratelli Bandiera 7 (Ospedale / Malpensa)",
+    "cityId": "Gallarate",
+    "dist": 25,
     "channel": "ml",
-    "channelLabel": "MERCATO LIBERO · Già locato fino ago '27",
-    "verdict": "OK LUNGO (5,09% · Ideale 2 imm.)",
-    "verdictCls": "badge-ok",
-    "isOk": true,
-    "url": "https://tempocasa.it/it/vendita/novara/novara/bilocale/16226100",
-    "urlLabel": "Apri Tempocasa ↗",
-    "mq": 55,
-    "prezzo": 55000,
-    "priceNote": "Prezzo richiesto (1.000 €/mq!) · 2° piano · Cantina + posto auto inclusi · Spese 50 €/m (600 €/anno)!",
+    "channelLabel": "MERCATO LIBERO · Chiavi in mano",
+    "verdict": "OTTIMO STABILE (7,5) · TRATTA VERSO 80-85k €",
+    "verdictCls": "badge-warn",
+    "isOk": false,
+    "url": "https://www.immobiliare.it/annunci/134676149/",
+    "urlLabel": "Apri Immobiliare.it ↗",
+    "mq": 60,
+    "prezzo": 95000,
+    "priceNote": "Prezzo richiesto (1.387 €/mq su 68,5 mq comm.) · 3°p no asc. · Cantina (Confermato attivo 21/12)",
     "rendita": 0,
-    "condominio": 50,
+    "condominio": 100,
     "arretrati": 0,
-    "lavori": 5000,
-    "lavoriDetail": "Stabile 1950 in Classe G, già dotato di riscaldamento autonomo e infissi alluminio doppio vetro: stimati 5.000 € di rinfrescata/clima/manutenzione al cambio inquilino.",
-    "arredo": 5500,
-    "arredoDetail": "Stimati 5.500 € per arredo completo bilocale 55 mq (da verificare se già arredato dal proprietario attuale).",
-    "canone": 560,
-    "adr": 78,
-    "occ": 58,
+    "lavori": 2000,
+    "lavoriDetail": "Appena ristrutturato (Classe E, autonomo, doppi vetri). Solo ~2.000 € per installare split A/C su predisposizione già esistente (0 € se affittato lungo senza A/C).",
+    "arredo": 0,
+    "arredoDetail": "0 €: prezzo comprensivo di arredo artigianale su misura recente (+2.000 € corredo/sicurezza solo se Airbnb).",
+    "canone": 700,
+    "adr": 88,
+    "occ": 62,
     "ota": 0.0366,
     "auditFacts": [
-      "CAPEX ~72.600 € → già al 5,09% netto Lungo (3.695 €/anno) e 7,44% Airbnb Diretto (AirDNA Novara 78 € @ 58%) a prezzo pieno.",
-      "Attualmente locato fino ad agosto 2027 (rendita immediata dal rogito, poi libero per rinnovo a mercato o studenti Università Piemonte Orientale).",
-      "Lascia >77.000 € nel budget: combinabile con Legnano (81,6k €) o Galliate (66,8k €) per arrivare a 2 immobili entro 150k €!",
-      "Da verificare in agenzia: canone attuale, regolarità pagamenti dell'inquilino e stato della caldaia (Classe G)."
+      "Zero cantiere e zero spesa di arredo: pronto da mettere a reddito dal giorno del rogito.",
+      "A 95k € rende 4,17% Lungo / 6,15% Airbnb Diretto; scendendo verso 78k € centra il 5,0% Lungo + ~7,5% Airbnb Malpensa.",
+      "Verificare regolamento condominiale per Airbnb e presenza/costo del box opzionale."
     ],
-    "agencyName": "Tempocasa Novara (Mattia Broggio)",
+    "agencyName": "Qualityeffe (Giuseppe Favale)",
+    "agencyEmail": "info@qualityeffe.com",
+    "agencyPhone": "02 48019748",
+    "agencyRef": "GF_Fratelli Bandiera 7",
+    "dealId": "gallarate-bandiera-7",
+    "contextScore": 7.5,
+    "contextGrade": "solido",
+    "contextLabel": "🟢 Contesto Solido (7,5/10)",
+    "contextAddress": "Via Fratelli Bandiera 7, Gallarate, Italy",
+    "contextSub": {
+      "stabile": 8,
+      "zona": 7,
+      "rivendibilita": 7.5
+    },
+    "airbnbContextOk": true,
+    "contextSummary": "Palazzina civile anni '60-'70 in klinker e pietra molto ben tenuta, strada pulitissima e silenziosa a 350-400 m dall'Ospedale Sant'Antonio Abate.",
+    "contextPros": [
+      "Migliore stato esterno dell'intero portale: klinker integro, basamento in pietra e verde curato",
+      "Via laterale silenziosa e pulitissima (zero graffiti, zero rifiuti), affiancata da villette e palazzine",
+      "A 350-400 m a piedi dall'Ospedale di Gallarate (ottima domanda sanitari/trasferisti)"
+    ],
+    "contextCons": [
+      "Di fronte sorge un basso edificio ex-artigianale con vetrocemento (comunque molto pulito e ordinato)",
+      "A ovest su Via E. Ferrario presenti capannoni e distributore Q8"
+    ]
+  },
+  {
+    "isNew": false,
+    "addedDate": "21 Dic 2026",
+    "title": "Pavia Centro (300 m Centro Storico) — Via San Giovanni Bosco",
+    "cityId": "Pavia",
+    "dist": 43,
+    "channel": "ml",
+    "channelLabel": "MERCATO LIBERO · Ibrido Univ./Ospedale",
+    "verdict": "SOLO LUNGO/STUDENTI (Contesto 6,0 · No Airbnb)",
+    "verdictCls": "badge-warn",
+    "isOk": false,
+    "url": "https://tempocasa.it/it/vendita/pavia/pavia/bilocale/9965262",
+    "urlLabel": "Apri Tempocasa ↗",
+    "mq": 40,
+    "prezzo": 78000,
+    "priceNote": "Prezzo richiesto · 2°p di 3 · Cantina 18 mq + posto auto in corte · Spese 54 €/mese!",
+    "rendita": 0,
+    "condominio": 54,
+    "arretrati": 0,
+    "lavori": 3500,
+    "lavoriDetail": "Dichiarato subito abitabile senza ristrutturazione: infissi già in PVC doppio vetro, porta blindata e porte interne nuove, termoautonomo metano. Solo 3.500 € per imbiancatura e split A/C.",
+    "arredo": 5500,
+    "arredoDetail": "Arredo completo compatto per bilocale 40 mq (+2.000 € setup sicurezza/biancheria se Airbnb).",
+    "canone": 600,
+    "adr": 91,
+    "occ": 64,
+    "ota": 0.0366,
+    "auditFacts": [
+      "Posizione top a 300 m dal Centro Storico di Pavia (Università + Policlinico San Matteo; bus 3 per Stazione in 10 min).",
+      "Dati AirDNA Pavia (91 € ADR · 64% occupazione 12 mesi/anno): rende 8,51% netto in gestione autonoma/remota con ditta pulizie (5,68% con OTA 15%).",
+      "A differenza di Arona, il Paracadute Lungo Termine è PROTETTO (4,09% netto a prezzo pieno; trattando a 70–72k € sale verso ~4,5% Lungo / ~9,3% Airbnb).",
+      "Verificare regolamento condominiale per Airbnb e presenza/costi gestione pulizie locale a Pavia."
+    ],
+    "agencyName": "Tempocasa Pavia Giardino",
+    "agencyEmail": "paviagiardino@tempocasa.it",
+    "agencyPhone": "0382 403726",
+    "agencyRef": "Gio116",
+    "dealId": "pavia-bosco-gio116",
+    "contextScore": 6,
+    "contextGrade": "discreto",
+    "contextLabel": "🟡 Contesto Discreto (6,0/10 · Solo Studenti/Lungo)",
+    "contextAddress": "Via San Giovanni Bosco 23, Pavia, Italy",
+    "contextSub": {
+      "stabile": 5.5,
+      "zona": 6,
+      "rivendibilita": 6.5
+    },
+    "airbnbContextOk": false,
+    "contextSummary": "Palazzine economiche anni '60-'70 vicino al Collegio Don Bosco e a ~500 m da Porta Garibaldi, ma estetica modesta e depuratore ASM a ~450-500 m a est.",
+    "contextPros": [
+      "A ~500 m dal bordo del centro storico (Porta Garibaldi) e subito dietro Collegio Don Bosco / scuole",
+      "Presenza di verde e buona domanda costante da studenti universitari"
+    ],
+    "contextCons": [
+      "Palazzine di edilizia economica anni '60-'70 datate con recinzioni in rete e parabole",
+      "Lato residenziale privo di marciapiede con fosso/roggia a bordo strada",
+      "Depuratore ASM Pavia a ~450-500 m a est: declassato per Airbnb (< 7/10), valutare solo lungo studenti trattando il prezzo"
+    ]
+  },
+  {
+    "isNew": false,
+    "addedDate": "15 Dic 2026",
+    "title": "Arona Centro (Lago Maggiore) — Via Giuseppe Mazzini 6",
+    "cityId": "Arona (Lago Maggiore)",
+    "dist": 46,
+    "channel": "ml",
+    "channelLabel": "MERCATO LIBERO (-11%) · Airbnb Lago",
+    "verdict": "ATTENZIONE FERROVIA (Contesto 6,0 · No Airbnb Top)",
+    "verdictCls": "badge-warn",
+    "isOk": false,
+    "url": "https://tempocasa.it/it/vendita/novara/arona/bilocale/12306383",
+    "urlLabel": "Apri Tempocasa ↗",
+    "mq": 61,
+    "prezzo": 85000,
+    "priceNote": "Già ribassato da 95k € (1.393 €/mq in centro Arona!) · 3°p no asc. (Confermato attivo 21/12)",
+    "rendita": 0,
+    "condominio": 67,
+    "arretrati": 0,
+    "lavori": 18000,
+    "lavoriDetail": "Stabile anni '30, annuncio indica 'necessita di ammodernamento' (Classe G, autonomo metano): stimati 18k € per bagno, impianto elettrico, clima split e finiture.",
+    "arredo": 7000,
+    "arredoDetail": "Vuoto: 7.000 € arredo completo + 2.000 € setup sicurezza/biancheria Airbnb.",
+    "canone": 630,
+    "adr": 135,
+    "occ": 52,
+    "ota": 0.0366,
+    "auditFacts": [
+      "ADR Lago Maggiore (AirDNA 144 €): con 135 € prudenziali rende 9,59% netto in gestione autonoma/remota con ditta pulizie (6,96% con OTA 15%).",
+      "ATTENZIONE: Paracadute Lungo DEBOLE (3,35%) e 3° piano senza ascensore; con Property Manager 25% scende al 2,5–4,5%.",
+      "Procedere solo trattando verso 70–75k € e ottenendo conferma scritta sul regolamento di condominio."
+    ],
+    "agencyName": "Tempocasa Arona",
     "agencyEmail": "",
-    "agencyPhone": "0321 34314",
-    "agencyRef": "NB450",
-    "dealId": "novara-univ-nb450"
+    "agencyPhone": "0322 011436",
+    "agencyRef": "12306383",
+    "dealId": "arona-mazzini-6",
+    "contextScore": 6,
+    "contextGrade": "discreto",
+    "contextLabel": "🟡 Contesto Discreto (6,0/10 · Ferrovia dietro!)",
+    "contextAddress": "Via Giuseppe Mazzini 6, Arona, Italy",
+    "contextSub": {
+      "stabile": 6.5,
+      "zona": 5.5,
+      "rivendibilita": 6
+    },
+    "airbnbContextOk": false,
+    "contextSummary": "Palazzo d'epoca primi '900 a 5-7 min dal lungolago, ma NON è zona pedonale storica: strada trafficata SP142/SS33 e binari ferroviari a 20-40 m sul retro.",
+    "contextPros": [
+      "Palazzo d'epoca anni '30 con buon decoro ai piani alti",
+      "Centro di Arona, stazione e lungolago raggiungibili a piedi in 5-7 minuti"
+    ],
+    "contextCons": [
+      "CRITICO: binari ferroviari immediatamente a ridosso del retro dello stabile (~20-40 m su Satellite)",
+      "Affaccio su strada carrabile urbana trafficata verso rotatoria SP142/SS33 (nessuna atmosfera pedonale)",
+      "Macchie di umidità di risalita e rappezzi alla base della facciata — declassato per Airbnb (< 7/10)"
+    ]
   },
   {
     "isNew": false,
@@ -1392,276 +1643,27 @@
     "agencyEmail": "",
     "agencyPhone": "02 47927084",
     "agencyRef": "37881268-1",
-    "dealId": "canegrate-giovane-italia-9"
-  },
-  {
-    "isNew": false,
-    "addedDate": "21 Dic 2026",
-    "title": "Gallarate — Via Fratelli Vigorelli 43 ang. Via Olona",
-    "cityId": "Gallarate",
-    "dist": 25,
-    "channel": "asta",
-    "channelLabel": "ASTA LIBERA · 10/03/2027",
-    "verdict": "OK LUNGO (5,71% · Top Asta)",
-    "verdictCls": "badge-ok",
-    "isOk": true,
-    "url": "https://www.astalegale.net/Aste/Detail/B2444342-Abitazione-di-tipo-civile-Via-Fratelli-Vigorelli-43-angolo-Via-Olona-Gallarate",
-    "urlLabel": "Apri Astalegale B2444342 ↗",
-    "mq": 112,
-    "prezzo": 58800,
-    "priceNote": "Offerta minima 2° esperimento -20% (Base 78.400 € · Cauzione 15% · Offerte entro 09/03/2027) · 112 mq + box 15 mq (480 €/mq!)",
-    "rendita": 0,
-    "condominio": 121,
-    "arretrati": 2900,
-    "lavori": 28000,
-    "lavoriDetail": "Stabile 1967, perizia indica manutenzione sotto la media e impianti/servizi mediocri (1★/5), infissi legno originali: stimati 28k € per bagno, impianto elettrico, caldaia a condensazione, infissi PVC, imbiancatura e DOCFA (500 €).",
-    "arredo": 8500,
-    "arredoDetail": "Arredo completo funzionale per trilocale (cucina + soggiorno + 2 camere).",
-    "canone": 880,
-    "adr": 105,
-    "occ": 58,
-    "ota": 0.0366,
-    "auditFacts": [
-      "Verificato 100% LIBERO su Avviso di Vendita (pag. 2) e Perizia CTU RGE 103/2022 (pag. 3): pieno possesso Custode GIVG (eredità devoluta al Demanio, zero occupanti).",
-      "Nessuna difformità edilizia o urbanistica; lieve difformità catastale sanabile in 10 gg con DOCFA (500 €). Zero vincoli a carico acquirente.",
-      "Condominio 1.449,61 €/anno (~121 €/m), straordinarie deliberate 0 €, insoluti al 23/06/2025 3.000 € (stimati 2.900 € biennio art. 63).",
-      "Anche con 28k € di cantiere rende 5,71% netto Lungo (Offerta max 73.000 €) e 7,85% Airbnb Diretto. Nota: verificare pubblicazione 2° avviso sul PVP (attesa entro fine gen 2027) e prenotare visita con GIVG."
+    "dealId": "canegrate-giovane-italia-9",
+    "contextScore": 7.5,
+    "contextGrade": "solido",
+    "contextLabel": "🟢 Contesto Solido (7,5/10)",
+    "contextAddress": "Largo Giovane Italia 9, Canegrate, Italy",
+    "contextSub": {
+      "stabile": 7,
+      "zona": 7.5,
+      "rivendibilita": 8
+    },
+    "airbnbContextOk": true,
+    "contextSummary": "Piazzetta alberata e ordinata nel centro di Canegrate con parcheggi davanti casa e stazione Trenord a 150-200 m a piedi.",
+    "contextPros": [
+      "Contesto centrale calmo, alberato e curato con marciapiedi in autobloccanti",
+      "Stazione Trenord di Canegrate a soli 150-200 m (alta rivendibilità e domanda pendolari)",
+      "Immobile in Classe A2 con giardino e box (qualità intrinseca elevata)"
     ],
-    "agencyName": "Custode G.I.V.G. s.r.l. (Delegato Avv. Silvia Marini)",
-    "agencyEmail": "visite.ba@givg.it",
-    "agencyPhone": "0331 322665",
-    "agencyRef": "RGE 103/2022 · B2444342",
-    "dealId": "gallarate-vigorelli-43"
-  },
-  {
-    "isNew": false,
-    "addedDate": "15 Dic 2026",
-    "title": "San Giorgio su Legnano — Via Don Giacomo Gerli 13",
-    "cityId": "San Giorgio su Legnano",
-    "dist": 10,
-    "channel": "asta",
-    "channelLabel": "ASTA LIBERA · 09/02/2027",
-    "verdict": "OK LUNGO (Top 0–20 km)",
-    "verdictCls": "badge-ok",
-    "isOk": true,
-    "url": "https://pvp.giustizia.it/pvp/it/detail_annuncio.page?idAnnuncio=4668460",
-    "urlLabel": "Apri PVP Ufficiale ↗",
-    "mq": 66,
-    "prezzo": 63900,
-    "priceNote": "Offerta minima (Base 85.200 € · Cauzione 15% · Offerte entro 08/02/2027 · 50 gg all'asta)",
-    "rendita": 167.85,
-    "condominio": 70,
-    "arretrati": 1670,
-    "lavori": 10000,
-    "lavoriDetail": "~5.000 € sanatoria edilizia/DOCFA (stima perizia 4k + IVA) + ~5.000 € sgombero, imbiancatura, DiRi caldaia Vaillant e APE. Impianti 2002 + clima Sharp già presenti.",
-    "arredo": 6500,
-    "arredoDetail": "Arredo completo nuovo (vecchi oggetti in perizia da smaltire).",
-    "canone": 680,
-    "adr": 76,
-    "occ": 54,
-    "ota": 0.0366,
-    "auditFacts": [
-      "Verificato LIBERO su Avviso di Vendita ufficiale (pag. 4) e Perizia CTU RGE 95/2026.",
-      "Rendita catastale reale 167,85 € (Cat. A/3) → IMU solo ~299 €/anno! Posto auto in corte incluso.",
-      "Condominio 835 €/anno (~70 €/m), straordinarie deliberate 0 €, arretrati biennio art. 63 ~1.670 €.",
-      "ATTENZIONE: Vincolo artistico Soprintendenza (D.Lgs. 42/2004) → attesa 60 gg post-decreto per mancata prelazione statale; vietate modifiche estetiche esterne."
-    ],
-    "agencyName": "Custode G.I.V.G. s.r.l. — Tribunale Busto Arsizio",
-    "agencyEmail": "visite.ba@givg.it",
-    "agencyPhone": "0331 322665",
-    "agencyRef": "RGE 95/2026 · PVP 4668460",
-    "dealId": "sangiorgio-gerli-13"
-  },
-  {
-    "isNew": false,
-    "addedDate": "21 Dic 2026",
-    "title": "Pavia Centro (300 m Centro Storico) — Via San Giovanni Bosco",
-    "cityId": "Pavia",
-    "dist": 43,
-    "channel": "ml",
-    "channelLabel": "MERCATO LIBERO · Ibrido Univ./Ospedale",
-    "verdict": "OK AIRBNB (8,51% + Paracadute)",
-    "verdictCls": "badge-ok",
-    "isOk": true,
-    "url": "https://tempocasa.it/it/vendita/pavia/pavia/bilocale/9965262",
-    "urlLabel": "Apri Tempocasa ↗",
-    "mq": 40,
-    "prezzo": 78000,
-    "priceNote": "Prezzo richiesto · 2°p di 3 · Cantina 18 mq + posto auto in corte · Spese 54 €/mese!",
-    "rendita": 0,
-    "condominio": 54,
-    "arretrati": 0,
-    "lavori": 3500,
-    "lavoriDetail": "Dichiarato subito abitabile senza ristrutturazione: infissi già in PVC doppio vetro, porta blindata e porte interne nuove, termoautonomo metano. Solo 3.500 € per imbiancatura e split A/C.",
-    "arredo": 5500,
-    "arredoDetail": "Arredo completo compatto per bilocale 40 mq (+2.000 € setup sicurezza/biancheria se Airbnb).",
-    "canone": 600,
-    "adr": 91,
-    "occ": 64,
-    "ota": 0.0366,
-    "auditFacts": [
-      "Posizione top a 300 m dal Centro Storico di Pavia (Università + Policlinico San Matteo; bus 3 per Stazione in 10 min).",
-      "Dati AirDNA Pavia (91 € ADR · 64% occupazione 12 mesi/anno): rende 8,51% netto in gestione autonoma/remota con ditta pulizie (5,68% con OTA 15%).",
-      "A differenza di Arona, il Paracadute Lungo Termine è PROTETTO (4,09% netto a prezzo pieno; trattando a 70–72k € sale verso ~4,5% Lungo / ~9,3% Airbnb).",
-      "Verificare regolamento condominiale per Airbnb e presenza/costi gestione pulizie locale a Pavia."
-    ],
-    "agencyName": "Tempocasa Pavia Giardino",
-    "agencyEmail": "paviagiardino@tempocasa.it",
-    "agencyPhone": "0382 403726",
-    "agencyRef": "Gio116",
-    "dealId": "pavia-bosco-gio116"
-  },
-  {
-    "isNew": false,
-    "addedDate": "15 Dic 2026",
-    "title": "Galliate (NO) — Viale Cavour 13",
-    "cityId": "Galliate (NO)",
-    "dist": 28,
-    "channel": "ml",
-    "channelLabel": "MERCATO LIBERO · Low-Ticket",
-    "verdict": "OK LUNGO (Ideale 2 imm.)",
-    "verdictCls": "badge-ok",
-    "isOk": true,
-    "url": "https://www.immobiliare.it/annunci/133340920/",
-    "urlLabel": "Apri Immobiliare.it ↗",
-    "mq": 40,
-    "prezzo": 51000,
-    "priceNote": "Prezzo richiesto (1.275 €/mq) · Box auto incluso · Condominio 7 €/mese! (Confermato attivo 21/12)",
-    "rendita": 0,
-    "condominio": 7,
-    "arretrati": 0,
-    "lavori": 3500,
-    "lavoriDetail": "Ristrutturato nel 2005, già dotato di climatizzatore caldo/freddo, doppi vetri e caldaia a condensazione (Classe E). Solo rinfrescata + eventuale doccia walk-in.",
-    "arredo": 5500,
-    "arredoDetail": "Non arredato: arredo completo bilocale compatto 40 mq.",
-    "canone": 500,
-    "adr": 70,
-    "occ": 48,
-    "ota": 0.0366,
-    "auditFacts": [
-      "CAPEX totale ~66.800 € → già al 5,02% netto in Affitto Lungo a prezzo pieno.",
-      "Lascia oltre 83.000 € nel budget per comprare un secondo immobile (strategia 1 Lungo + 1 Airbnb al 21%).",
-      "Collegato via linea FNM Novara–Saronno–Milano Cadorna; da verificare domanda affitti locale."
-    ],
-    "agencyName": "SIM Immobiliare Novara",
-    "agencyEmail": "",
-    "agencyPhone": "",
-    "agencyRef": "T2361",
-    "dealId": "galliate-cavour-13"
-  },
-  {
-    "isNew": false,
-    "addedDate": "15 Dic 2026",
-    "title": "Arona Centro (Lago Maggiore) — Via Giuseppe Mazzini 6",
-    "cityId": "Arona (Lago Maggiore)",
-    "dist": 46,
-    "channel": "ml",
-    "channelLabel": "MERCATO LIBERO (-11%) · Airbnb Lago",
-    "verdict": "OK solo Airbnb (tratt. 70–75k)",
-    "verdictCls": "badge-ok",
-    "isOk": true,
-    "url": "https://tempocasa.it/it/vendita/novara/arona/bilocale/12306383",
-    "urlLabel": "Apri Tempocasa ↗",
-    "mq": 61,
-    "prezzo": 85000,
-    "priceNote": "Già ribassato da 95k € (1.393 €/mq in centro Arona!) · 3°p no asc. (Confermato attivo 21/12)",
-    "rendita": 0,
-    "condominio": 67,
-    "arretrati": 0,
-    "lavori": 18000,
-    "lavoriDetail": "Stabile anni '30, annuncio indica 'necessita di ammodernamento' (Classe G, autonomo metano): stimati 18k € per bagno, impianto elettrico, clima split e finiture.",
-    "arredo": 7000,
-    "arredoDetail": "Vuoto: 7.000 € arredo completo + 2.000 € setup sicurezza/biancheria Airbnb.",
-    "canone": 630,
-    "adr": 135,
-    "occ": 52,
-    "ota": 0.0366,
-    "auditFacts": [
-      "ADR Lago Maggiore (AirDNA 144 €): con 135 € prudenziali rende 9,59% netto in gestione autonoma/remota con ditta pulizie (6,96% con OTA 15%).",
-      "ATTENZIONE: Paracadute Lungo DEBOLE (3,35%) e 3° piano senza ascensore; con Property Manager 25% scende al 2,5–4,5%.",
-      "Procedere solo trattando verso 70–75k € e ottenendo conferma scritta sul regolamento di condominio."
-    ],
-    "agencyName": "Tempocasa Arona",
-    "agencyEmail": "",
-    "agencyPhone": "0322 011436",
-    "agencyRef": "12306383",
-    "dealId": "arona-mazzini-6"
-  },
-  {
-    "isNew": false,
-    "addedDate": "21 Dic 2026",
-    "title": "Busto Arsizio (Stazione Nord FNM) — Via Filippo Corridoni 11",
-    "cityId": "Busto Arsizio",
-    "dist": 21,
-    "channel": "ml",
-    "channelLabel": "MERCATO LIBERO · Stazione Malpensa Exp.",
-    "verdict": "Trattare ≤ 69.000 €",
-    "verdictCls": "badge-warn",
-    "isOk": false,
-    "url": "https://tempocasa.it/it/vendita/varese/busto-arsizio/bilocale/13672487",
-    "urlLabel": "Apri Tempocasa ↗",
-    "mq": 65,
-    "prezzo": 80000,
-    "priceNote": "Prezzo richiesto (1.231 €/mq!) · Piano rialzato · 2 balconi + veranda + cantina · Spese 83 €/m",
-    "rendita": 0,
-    "condominio": 83,
-    "arretrati": 0,
-    "lavori": 4500,
-    "lavoriDetail": "Abitabile fin da subito, riscaldamento e acqua autonomi, piccola palazzina. Stimati 4.500 € per imbiancatura, split A/C e revisione impianti.",
-    "arredo": 6000,
-    "arredoDetail": "Vuoto: stimati 6.000 € per arredo completo bilocale 65 mq.",
-    "canone": 680,
-    "adr": 80,
-    "occ": 58,
-    "ota": 0.0366,
-    "auditFacts": [
-      "Zona Sant'Edoardo a pochi minuti a piedi dalla Stazione Nord (Malpensa Express + Milano Cadorna).",
-      "A 80k € rende 4,43% netto Lungo (Paracadute OK); trattando verso ≤ 69.000 € centra il 5,0% netto Lungo in posizione super liquida.",
-      "Ottimo candidato da abbinare a un secondo immobile entro il budget da 150k € se si chiude sotto i 70k €."
-    ],
-    "agencyName": "Tempocasa Busto Arsizio",
-    "agencyEmail": "bustoarsizio@tempocasa.it",
-    "agencyPhone": "0331 1463962",
-    "agencyRef": "CORR11",
-    "dealId": "busto-corridoni-11"
-  },
-  {
-    "isNew": false,
-    "addedDate": "15 Dic 2026",
-    "title": "Gallarate — Via Fratelli Bandiera 7 (Ospedale / Malpensa)",
-    "cityId": "Gallarate",
-    "dist": 25,
-    "channel": "ml",
-    "channelLabel": "MERCATO LIBERO · Chiavi in mano",
-    "verdict": "Trattare ≤ 78.000 €",
-    "verdictCls": "badge-warn",
-    "isOk": false,
-    "url": "https://www.immobiliare.it/annunci/134676149/",
-    "urlLabel": "Apri Immobiliare.it ↗",
-    "mq": 60,
-    "prezzo": 95000,
-    "priceNote": "Prezzo richiesto (1.387 €/mq su 68,5 mq comm.) · 3°p no asc. · Cantina (Confermato attivo 21/12)",
-    "rendita": 0,
-    "condominio": 100,
-    "arretrati": 0,
-    "lavori": 2000,
-    "lavoriDetail": "Appena ristrutturato (Classe E, autonomo, doppi vetri). Solo ~2.000 € per installare split A/C su predisposizione già esistente (0 € se affittato lungo senza A/C).",
-    "arredo": 0,
-    "arredoDetail": "0 €: prezzo comprensivo di arredo artigianale su misura recente (+2.000 € corredo/sicurezza solo se Airbnb).",
-    "canone": 700,
-    "adr": 88,
-    "occ": 62,
-    "ota": 0.0366,
-    "auditFacts": [
-      "Zero cantiere e zero spesa di arredo: pronto da mettere a reddito dal giorno del rogito.",
-      "A 95k € rende 4,17% Lungo / 6,15% Airbnb Diretto; scendendo verso 78k € centra il 5,0% Lungo + ~7,5% Airbnb Malpensa.",
-      "Verificare regolamento condominiale per Airbnb e presenza/costo del box opzionale."
-    ],
-    "agencyName": "Qualityeffe (Giuseppe Favale)",
-    "agencyEmail": "info@qualityeffe.com",
-    "agencyPhone": "02 48019748",
-    "agencyRef": "GF_Fratelli Bandiera 7",
-    "dealId": "gallarate-bandiera-7"
+    "contextCons": [
+      "Linea ferroviaria a 150-200 m a sud-ovest (verificare rumore in giardino)",
+      "Alcuni intonaci degli edifici confinanti datati e qualche vetrina sfitta in piazza"
+    ]
   }
 ];
     let REJECTED_AUCTIONS = [
@@ -1720,6 +1722,44 @@
     "date": "14–21/01/2027",
     "price": "63k–89k €",
     "reason": "DATA TROPPO VICINA (< 45 giorni) — Escluse per regola permanente (solo aste dal 04/02/2027 in poi)."
+  }
+];
+    let REJECTED_CONTEXT = [
+  {
+    "dealId": "gallarate-vigorelli-43",
+    "name": "Gallarate — Via Fratelli Vigorelli 43 ang. Via Olona (Asta 10/03/2027)",
+    "channel": "Asta Libera",
+    "price": "58.800 € (resa su carta 5,71%)",
+    "contextScore": 3.5,
+    "contextAddress": "Via Fratelli Vigorelli 43, Gallarate, Italy",
+    "reason": "SCARTATO CONTESTO (3,5/10 — Trappola rendimento): palazzone popolare anni '60-'70 trascurato (colature, serrande chiuse arrugginite con graffiti, rifiuti su marciapiede), fascio ferroviario multi-binario + scalo merci a ~100 m, Autostrada A8 a ~250 m e circondato da capannoni/autotrasporti."
+  },
+  {
+    "dealId": "novara-univ-nb450",
+    "name": "Novara — Corso Trieste, Sant'Agabio (Rif. NB450, Tempocasa)",
+    "channel": "Mercato Libero",
+    "price": "55.000 € (resa su carta 5,09%)",
+    "contextScore": 4.5,
+    "contextAddress": "Corso Trieste 58, Novara, Italy",
+    "reason": "SCARTATO CONTESTO (4,5/10): localizzato su Corso Trieste nel rione popolare Sant'Agabio lungo arteria trafficata SS341; stabili anni '50 datati con intonaci scrostati, serrande chiuse e graffiti; scalo ferroviario merci e polo chimico-industriale (Novamont/Radici) a 400-700 m a nord."
+  },
+  {
+    "dealId": "busto-corridoni-11",
+    "name": "Busto Arsizio — Via Filippo Corridoni 11 (Tempocasa)",
+    "channel": "Mercato Libero",
+    "price": "80.000 € (resa su carta 4,76%)",
+    "contextScore": 4.5,
+    "contextAddress": "Via Filippo Corridoni 11, Busto Arsizio, Italy",
+    "reason": "SCARTATO CONTESTO (4,5/10): palazzoni popolari in linea anni '60-'70 con intonaci sporchi/scrostati, tapparelle danneggiate, recinzione arrugginita, affaccio diretto su capannone artigianale con graffiti sulla serranda e strada stretta priva di verde."
+  },
+  {
+    "dealId": "galliate-cavour-13",
+    "name": "Galliate (NO) — Viale Cavour 13",
+    "channel": "Mercato Libero",
+    "price": "65.000 € (resa su carta 5,02%)",
+    "contextScore": 5.5,
+    "contextAddress": "Viale Camillo Benso Conte di Cavour 13, Galliate, Italy",
+    "reason": "SCARTATO CONTESTO (5,5/10 — sotto soglia 6/10): casa di corte con porzioni contigue molto scrostate, negozi chiusi con serrande abbassate (Compro Oro) e cortile posteriore sterrato con pozzanghere, erbacce e blocchi di cemento."
   }
 ];
     const PARAMS = {
@@ -1870,10 +1910,63 @@
       };
     }
 
-    // TAB 1: Render Verified Deals & Rejected Table
+    // TAB 1: Render Verified Deals & Rejected Tables
+    function fmtScore(n) {
+      return Number(n).toFixed(1).replace('.', ',');
+    }
+    function getMapsUrl(addr) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr || '');
+    }
+    function getEarthUrl(addr) {
+      return 'https://earth.google.com/web/search/' + encodeURIComponent(addr || '');
+    }
+    function renderContextPanel(d) {
+      if (d.contextScore == null) return '';
+      const isSolid = d.contextScore >= 7;
+      const sub = d.contextSub || {};
+      const addr = d.contextAddress || d.title || '';
+      const pros = Array.isArray(d.contextPros) ? d.contextPros : [];
+      const cons = Array.isArray(d.contextCons) ? d.contextCons : [];
+      return `
+        <div class="rounded-lg border ${isSolid ? 'border-[color-mix(in_srgb,var(--success)_40%,var(--card-border))] bg-[color-mix(in_srgb,var(--success)_4%,var(--background))]' : 'border-[color-mix(in_srgb,var(--warning)_45%,var(--card-border))] bg-[color-mix(in_srgb,var(--warning)_5%,var(--background))]'} p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold text-[var(--foreground)]">🏙 Valutazione Contesto &amp; Stabile (Maps / Street View)</span>
+              <span class="px-2 py-0.5 rounded-full font-bold text-[11px] ${isSolid ? 'badge-ok' : 'badge-warn'}">${escHtml(d.contextLabel || ('Contesto ' + fmtScore(d.contextScore) + '/10'))}</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${d.airbnbContextOk ? 'badge-ok' : 'badge-no'}">Airbnb Contesto: ${d.airbnbContextOk ? '✓ Idoneo (≥ 7)' : '✕ Sconsigliato (< 7)'}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <a href="${escAttr(getMapsUrl(addr))}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] font-medium no-underline text-[var(--foreground)]">🗺 Street View / Maps ↗</a>
+              <a href="${escAttr(getEarthUrl(addr))}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] font-medium no-underline text-[var(--foreground)]">🛰 Google Earth 3D ↗</a>
+            </div>
+          </div>
+          ${sub.stabile != null ? `
+            <div class="grid grid-cols-3 gap-2 text-[11px] font-mono">
+              <div class="px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--card-border)] flex items-center justify-between">
+                <span class="font-sans text-[var(--muted-foreground)]">Stabile &amp; Facciata</span>
+                <strong class="${sub.stabile >= 7 ? 'text-[var(--success)]' : (sub.stabile >= 6 ? 'text-[var(--warning)]' : 'text-[var(--error)]')}">${fmtScore(sub.stabile)}/10</strong>
+              </div>
+              <div class="px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--card-border)] flex items-center justify-between">
+                <span class="font-sans text-[var(--muted-foreground)]">Micro-Zona &amp; Decoro</span>
+                <strong class="${sub.zona >= 7 ? 'text-[var(--success)]' : (sub.zona >= 6 ? 'text-[var(--warning)]' : 'text-[var(--error)]')}">${fmtScore(sub.zona)}/10</strong>
+              </div>
+              <div class="px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--card-border)] flex items-center justify-between">
+                <span class="font-sans text-[var(--muted-foreground)]">Rivendibilità</span>
+                <strong class="${sub.rivendibilita >= 7 ? 'text-[var(--success)]' : (sub.rivendibilita >= 6 ? 'text-[var(--warning)]' : 'text-[var(--error)]')}">${fmtScore(sub.rivendibilita)}/10</strong>
+              </div>
+            </div>` : ''}
+          ${d.contextSummary ? `<p class="text-[var(--muted-foreground)]">${escHtml(d.contextSummary)}</p>` : ''}
+          ${(pros.length || cons.length) ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-0.5">
+              ${pros.length ? `<ul class="space-y-0.5 text-[11px] text-[var(--muted-foreground)]">${pros.map(p => `<li><span class="text-[var(--success)] font-bold">✓</span> ${escHtml(p)}</li>`).join('')}</ul>` : ''}
+              ${cons.length ? `<ul class="space-y-0.5 text-[11px] text-[var(--muted-foreground)]">${cons.map(c => `<li><span class="text-[var(--warning)] font-bold">⚠</span> ${escHtml(c)}</li>`).join('')}</ul>` : ''}
+            </div>` : ''}
+        </div>`;
+    }
+
     function setDealFilter(f) {
       dealFilter = f;
-      const ids = { all: 'dfAll', new: 'dfNew', threads: 'dfThreads', asta: 'dfAsta', ml: 'dfMl', ok: 'dfOk' };
+      const ids = { all: 'dfAll', solid: 'dfSolid', new: 'dfNew', threads: 'dfThreads', asta: 'dfAsta', ml: 'dfMl', ok: 'dfOk' };
       Object.entries(ids).forEach(([k, id]) => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -1882,7 +1975,7 @@
           el.className = 'px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer';
         } else if (k === 'new') {
           el.className = 'px-3 py-1.5 rounded-lg border-2 border-[var(--primary)] bg-[var(--card)] text-[var(--primary)] font-semibold cursor-pointer';
-        } else if (k === 'threads') {
+        } else if (k === 'solid' || k === 'threads') {
           el.className = 'px-3 py-1.5 rounded-lg border-2 border-[var(--success)] bg-[var(--card)] text-[var(--success)] font-semibold cursor-pointer';
         } else {
           el.className = 'px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer';
@@ -1900,6 +1993,7 @@
       const list = VERIFIED_DEALS.map((d, idx) => ({ ...d, idx }))
         .filter(d => {
           if (dealFilter === 'all') return true;
+          if (dealFilter === 'solid') return (d.contextScore || 0) >= 7;
           if (dealFilter === 'new') return !!d.isNew;
           if (dealFilter === 'threads') return getDealThreads(d).length > 0;
           if (dealFilter === 'ok') return !!d.isOk;
@@ -1925,6 +2019,9 @@
         const dealId = getDealId(d);
         const threads = getDealThreads(d);
         const hasNewReply = threads.some(th => th.hasNewAgencyReply);
+        const ctxBadge = d.contextScore != null
+          ? `<span class="px-2 py-0.5 rounded-full font-semibold ${d.contextScore >= 7 ? 'badge-ok' : 'badge-warn'}">🏙 Contesto ${fmtScore(d.contextScore)}/10</span>`
+          : '';
         return `
           <div id="deal-card-${escAttr(dealId)}" class="${isNew ? 'card-new' : 'bg-[var(--card)] border-[var(--border)]'} border rounded-xl overflow-hidden text-xs">
             ${isNew ? `
@@ -1939,6 +2036,7 @@
                     ${isNew ? `<span class="px-2 py-0.5 rounded-full badge-new text-[11px]">★ NOVITÀ</span>` : `<span class="px-2 py-0.5 rounded-full border border-[var(--card-border)] text-[var(--muted-foreground)] text-[11px]">Confermato${d.addedDate ? ' · dal ' + d.addedDate : ''}</span>`}
                     ${d.userSubmitted ? `<span class="px-2 py-0.5 rounded-full badge-user text-[11px]">★ SEGNALATO DA TE</span>` : ''}
                     ${hasNewReply ? `<span class="px-2 py-0.5 rounded-full badge-ok text-[11px] font-bold">● RISPOSTA AGENZIA</span>` : ''}
+                    ${ctxBadge}
                     <span class="px-2 py-0.5 rounded-full font-semibold ${d.channel === 'asta' ? 'badge-info' : 'border border-[var(--border)] text-[var(--muted-foreground)]'}">${d.channelLabel}</span>
                     <span class="px-2 py-0.5 rounded-full font-semibold ${d.verdictCls}">${d.verdict}</span>
                     <span class="text-[var(--muted-foreground)]">${d.dist} km da Vanzago · ${d.mq} mq</span>
@@ -1959,9 +2057,12 @@
                 <div><div class="font-sans text-[var(--muted-foreground)]">Lavori + Arredo</div><div class="font-bold">${fmtEur(d.lavori)} + ${fmtEur(d.arredo)}</div></div>
                 <div><div class="font-sans text-[var(--muted-foreground)]">CAPEX Totale</div><div class="font-bold">${fmtEur(m.capexLungo)}</div></div>
                 <div><div class="font-sans text-[var(--muted-foreground)]">Resa Lungo</div><div class="font-bold ${m.resaNettaLungo >= 0.05 ? 'text-[var(--success)]' : ''}">${fmtPct2(m.resaNettaLungo)}</div></div>
-                <div><div class="font-sans text-[var(--muted-foreground)]">Resa AB Dir.</div><div class="font-bold ${m.resaNettaDir >= 0.08 ? 'text-[var(--success)]' : ''}">${fmtPct2(m.resaNettaDir)}</div></div>
+                <div><div class="font-sans text-[var(--muted-foreground)]">Resa AB Dir.</div><div class="font-bold ${d.airbnbContextOk !== false && m.resaNettaDir >= 0.08 ? 'text-[var(--success)]' : (d.airbnbContextOk === false ? 'text-[var(--muted-foreground)] line-through' : '')}" title="${d.airbnbContextOk === false ? 'Contesto < 7/10: Airbnb sconsigliato' : ''}">${fmtPct2(m.resaNettaDir)}</div></div>
                 <div><div class="font-sans text-[var(--muted-foreground)]">Max Off. (5% L)</div><div class="font-bold">${fmtEur(maxLungo)}</div></div>
               </div>
+
+              <!-- Visual Context & Building Quality Panel -->
+              ${renderContextPanel(d)}
 
               <!-- Works, Furniture & Document Audit Details -->
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
@@ -1983,6 +2084,32 @@
             </div>
           </div>`;
       }).join('');
+    }
+
+    function renderRejectedContext() {
+      const sec = document.getElementById('rejectedContextSection');
+      const body = document.getElementById('rejectedContextBody');
+      if (!sec || !body) return;
+      const list = Array.isArray(REJECTED_CONTEXT) ? REJECTED_CONTEXT : [];
+      sec.classList.toggle('hidden', list.length === 0);
+      body.innerHTML = list.map(r => `
+        <tr>
+          <td class="py-2.5 px-3 font-medium">
+            <div>${escHtml(r.name)}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">${escHtml(r.channel || '')}</div>
+          </td>
+          <td class="py-2.5 px-2 text-center font-mono whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded-full badge-no font-bold">${fmtScore(r.contextScore)}/10</span>
+          </td>
+          <td class="py-2.5 px-2 text-right font-mono whitespace-nowrap">${escHtml(r.price)}</td>
+          <td class="py-2.5 px-3 text-[var(--muted-foreground)]">${escHtml(r.reason)}</td>
+          <td class="py-2.5 px-2 text-center whitespace-nowrap">
+            <div class="flex flex-col gap-1 items-center">
+              <a href="${escAttr(getMapsUrl(r.contextAddress || r.name))}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] no-underline text-[var(--foreground)] text-[11px]">🗺 Maps ↗</a>
+              <a href="${escAttr(getEarthUrl(r.contextAddress || r.name))}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] no-underline text-[var(--foreground)] text-[11px]">🛰 Earth ↗</a>
+            </div>
+          </td>
+        </tr>`).join('');
     }
 
     function renderRejected() {
@@ -2294,10 +2421,12 @@
       const nAll = VERIFIED_DEALS.length;
       const newDeals = VERIFIED_DEALS.filter(d => d.isNew);
       const nNew = newDeals.length;
+      const nSolid = VERIFIED_DEALS.filter(d => (d.contextScore || 0) >= 7).length;
       const nAsta = VERIFIED_DEALS.filter(d => d.channel === 'asta').length;
       const nMl = VERIFIED_DEALS.filter(d => d.channel === 'ml').length;
       const nOk = VERIFIED_DEALS.filter(d => d.isOk).length;
       const nRej = META.rejectedCount != null ? META.rejectedCount : REJECTED_AUCTIONS.length;
+      const nRejCtx = Array.isArray(REJECTED_CONTEXT) ? REJECTED_CONTEXT.length : (META.rejectedContextCount || 0);
 
       document.getElementById('hdrLastUpdate').textContent = META.lastUpdate || '';
       document.getElementById('kpiLastUpdate').textContent = META.lastUpdate || '';
@@ -2305,15 +2434,19 @@
       document.getElementById('kpiPromoted').textContent = `${nAll} (${nAsta} ${nAsta === 1 ? 'Asta Libera' : 'Aste Libere'} + ${nMl} ML)`;
       const kpiNewSub = document.getElementById('kpiNewSub');
       if (kpiNewSub) {
-        kpiNewSub.textContent = nNew > 0 ? `★ ${nNew} novità questa settimana` : 'Con stima lavori & arredo';
+        kpiNewSub.textContent = nSolid > 0 ? `🏙 ${nSolid} con contesto solido ≥ 7/10` : (nNew > 0 ? `★ ${nNew} novità questa settimana` : 'Con stima lavori & arredo');
       }
-      document.getElementById('kpiRejected').textContent = `${nRej} escluse automaticamente`;
+      document.getElementById('kpiRejected').textContent = nRejCtx > 0 ? `${nRej} aste + ${nRejCtx} contesto < 6/10` : `${nRej} escluse automaticamente`;
       document.getElementById('kpiTop').textContent = META.topSummary || (VERIFIED_DEALS[0] ? VERIFIED_DEALS[0].cityId : '—');
       document.getElementById('kpiTopSub').textContent = META.topSub || '';
       document.getElementById('rejectedBadge').textContent = `${nRej} scartate`;
+      const rcBadge = document.getElementById('rejectedContextBadge');
+      if (rcBadge) rcBadge.textContent = `${nRejCtx} scartati (< 6/10)`;
 
       document.getElementById('navDeals').textContent = nNew > 0 ? `1. Affari Verificati (${nAll} · ${nNew} ★)` : `1. Affari Verificati (${nAll})`;
       document.getElementById('dfAll').textContent = `Tutti (${nAll})`;
+      const dfSolid = document.getElementById('dfSolid');
+      if (dfSolid) dfSolid.textContent = `🏙 Contesto Solido ≥ 7/10 (${nSolid})`;
       const dfNew = document.getElementById('dfNew');
       if (dfNew) {
         dfNew.textContent = `★ Solo Novità (${nNew})`;
@@ -3316,6 +3449,7 @@
       initZones();
       renderDeals();
       renderUnmatchedThreads();
+      renderRejectedContext();
       renderRejected();
       renderHistory();
       renderMap();
@@ -3335,6 +3469,7 @@
           if (Array.isArray(payload.history)) HISTORY = payload.history;
           if (Array.isArray(payload.deals)) VERIFIED_DEALS = payload.deals;
           if (Array.isArray(payload.rejectedAuctions)) REJECTED_AUCTIONS = payload.rejectedAuctions;
+          if (Array.isArray(payload.rejectedContext)) REJECTED_CONTEXT = payload.rejectedContext;
           if (Array.isArray(payload.cities)) CITIES = payload.cities;
         }
       } catch (e) {
